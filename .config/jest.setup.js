@@ -8,4 +8,33 @@ jest.mock("react-native-worklets", () =>
   jest.requireActual("react-native-worklets/src/mock"),
 );
 
+// NITRO-UI: Mock NitroUI native hybrids in Jest so the NitroUI-backed runtime can load.
+jest.mock("nitro-ui-core", () => ({
+  Platform: {
+    OS: "ios",
+    /** @param {{ ios?: unknown }} values */
+    select: (values) => values.ios,
+  },
+}));
+
+jest.mock("nitro-ui-renderer", () => {
+  let scheme = "light";
+  /** @type {Set<(scheme: string) => void>} */
+  const listeners = new Set();
+  return {
+    Appearance: {
+      getColorScheme: () => scheme,
+      setColorScheme: (next) => {
+        scheme = next === "dark" ? "dark" : "light";
+        for (const listener of [...listeners]) listener(scheme);
+      },
+      /** @param {(scheme: string) => void} listener */
+      addOnColorSchemeChangedListener: (listener) => {
+        listeners.add(listener);
+        return { remove: () => listeners.delete(listener) };
+      },
+    },
+  };
+});
+
 setUpTests();

@@ -1,5 +1,4 @@
-import { Platform, PlatformColor } from "react-native";
-
+// NITRO-UI: Removed Platform/PlatformColor from react-native; seed __rn-css-color reactively.
 import type { StyleDescriptor, VariableValue } from "react-native-css/compiler";
 import { isDeepEqual } from "react-native-css/utilities";
 
@@ -60,15 +59,12 @@ declare global {
 
 function seedRootRegistry(root: ReturnType<typeof rootVariableFamily>) {
   root("__rn-css-rem").set([[14]]);
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
+  // NITRO-UI: NitroUI takes colour strings only (no PlatformColor); drive currentcolor
+  // reactively from prefers-color-scheme so dark-mode toggles update it.
   root("__rn-css-color").set([
-    [
-      Platform.OS === "ios"
-        ? PlatformColor("label", "labelColor")
-        : PlatformColor("?attr/textColorPrimary", "SystemBaseHighColor"),
-    ],
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  ] as any);
+    ["#ffffff", [["=", "prefers-color-scheme", "dark"]]],
+    ["#000000"],
+  ]);
 }
 
 // Seeded with the registries, so a copy that loads after the stylesheet inject keeps the project's rem

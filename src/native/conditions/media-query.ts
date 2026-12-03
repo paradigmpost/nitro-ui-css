@@ -1,5 +1,5 @@
-import { I18nManager, PixelRatio, Platform } from "react-native";
-
+// NITRO-UI: Use nitro-ui-core's Platform instead of react-native (I18nManager/PixelRatio not exposed yet).
+import { Platform } from "nitro-ui-core";
 import type { MediaCondition } from "react-native-css/compiler";
 
 import { colorScheme, reducedMotion, vh, vw, type Getter } from "../reactivity";
@@ -43,7 +43,8 @@ function testComparison(mediaQuery: MediaCondition, get: Getter): boolean {
 
   switch (mediaQuery[1]) {
     case "dir":
-      return value === (I18nManager.isRTL ? "rtl" : "ltr");
+      // NITRO-UI: NitroUI layout is LTR-only today (margelo.md #16).
+      return value === "ltr";
     case "hover":
       return true;
     case "platform":
@@ -83,7 +84,8 @@ function testComparison(mediaQuery: MediaCondition, get: Getter): boolean {
       left = get(vh);
       break;
     case "resolution":
-      left = PixelRatio.get();
+      // NITRO-UI: Display scale is not exposed to app code yet (margelo.md #22).
+      left = 1;
       break;
     default:
       return false;

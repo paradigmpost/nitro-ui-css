@@ -7,7 +7,8 @@ import {
   useState,
   type ComponentType,
 } from "react";
-import { Image, Pressable, StyleSheet, View } from "react-native";
+// NITRO-UI: Removed react-native View/Pressable/Image/StyleSheet imports; View->Pressable and
+// contentFit->resizeMode are handled in src/nitro-ui/runtime/styled.tsx.
 
 import { VariableContext } from "react-native-css/native-internal";
 
@@ -117,7 +118,8 @@ export function useNativeCss(
         configs,
         inheritedContainers,
         inheritedVariables,
-        pressable: type === View ? false : undefined,
+        // NITRO-UI: View->Pressable swapping lives in src/nitro-ui/runtime/styled.tsx.
+        pressable: undefined,
       },
       originalProps,
       inheritedVariables,
@@ -186,16 +188,9 @@ export function useNativeCss(
     return createElement(Fragment);
   }
 
-  let props = getStyledProps(
-    state,
-    originalProps,
-    type === Image ? adaptImageProps : undefined,
-  );
+  // NITRO-UI: contentFit->resizeMode and View->Pressable live in src/nitro-ui/runtime/styled.tsx.
+  let props = getStyledProps(state, originalProps);
   readVersion = stylesObs?.version;
-
-  if (type === View && props?.onPress) {
-    type = Pressable;
-  }
 
   if (state.animated) {
     type = animatedComponentFamily(type);
@@ -292,15 +287,4 @@ export function mappingToConfig(mapping: StyledConfiguration<any>): Config[] {
   }
 
   return configForMapping(mapping);
-}
-
-// Apply native Image fitting before normal, inline, and important props merge.
-// The compiler's contentFit mapping remains available to Expo Image adapters.
-function adaptImageProps(props: Record<string, any> | undefined) {
-  if (!props || !("contentFit" in props)) return props;
-  const { contentFit, style, ...rest } = props;
-  return {
-    ...rest,
-    style: { ...StyleSheet.flatten(style), objectFit: contentFit },
-  };
 }

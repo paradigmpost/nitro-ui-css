@@ -1,30 +1,34 @@
-import { PixelRatio, PlatformColor, StyleSheet } from "react-native";
-
-import { commaListItems } from "react-native-css/utilities";
-
+// NITRO-UI: NitroUI has no PlatformColor and does not yet expose displayScale or fontScale
+// (margelo.md #16, #22). Warn once in dev and fall back to scale 1.
+import { warnOnce } from "../../../nitro-ui/runtime/dev";
 import type { StyleFunctionResolver } from "../resolve";
 
-export const platformColor: StyleFunctionResolver = (resolveValue, value) => {
-  const color: unknown = commaListItems(resolveValue(value[2]));
-  if (Array.isArray(color)) {
-    return PlatformColor(...(color as string[]));
-  } else if (typeof color === "string") {
-    return PlatformColor(color);
-  }
+function displayScale(): number {
+  warnOnce(
+    "PixelRatio",
+    "PixelRatio is 1: NitroUI does not expose the display scale to app code.",
+  );
+  return 1;
+}
 
+export const platformColor: StyleFunctionResolver = () => {
+  warnOnce(
+    "PlatformColor",
+    "platformColor() is not supported on NitroUI and is ignored.",
+  );
   return;
 };
 
 export const hairlineWidth: StyleFunctionResolver = () => {
-  return StyleSheet.hairlineWidth;
+  return 1 / displayScale();
 };
 
 export const pixelRatio: StyleFunctionResolver = () => {
-  return PixelRatio.get();
+  return displayScale();
 };
 
 export const fontScale: StyleFunctionResolver = () => {
-  return PixelRatio.getFontScale();
+  return 1;
 };
 
 export const getPixelSizeForLayoutSize: StyleFunctionResolver = (
@@ -33,7 +37,7 @@ export const getPixelSizeForLayoutSize: StyleFunctionResolver = (
 ) => {
   const size: unknown = resolveValue(value[2]);
   if (typeof size === "number") {
-    return PixelRatio.getPixelSizeForLayoutSize(size);
+    return Math.round(size * displayScale());
   }
 
   return;
@@ -45,7 +49,8 @@ export const roundToNearestPixel: StyleFunctionResolver = (
 ) => {
   const size: unknown = resolveValue(value[2]);
   if (typeof size === "number") {
-    return PixelRatio.roundToNearestPixel(size);
+    const scale = displayScale();
+    return Math.round(size * scale) / scale;
   }
 
   return;

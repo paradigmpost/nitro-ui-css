@@ -1,12 +1,9 @@
 /* eslint-disable */
 import { createContext } from "react";
-import {
-  AccessibilityInfo,
-  Appearance,
-  Dimensions,
-  type ColorSchemeName,
-  type LayoutRectangle,
-} from "react-native";
+// NITRO-UI: type-only react-native imports; runtime APIs come from NitroUI directly.
+import type { ColorSchemeName, LayoutRectangle } from "react-native";
+
+import { Appearance as NitroAppearance } from "nitro-ui-renderer";
 
 import type { StyleDescriptor } from "react-native-css/compiler";
 
@@ -364,11 +361,17 @@ export function toVariableRecord(
 }
 
 /** Reduced Motion ************************************************************/
+// NITRO-UI: NitroUI has no reduce-motion API yet (margelo.md #16); reducedMotion defaults to "no-preference".
 
-function toReducedMotionPreference(
-  isReduceMotionEnabled: boolean,
-): ReducedMotionPreference {
-  return isReduceMotionEnabled ? "reduce" : "no-preference";
+// NITRO-UI: Appearance.getColorScheme() throws on iOS before the first window exists, and
+// react-native-css reads this at module load. Fall back to null until syncColorScheme() runs.
+export function getColorScheme(): ColorSchemeName | null | undefined {
+  try {
+    const scheme = NitroAppearance.getColorScheme();
+    return scheme === "dark" ? "dark" : "light";
+  } catch {
+    return null;
+  }
 }
 
 /******************************* Process globals ******************************/
@@ -385,7 +388,14 @@ export type ContainerContextValue = Record<
 function createReactivityState() {
   const observableBatch: ObservableBatch = {};
 
-  const dimensions = observable(Dimensions.get("window"));
+  // NITRO-UI: No window exists at module load; start at 0x0 and update via setWindowSize()
+  // once the root ViewController mounts (display scale is 1 until NitroUI exposes Screen).
+  const dimensions = observable({
+    width: 0,
+    height: 0,
+    scale: 1,
+    fontScale: 1,
+  });
   const vw = observable<number>(
     (read, value) => value ?? read(dimensions)?.width,
   );
@@ -393,39 +403,18 @@ function createReactivityState() {
     (read, value) => value ?? read(dimensions)?.height,
   );
 
-  Dimensions.addEventListener("change", ({ window }) => {
-    batch(() => {
-      vw.set(window.width);
-      vh.set(window.height);
-    });
-  });
-
+  // NITRO-UI: Read and observe colour scheme through nitro-ui-renderer's Appearance.
   const colorScheme = observable<ColorSchemeName | null | undefined>(
-    Appearance.getColorScheme(),
+    getColorScheme(),
   );
-  Appearance.addChangeListener((event) => colorScheme.set(event.colorScheme));
+  NitroAppearance.addOnColorSchemeChangedListener((scheme) =>
+    colorScheme.set(scheme === "dark" ? "dark" : "light"),
+  );
 
-  // React Native reads the setting only through a callback, so the preference is unknown until AccessibilityInfo answers
+  // NITRO-UI: Constant "no-preference" until NitroUI exposes reduce motion (margelo.md #16).
   const reducedMotion = observable<ReducedMotionPreference | undefined>(
-    undefined,
+    "no-preference",
   );
-
-  AccessibilityInfo.addEventListener(
-    "reduceMotionChanged",
-    (isReduceMotionEnabled: boolean) => {
-      reducedMotion.set(toReducedMotionPreference(isReduceMotionEnabled));
-    },
-  );
-
-  // React Native rejects where the platform has no accessibility module, and the user has stated no preference to it
-  void AccessibilityInfo.isReduceMotionEnabled()
-    .then(toReducedMotionPreference, () => "no-preference" as const)
-    .then((answer) => {
-      // A change event that arrived first is newer than the answer
-      if (reducedMotion.get() === undefined) {
-        reducedMotion.set(answer);
-      }
-    });
 
   const containerLayoutFamily = weakFamily(() => {
     return observable<LayoutRectangle>({
@@ -487,3 +476,18 @@ export const {
   containerWidthFamily,
   containerHeightFamily,
 } = globalThis.__react_native_css_reactivity;
+
+// NITRO-UI: Feeds the window store once the root ViewController reports its frame or resizes.
+export function setWindowSize(width: number, height: number): void {
+  const current = dimensions.get();
+  if (current.width === width && current.height === height) return;
+  dimensions.set({ width, height, scale: 1, fontScale: 1 });
+}
+
+// NITRO-UI: Re-reads Appearance once a window exists so iOS dark-mode launches don't stay null.
+export function syncColorScheme(): void {
+  const current = getColorScheme();
+  if (current !== null && current !== undefined) {
+    colorScheme.set(current);
+  }
+}

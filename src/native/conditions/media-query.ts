@@ -1,5 +1,5 @@
-import { I18nManager, PixelRatio, Platform } from "react-native";
-
+// NITRO-UI: Use nitro-ui-core's Platform instead of react-native (I18nManager/PixelRatio not exposed yet).
+import { Platform } from "nitro-ui-core";
 import type { MediaCondition } from "react-native-css/compiler";
 
 import { colorScheme, reducedMotion, vh, vw, type Getter } from "../reactivity";
@@ -47,12 +47,8 @@ function testComparison(
   switch (name) {
     // dir and platform are this library's conditions rather than media features, so neither has a boolean context
     case "dir":
-      return compareMediaFeature(
-        operator,
-        I18nManager.isRTL ? "rtl" : "ltr",
-        value,
-        get,
-      );
+      // NITRO-UI: NitroUI layout is LTR-only today (margelo.md #16).
+      return compareMediaFeature(operator, "ltr", value, get);
     case "platform":
     case "display-mode":
       return (
@@ -93,12 +89,14 @@ function getMediaFeatureValue(
     case "height":
       return get(vh);
     case "resolution":
-      return PixelRatio.get();
+      // NITRO-UI: Display scale is not exposed to app code yet (margelo.md #22).
+      return 1;
     case "orientation":
       return get(vh) < get(vw) ? "landscape" : "portrait";
     // Windows' high contrast mode forces colors, which react-native-windows reports through its own AppTheme rather than React Native's APIs; no other platform has a forced colors mode (MQ5 §12.4)
     case "forced-colors":
-      return Platform.OS === "windows" ? undefined : "none";
+      // NITRO-UI: NitroUI runs on iOS and Android only, neither of which forces colors.
+      return "none";
     default:
       return undefined;
   }
@@ -113,15 +111,8 @@ type PrimaryInput = "touchscreen" | "mouse" | "remote";
 
 // A TV's remote moves focus rather than a pointer, and Mac Catalyst runs an iOS app under a mouse
 function primaryInput(): PrimaryInput {
-  if (Platform.isTV) {
-    return "remote";
-  }
-
-  if (Platform.OS === "ios") {
-    return Platform.isMacCatalyst === true ? "mouse" : "touchscreen";
-  }
-
-  return Platform.OS === "android" ? "touchscreen" : "mouse";
+  // NITRO-UI: NitroUI runs on iOS and Android phones and tablets, and its Platform reports neither TV nor Mac Catalyst.
+  return "touchscreen";
 }
 
 // MQ5 §7.1 answers for the primary input, as Safari and Chrome do on a phone or tablet; React Native reports no other input device, so any-pointer answers for the primary input too

@@ -312,6 +312,7 @@
     "@expo/metro-config": ">=54",
     "@nitro-ui-native-components/pressable": "*",
     "lightningcss": ">=1.27.0",
+    "nitro-ui-core": ">=0.3.0",
     "nitro-ui-renderer": ">=0.3.0",
     "react": ">=19",
     "react-native": ">=0.81"
@@ -432,6 +433,9 @@
   },
   "peerDependenciesMeta": {
     "@nitro-ui-native-components/pressable": {
+      "optional": true
+    },
+    "nitro-ui-core": {
       "optional": true
     },
     "nitro-ui-renderer": {

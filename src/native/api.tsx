@@ -1,6 +1,7 @@
 /* eslint-disable  */
 import { useContext, useEffect, useState, type ComponentType } from "react";
-import { Appearance, type ViewStyle } from "react-native";
+// NITRO-UI: type-only react-native import; colorScheme reads NitroUI via reactivity.ts.
+import type { ViewStyle } from "react-native";
 
 import type { StyleDescriptor } from "react-native-css/compiler";
 import { VariableContext } from "react-native-css/native-internal";
@@ -19,6 +20,7 @@ import { usePassthrough } from "./react/usePassthrough";
 import {
   cleanupEffect,
   colorScheme as colorSchemeObs,
+  getColorScheme,
   toVariableRecord,
   VAR_SYMBOL,
   type Effect,
@@ -71,7 +73,8 @@ export const styled: Styled = (
 
 export const colorScheme: ColorScheme = {
   get() {
-    return colorSchemeObs.get() ?? Appearance.getColorScheme() ?? "light";
+    // NITRO-UI: Uses iOS-safe NitroUI Appearance helper instead of react-native's Appearance.
+    return colorSchemeObs.get() ?? getColorScheme() ?? "light";
   },
   set(value) {
     return colorSchemeObs.set(

@@ -1,6 +1,6 @@
 import { render } from "@testing-library/react-native";
-import { Text } from "react-native-css/components/Text";
-import { registerCSS, testID } from "react-native-css/jest";
+import { Text } from "nitro-ui-css/components/Text";
+import { registerCSS, testID } from "nitro-ui-css/jest";
 
 // A second definition keeps each variable from being inlined, so it resolves at runtime
 const decoy = `.decoy { --c: green; --n: 9; --b: 1px solid green; --w: 9px; --s: 9px 9px green; --t: none; }`;

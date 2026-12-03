@@ -1,6 +1,6 @@
 // NITRO-UI: Removed Platform/PlatformColor from react-native; seed __rn-css-color reactively.
-import type { StyleDescriptor, VariableValue } from "react-native-css/compiler";
-import { isDeepEqual } from "react-native-css/utilities";
+import type { StyleDescriptor, VariableValue } from "nitro-ui-css/compiler";
+import { isDeepEqual } from "nitro-ui-css/utilities";
 
 import { testMediaQuery } from "../native/conditions/media-query";
 import { family, observable, type Observable } from "../native/reactivity";

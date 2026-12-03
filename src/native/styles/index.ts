@@ -1,6 +1,6 @@
 /* eslint-disable */
-import type { InlineVariable, StyleRule } from "react-native-css/compiler";
-import { specificityCompareFn } from "react-native-css/utilities";
+import type { InlineVariable, StyleRule } from "nitro-ui-css/compiler";
+import { specificityCompareFn } from "nitro-ui-css/utilities";
 
 import { getInteractionHandler } from "../react/interaction";
 import type { ComponentState, Config } from "../react/useNativeCss";

@@ -1,11 +1,7 @@
 import { render, screen } from "@testing-library/react-native";
-import { compile } from "react-native-css/compiler";
-import { View } from "react-native-css/components";
-import {
-  compileWithAutoDebug,
-  registerCSS,
-  testID,
-} from "react-native-css/jest";
+import { compile } from "nitro-ui-css/compiler";
+import { View } from "nitro-ui-css/components";
+import { compileWithAutoDebug, registerCSS, testID } from "nitro-ui-css/jest";
 
 test("@nativeMapping target (nested @media)", () => {
   const compiled = registerCSS(`
@@ -328,7 +324,7 @@ test("@nativeMapping dot notation shorthand", () => {
     test: {
       nested: "#f00",
     },
-    testID: "react-native-css",
+    testID: "nitro-ui-css",
   });
 });
 
@@ -366,6 +362,6 @@ test("@nativeMapping dot notation, escaped", () => {
     test: {
       nested: "#f00",
     },
-    testID: "react-native-css",
+    testID: "nitro-ui-css",
   });
 });

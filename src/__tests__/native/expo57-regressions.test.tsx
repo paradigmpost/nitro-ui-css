@@ -2,11 +2,11 @@
 import { StyleSheet } from "react-native";
 
 import { render, screen } from "@testing-library/react-native";
-import { VariableContextProvider } from "react-native-css";
-import { Text } from "react-native-css/components/Text";
-import { View } from "react-native-css/components/View";
-import { registerCSS } from "react-native-css/jest";
-import { vars } from "react-native-css/native";
+import { VariableContextProvider } from "nitro-ui-css";
+import { Text } from "nitro-ui-css/components/Text";
+import { View } from "nitro-ui-css/components/View";
+import { registerCSS } from "nitro-ui-css/jest";
+import { vars } from "nitro-ui-css/native";
 
 test.each([
   ["scale: 150% 50%", [{ scaleX: 1.5 }, { scaleY: 0.5 }]],

@@ -34,7 +34,7 @@ export interface CompilerWarnings {
 }
 
 /**
- * A `react-native-css` StyleSheet
+ * A `nitro-ui-css` StyleSheet
  */
 export interface ReactNativeCssStyleSheet {
   /** Feature flags */

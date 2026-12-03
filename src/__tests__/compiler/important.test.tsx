@@ -1,8 +1,8 @@
 import { render } from "@testing-library/react-native";
-import { compile } from "react-native-css/compiler";
-import { Pressable } from "react-native-css/components/Pressable";
-import { registerCSS, testID } from "react-native-css/jest";
-import { Specificity } from "react-native-css/utilities";
+import { compile } from "nitro-ui-css/compiler";
+import { Pressable } from "nitro-ui-css/components/Pressable";
+import { registerCSS, testID } from "nitro-ui-css/jest";
+import { Specificity } from "nitro-ui-css/utilities";
 
 // !important selects which of the runtime's two merge passes a class takes, so a callback style is checked through both
 

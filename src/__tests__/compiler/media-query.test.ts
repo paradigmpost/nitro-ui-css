@@ -1,4 +1,4 @@
-import { compile } from "react-native-css/compiler";
+import { compile } from "nitro-ui-css/compiler";
 
 test.each(["android", "ios"])(
   "platform media queries combine %s and width conditions",

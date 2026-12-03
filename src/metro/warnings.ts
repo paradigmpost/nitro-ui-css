@@ -9,7 +9,7 @@ const SUMMARY_ENTRY_LIMIT = 10;
 const SUMMARY_VALUE_LIMIT = 5;
 const SUMMARY_VALUE_LENGTH_LIMIT = 60;
 
-const PREFIX = "react-native-css";
+const PREFIX = "nitro-ui-css";
 
 // Metro re-transforms a CSS file on every rebuild, so a file's block prints again only when its warnings change
 const lastReportedByFile = new Map<string, string>();

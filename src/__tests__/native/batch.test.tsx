@@ -1,8 +1,8 @@
 import { Dimensions } from "react-native";
 
 import { act, render, screen } from "@testing-library/react-native";
-import { View } from "react-native-css/components/View";
-import { registerCSS } from "react-native-css/jest";
+import { View } from "nitro-ui-css/components/View";
+import { registerCSS } from "nitro-ui-css/jest";
 
 import { batch, observable, type Effect } from "../../native/reactivity";
 

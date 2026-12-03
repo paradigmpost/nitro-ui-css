@@ -2,12 +2,12 @@ import { memo, useEffect } from "react";
 import type { ViewProps } from "react-native";
 
 import { render, screen } from "@testing-library/react-native";
-import { styled } from "react-native-css";
-import { View } from "react-native-css/components/View";
-import { registerCSS, testID } from "react-native-css/jest";
-// `react-native-css` is the web surface to TypeScript, so the native
+import { styled } from "nitro-ui-css";
+import { View } from "nitro-ui-css/components/View";
+import { registerCSS, testID } from "nitro-ui-css/jest";
+// `nitro-ui-css` is the web surface to TypeScript, so the native
 // `VariableContextProvider` signature is reached through `/native`.
-import { VariableContextProvider } from "react-native-css/native";
+import { VariableContextProvider } from "nitro-ui-css/native";
 
 test("inline variable", () => {
   registerCSS(`.my-class { width: var(--my-var); --my-var: 10px; }`);

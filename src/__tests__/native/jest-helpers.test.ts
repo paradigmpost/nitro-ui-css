@@ -1,5 +1,5 @@
-import { compile } from "react-native-css/compiler";
-import { compileWithAutoDebug, registerCSS } from "react-native-css/jest";
+import { compile } from "nitro-ui-css/compiler";
+import { compileWithAutoDebug, registerCSS } from "nitro-ui-css/jest";
 
 const css = ".a { color: red; }";
 

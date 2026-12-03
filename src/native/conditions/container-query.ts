@@ -2,7 +2,7 @@ import type {
   ContainerQuery,
   MediaCondition,
   PseudoClassesQuery,
-} from "react-native-css/compiler";
+} from "nitro-ui-css/compiler";
 
 import {
   activeFamily,

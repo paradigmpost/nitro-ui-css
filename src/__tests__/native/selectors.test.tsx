@@ -1,8 +1,8 @@
 import { act, render, screen } from "@testing-library/react-native";
-import { View } from "react-native-css/components/View";
-import { registerCSS, testID } from "react-native-css/jest";
-import { StyleCollection } from "react-native-css/native-internal";
-import { colorScheme } from "react-native-css/runtime";
+import { View } from "nitro-ui-css/components/View";
+import { registerCSS, testID } from "nitro-ui-css/jest";
+import { StyleCollection } from "nitro-ui-css/native-internal";
+import { colorScheme } from "nitro-ui-css/runtime";
 
 test("legacy class dark mode configuration is rejected with a migration path", () => {
   expect(() =>

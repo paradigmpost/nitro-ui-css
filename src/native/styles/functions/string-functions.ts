@@ -1,4 +1,4 @@
-import { isStyleDescriptorArray } from "react-native-css/utilities";
+import { isStyleDescriptorArray } from "nitro-ui-css/utilities";
 
 import type { StyleFunctionResolver } from "../resolve";
 

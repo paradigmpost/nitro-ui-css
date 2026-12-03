@@ -1,1 +1,1 @@
-/// <reference types="react-native-css/types" />
+/// <reference types="nitro-ui-css/types" />

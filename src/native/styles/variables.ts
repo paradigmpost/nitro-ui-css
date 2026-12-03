@@ -2,18 +2,18 @@ import type {
   InlineVariable,
   StyleDescriptor,
   StyleFunction,
-} from "react-native-css/compiler";
+} from "nitro-ui-css/compiler";
 import {
   registeredInheritance,
   registeredInitialValues,
   rootVariables,
   universalVariables,
-} from "react-native-css/native-internal";
+} from "nitro-ui-css/native-internal";
 import {
   isDeepEqual,
   isStyleDescriptorArray,
   isStyleFunction,
-} from "react-native-css/utilities";
+} from "nitro-ui-css/utilities";
 
 import {
   VAR_SYMBOL,

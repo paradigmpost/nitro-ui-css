@@ -2,7 +2,7 @@ import type {
   MediaCondition,
   MediaFeatureComparison,
   MediaFeatureOperand,
-} from "react-native-css/compiler";
+} from "nitro-ui-css/compiler";
 
 import type { Getter } from "../reactivity";
 import { viewportLength } from "../styles/units";

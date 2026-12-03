@@ -8,7 +8,7 @@ import {
   compile,
   type MediaCondition,
   type StyleRule,
-} from "react-native-css/compiler";
+} from "nitro-ui-css/compiler";
 
 import { parseContainerCondition } from "../../compiler/container-query";
 import {

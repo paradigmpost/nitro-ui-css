@@ -12,10 +12,10 @@
 import { StyleSheet } from "react-native";
 
 import { render } from "@testing-library/react-native";
-import { Text } from "react-native-css/components/Text";
-import { View } from "react-native-css/components/View";
-import { registerCSS, testID } from "react-native-css/jest";
-import { VAR_SYMBOL } from "react-native-css/native/reactivity";
+import { Text } from "nitro-ui-css/components/Text";
+import { View } from "nitro-ui-css/components/View";
+import { registerCSS, testID } from "nitro-ui-css/jest";
+import { VAR_SYMBOL } from "nitro-ui-css/native/reactivity";
 
 describe("rightIsInline - CSS Variable Stripping", () => {
   test("inline style with CSS variable object should be filtered out", () => {

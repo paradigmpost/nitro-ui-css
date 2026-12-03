@@ -4,7 +4,7 @@
  *
  * List it in the app's app.json:
  *
- *   "bundler": { "plugins": [["react-native-css/nitro-ui", { "inlineRem": 16 }]] }
+ *   "bundler": { "plugins": [["nitro-ui-css/nitro-ui", { "inlineRem": 16 }]] }
  *
  * - `.css` imports compile at bundle time: Tailwind 4 when `@tailwindcss/node` resolves from the
  *   app (scanning the CSS file's sources), nesting lowered by lightningcss as Expo's CSS pipeline
@@ -14,7 +14,7 @@
  *   Metro resolver makes it. Otherwise it throws a setup error.
  * - react-native-css's own extensionless imports pick `.native` files (`./runtime` is
  *   `runtime.native.js`), as Metro does by file extension.
- * - react-native-css's imports of itself by name (`react-native-css/native-internal`) resolve from
+ * - react-native-css's imports of itself by name (`nitro-ui-css/native-internal`) resolve from
  *   the app.
  *
  * Unlike `withReactNativeCSS`, it doesn't swap `react-native` imports for react-native-css's
@@ -25,7 +25,7 @@
  */
 import { existsSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
-import { dirname, join, sep } from "node:path";
+import { dirname, join, resolve, sep } from "node:path";
 
 import { compile, type CompilerOptions } from "../compiler";
 import { getNativeInjectionCode } from "../metro/injection-code";
@@ -71,7 +71,25 @@ export interface NitroUIBundlerPlugin {
 
 const OVERRIDE = "\0react-native-css-metro-override";
 const EXTENSIONS = [".tsx", ".ts", ".jsx", ".js", ".mjs", ".cjs"];
-const thisPackage = `${sep}react-native-css${sep}`;
+const thisPackage = `${sep}nitro-ui-css${sep}`;
+
+function findPackageRoot(start: string): string {
+  for (let dir = resolve(start); ; ) {
+    if (existsSync(join(dir, "package.json"))) return `${dir}${sep}`;
+    const parent = dirname(dir);
+    if (parent === dir) return `${resolve(start)}${sep}`;
+    dir = parent;
+  }
+}
+
+const packageRoot = findPackageRoot(__dirname);
+
+function isFromThisPackage(importer: string | undefined): importer is string {
+  return (
+    importer !== undefined &&
+    (importer.includes(thisPackage) || importer.startsWith(packageRoot))
+  );
+}
 
 function nativeFile(base: string, platform: string | undefined) {
   for (const suffix of platform ? [platform, "native"] : ["native"]) {
@@ -101,17 +119,14 @@ export function withNitroUICSS(
   }
 
   return {
-    name: "react-native-css/nitro-ui",
+    name: "nitro-ui-css/nitro-ui",
 
     async resolveId(source, importer) {
       if (source.includes("react-native-css-metro-override")) return OVERRIDE;
-      if (!importer?.includes(thisPackage)) {
+      if (!isFromThisPackage(importer)) {
         return null;
       }
-      if (
-        source === "react-native-css" ||
-        source.startsWith("react-native-css/")
-      ) {
+      if (source === "nitro-ui-css" || source.startsWith("nitro-ui-css/")) {
         return this.resolve(source, fromRoot, { skipSelf: true });
       }
       if (
@@ -177,7 +192,7 @@ export function withNitroUICSS(
         filename: id,
         projectRoot: context.root,
         level: warnings,
-        option: `the "warnings" option of react-native-css/nitro-ui (app.json)`,
+        option: `the "warnings" option of nitro-ui-css/nitro-ui (app.json)`,
       });
       const code = getNativeInjectionCode(
         [],

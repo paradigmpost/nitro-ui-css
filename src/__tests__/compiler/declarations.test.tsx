@@ -1,4 +1,4 @@
-import { compileWithAutoDebug } from "react-native-css/jest";
+import { compileWithAutoDebug } from "nitro-ui-css/jest";
 
 // prettier-ignore
 const tests = [

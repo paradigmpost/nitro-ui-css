@@ -1,4 +1,4 @@
-import { splitStyle } from "react-native-css/nitro-ui/runtime";
+import { splitStyle } from "nitro-ui-css/nitro-ui/runtime";
 
 /** Values react-native-css can emit that React Native's style types don't allow. */
 type Loose = Parameters<typeof splitStyle>[0];

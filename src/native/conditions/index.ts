@@ -1,4 +1,4 @@
-import type { PseudoClassesQuery, StyleRule } from "react-native-css/compiler";
+import type { PseudoClassesQuery, StyleRule } from "nitro-ui-css/compiler";
 
 import type { Props } from "../../runtime.types";
 import {

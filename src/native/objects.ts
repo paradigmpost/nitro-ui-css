@@ -1,5 +1,5 @@
 /* eslint-disable */
-import { commaListItems } from "react-native-css/utilities";
+import { commaListItems } from "nitro-ui-css/utilities";
 
 import { ShortHandSymbol } from "../native/styles/constants";
 

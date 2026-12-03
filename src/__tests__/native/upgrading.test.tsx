@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react-native";
-import { Text } from "react-native-css/components/Text";
-import { View } from "react-native-css/components/View";
-import { registerCSS } from "react-native-css/jest";
+import { Text } from "nitro-ui-css/components/Text";
+import { View } from "nitro-ui-css/components/View";
+import { registerCSS } from "nitro-ui-css/jest";
 
 const parentID = "parent";
 const childID = "child";

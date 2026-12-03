@@ -1,11 +1,11 @@
 import { processColor, StyleSheet } from "react-native";
 
 import { render, screen } from "@testing-library/react-native";
-import type { StyleDescriptor } from "react-native-css/compiler";
-import { Text } from "react-native-css/components/Text";
-import { View } from "react-native-css/components/View";
-import { registerCSS, testID } from "react-native-css/jest";
-import { useNativeVariable } from "react-native-css/native";
+import type { StyleDescriptor } from "nitro-ui-css/compiler";
+import { Text } from "nitro-ui-css/components/Text";
+import { View } from "nitro-ui-css/components/View";
+import { registerCSS, testID } from "nitro-ui-css/jest";
+import { useNativeVariable } from "nitro-ui-css/native";
 
 import type { Getter } from "../../native/reactivity";
 import { resolveValue } from "../../native/styles/resolve";

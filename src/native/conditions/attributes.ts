@@ -1,4 +1,4 @@
-import type { AttributeQuery } from "react-native-css/compiler";
+import type { AttributeQuery } from "nitro-ui-css/compiler";
 
 import type { RenderGuard } from "./guards";
 

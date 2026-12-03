@@ -1,4 +1,4 @@
-import { commaListItems } from "react-native-css/utilities";
+import { commaListItems } from "nitro-ui-css/utilities";
 
 import type { StyleFunctionResolver } from "../resolve";
 

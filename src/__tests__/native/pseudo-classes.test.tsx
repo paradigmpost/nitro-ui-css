@@ -1,8 +1,8 @@
 import { act, fireEvent, render, screen } from "@testing-library/react-native";
-import { Pressable } from "react-native-css/components/Pressable";
-import { TextInput } from "react-native-css/components/TextInput";
-import { View } from "react-native-css/components/View";
-import { registerCSS, testID } from "react-native-css/jest";
+import { Pressable } from "nitro-ui-css/components/Pressable";
+import { TextInput } from "nitro-ui-css/components/TextInput";
+import { View } from "nitro-ui-css/components/View";
+import { registerCSS, testID } from "nitro-ui-css/jest";
 
 const children = undefined;
 

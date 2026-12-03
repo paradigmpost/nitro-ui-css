@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react-native";
 import { transform } from "lightningcss";
-import { View } from "react-native-css/components";
-import { registerCSS } from "react-native-css/jest";
+import { View } from "nitro-ui-css/components";
+import { registerCSS } from "nitro-ui-css/jest";
 
 describe.each([false, true])("prop mapping (optimized: %s)", (minify) => {
   test.each([

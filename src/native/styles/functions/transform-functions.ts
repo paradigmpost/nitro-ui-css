@@ -1,8 +1,5 @@
-import type { StyleDescriptor } from "react-native-css/compiler";
-import {
-  commaListItems,
-  isStyleDescriptorArray,
-} from "react-native-css/utilities";
+import type { StyleDescriptor } from "nitro-ui-css/compiler";
+import { commaListItems, isStyleDescriptorArray } from "nitro-ui-css/utilities";
 
 import type { SimpleResolveValue, StyleFunctionResolver } from "../resolve";
 import { scaleFactor } from "../scale-factor";

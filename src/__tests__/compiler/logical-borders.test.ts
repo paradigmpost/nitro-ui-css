@@ -1,4 +1,4 @@
-import { compile } from "react-native-css/compiler";
+import { compile } from "nitro-ui-css/compiler";
 
 const getRule = (css: string) => {
   const compiled = compile(`.my-class { ${css} }`);

@@ -2,7 +2,7 @@
 import {
   isStyleDescriptorArray,
   isStyleFunction,
-} from "react-native-css/utilities";
+} from "nitro-ui-css/utilities";
 
 import { setDeepPath } from "../../objects";
 import { ShortHandSymbol } from "../constants";

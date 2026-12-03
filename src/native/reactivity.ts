@@ -5,7 +5,7 @@ import type { ColorSchemeName, LayoutRectangle } from "react-native";
 
 import { Appearance as NitroAppearance } from "nitro-ui-renderer";
 
-import type { StyleDescriptor } from "react-native-css/compiler";
+import type { StyleDescriptor } from "nitro-ui-css/compiler";
 
 import type { ReducedMotionPreference } from "../runtime.types";
 

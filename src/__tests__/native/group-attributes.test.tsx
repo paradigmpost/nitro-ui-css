@@ -1,8 +1,8 @@
 import { memo } from "react";
 
 import { render, screen } from "@testing-library/react-native";
-import { View } from "react-native-css/components";
-import { registerCSS } from "react-native-css/jest";
+import { View } from "nitro-ui-css/components";
+import { registerCSS } from "nitro-ui-css/jest";
 
 const Child = memo(() => <View testID="child" className="child" />);
 

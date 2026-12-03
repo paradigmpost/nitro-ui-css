@@ -1,4 +1,4 @@
-import { compile } from "react-native-css/compiler";
+import { compile } from "nitro-ui-css/compiler";
 
 test("test compiler", () => {
   const compiled = compile(

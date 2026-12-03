@@ -27,7 +27,7 @@ afterEach(() => {
 });
 
 function reported(): string[] {
-  return written.filter((message) => message.startsWith("react-native-css:"));
+  return written.filter((message) => message.startsWith("nitro-ui-css:"));
 }
 
 function runTransform(options: {
@@ -65,7 +65,7 @@ test("a dropped declaration reaches the terminal running the bundler", async () 
 
   expect(reported()).toStrictEqual([
     [
-      `react-native-css: ${join("src", "surfaced.css")} - 2 declarations dropped, no React Native equivalent`,
+      `nitro-ui-css: ${join("src", "surfaced.css")} - 2 declarations dropped, no React Native equivalent`,
       "  properties: float",
       "  values: z-index: auto",
     ].join("\n"),

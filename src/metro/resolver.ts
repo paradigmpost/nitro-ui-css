@@ -34,11 +34,11 @@ export function nativeResolver(
   }
 
   if (moduleName === "react-native") {
-    return resolver(context, `react-native-css/components`, platform);
+    return resolver(context, `nitro-ui-css/components`, platform);
   } else if (moduleName === "react-native-safe-area-context") {
     return resolver(
       context,
-      `react-native-css/components/react-native-safe-area-context`,
+      `nitro-ui-css/components/react-native-safe-area-context`,
       platform,
     );
   } else if (
@@ -48,11 +48,7 @@ export function nativeResolver(
     const module = filename.split(".").at(0);
 
     if (module && allowedModules.has(module)) {
-      return resolver(
-        context,
-        `react-native-css/components/${module}`,
-        platform,
-      );
+      return resolver(context, `nitro-ui-css/components/${module}`, platform);
     }
   }
 
@@ -94,5 +90,5 @@ export function webResolver(
     return resolution;
   }
 
-  return resolver(context, `react-native-css/components/${module}`, platform);
+  return resolver(context, `nitro-ui-css/components/${module}`, platform);
 }

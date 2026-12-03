@@ -5,7 +5,7 @@ import {
   type PropsWithChildren,
 } from "react";
 
-import type { StyleDescriptor } from "react-native-css/compiler";
+import type { StyleDescriptor } from "nitro-ui-css/compiler";
 
 import {
   toVariableRecord,

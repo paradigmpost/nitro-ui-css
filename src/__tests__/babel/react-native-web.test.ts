@@ -29,7 +29,7 @@ describe("react-native-web", () => {
       {
         code: `import { type View, Text } from 'react-native-web';`,
         output: `import { type View } from "react-native-web";
-import { Text } from "react-native-css/components/Text";`,
+import { Text } from "nitro-ui-css/components/Text";`,
         babelOptions: { parserOpts: { plugins: ["typescript"] } },
       },
       {
@@ -39,32 +39,32 @@ import { Text } from "react-native-css/components/Text";`,
       },
       {
         code: `import NativeView from 'react-native-web/dist/exports/View';`,
-        output: `import { View as NativeView } from "react-native-css/components/View";`,
+        output: `import { View as NativeView } from "nitro-ui-css/components/View";`,
       },
       /* import tests */
       {
         code: `import 'react-native-web';`,
-        output: `import "react-native-css/components";`,
+        output: `import "nitro-ui-css/components";`,
       },
       {
         code: `import ReactNativeWeb from 'react-native-web';`,
-        output: `import ReactNativeWeb from "react-native-css/components";`,
+        output: `import ReactNativeWeb from "nitro-ui-css/components";`,
       },
       {
         code: `import { View } from 'react-native-web';`,
-        output: `import { View } from "react-native-css/components/View";`,
+        output: `import { View } from "nitro-ui-css/components/View";`,
       },
       {
         code: `import View from 'react-native-web/dist/cjs/View';`,
-        output: `import { View } from "react-native-css/components/View";`,
+        output: `import { View } from "nitro-ui-css/components/View";`,
       },
       {
         code: `import View from 'react-native-web/dist/modules/View';`,
-        output: `import { View } from "react-native-css/components/View";`,
+        output: `import { View } from "nitro-ui-css/components/View";`,
       },
       {
         code: `import View from '../View';`,
-        output: `import { View } from "react-native-css/components/View";`,
+        output: `import { View } from "nitro-ui-css/components/View";`,
         babelOptions: {
           filename: "react-native-web/dist/modules/ScrollView/index.js",
         },
@@ -73,55 +73,47 @@ import { Text } from "react-native-css/components/Text";`,
       /* require() tests */
       {
         code: `const { Text } = require('react-native-web');`,
-        output: `const { Text } = require("react-native-css/components/Text");`,
+        output: `const { Text } = require("nitro-ui-css/components/Text");`,
       },
       {
         code: `const Text = require('react-native-web/dist/modules/Text');`,
-        output: `const { Text } = require("react-native-css/components/Text");`,
+        output: `const { Text } = require("nitro-ui-css/components/Text");`,
       },
       {
         code: `const _Text = require('react-native-web/dist/modules/Text');`,
-        output: `const { Text: _Text } = require("react-native-css/components/Text");`,
+        output: `const { Text: _Text } = require("nitro-ui-css/components/Text");`,
       },
       {
         code: `const Text = require('react-native-web/dist/cjs/Text');`,
-        output: `const { Text } = require("react-native-css/components/Text");`,
+        output: `const { Text } = require("nitro-ui-css/components/Text");`,
       },
       {
         code: `const _Text = require('react-native-web/dist/cjs/Text');`,
-        output: `const { Text: _Text } = require("react-native-css/components/Text");`,
+        output: `const { Text: _Text } = require("nitro-ui-css/components/Text");`,
       },
       {
         code: `const Text = require('react-native-web/dist/exports/Text');`,
-        output: `const { Text } = require("react-native-css/components/Text");`,
+        output: `const { Text } = require("nitro-ui-css/components/Text");`,
       },
       {
         code: `const _Text = require('react-native-web/dist/exports/Text');`,
-        output: `const { Text: _Text } = require("react-native-css/components/Text");`,
+        output: `const { Text: _Text } = require("nitro-ui-css/components/Text");`,
       },
       {
         code: `const _Text = _interopRequireDefault(require('react-native-web/dist/Text'));`,
-        output: `const _Text = _interopRequireDefault(
-  require("react-native-css/components/Text"),
-);`,
+        output: `const _Text = _interopRequireDefault(require("nitro-ui-css/components/Text"));`,
       },
       {
         code: `const _Text = _interopRequireDefault(require('react-native-web/dist/modules/Text'));`,
-        output: `const _Text = _interopRequireDefault(
-  require("react-native-css/components/Text"),
-);`,
+        output: `const _Text = _interopRequireDefault(require("nitro-ui-css/components/Text"));`,
       },
       {
         code: `const _Text = _interopRequireDefault(require('react-native-web/dist/cjs/Text'));`,
-        output: `const _Text = _interopRequireDefault(
-  require("react-native-css/components/Text"),
-);`,
+        output: `const _Text = _interopRequireDefault(require("nitro-ui-css/components/Text"));`,
       },
       {
         code: `const View = _interopRequireDefault(require('../View'));`,
-        output: `const View = _interopRequireDefault(
-  require("react-native-css/components/View"),
-);`,
+        output: `const View = _interopRequireDefault(require("nitro-ui-css/components/View"));`,
         babelOptions: {
           filename: "react-native-web/dist/modules/ScrollView/index.js",
         },

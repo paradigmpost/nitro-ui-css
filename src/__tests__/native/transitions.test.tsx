@@ -1,8 +1,8 @@
 import { StyleSheet } from "react-native";
 
 import { render, screen } from "@testing-library/react-native";
-import { View } from "react-native-css/components/View";
-import { registerCSS, testID } from "react-native-css/jest";
+import { View } from "nitro-ui-css/components/View";
+import { registerCSS, testID } from "nitro-ui-css/jest";
 
 // Observe the engine's transition contract before Reanimated consumes it.
 // Intermediate frame and final rendering assertions belong to the native suite.

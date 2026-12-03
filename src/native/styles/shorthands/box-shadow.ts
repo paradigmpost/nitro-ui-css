@@ -1,7 +1,4 @@
-import {
-  isCommaList,
-  isStyleDescriptorArray,
-} from "react-native-css/utilities";
+import { isCommaList, isStyleDescriptorArray } from "nitro-ui-css/utilities";
 
 import type { StyleFunctionResolver } from "../resolve";
 import { shorthandHandler } from "./_handler";

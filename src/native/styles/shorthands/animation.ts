@@ -1,5 +1,5 @@
 /* eslint-disable */
-import { StyleCollection } from "react-native-css/native-internal";
+import { StyleCollection } from "nitro-ui-css/native-internal";
 
 import { applyShorthand } from "../../objects";
 import type { StyleFunctionResolver } from "../resolve";

@@ -2,7 +2,7 @@ import path from "node:path";
 
 import ts from "typescript";
 
-// `native/conditions/index.d.ts` imports `StyleRule` from `react-native-css/compiler`, so a Node
+// `native/conditions/index.d.ts` imports `StyleRule` from `nitro-ui-css/compiler`, so a Node
 // global in that surface is a TS2591 inside `node_modules` for any consumer without `@types/node`.
 const COMPILER_ENTRY = path.join(__dirname, "../../compiler/index.ts");
 

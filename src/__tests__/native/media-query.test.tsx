@@ -1,9 +1,9 @@
 import { Appearance, PixelRatio } from "react-native";
 
 import { act, render, screen } from "@testing-library/react-native";
-import { View } from "react-native-css/components/View";
-import { registerCSS, testID } from "react-native-css/jest";
-import { colorScheme } from "react-native-css/runtime";
+import { View } from "nitro-ui-css/components/View";
+import { registerCSS, testID } from "nitro-ui-css/jest";
+import { colorScheme } from "nitro-ui-css/runtime";
 
 import { dimensions, reducedMotion } from "../../native/reactivity";
 

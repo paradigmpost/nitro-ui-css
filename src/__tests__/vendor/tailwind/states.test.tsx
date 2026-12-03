@@ -1,10 +1,10 @@
 import { fireEvent, screen } from "@testing-library/react-native";
-import type { StyleRule } from "react-native-css/compiler";
-import { Switch, TextInput, View } from "react-native-css/components";
+import type { StyleRule } from "nitro-ui-css/compiler";
+import { Switch, TextInput, View } from "nitro-ui-css/components";
 import {
   Specificity,
   specificityCompareFn,
-} from "react-native-css/utilities/specificity";
+} from "nitro-ui-css/utilities/specificity";
 
 import { render } from "./_tailwind";
 

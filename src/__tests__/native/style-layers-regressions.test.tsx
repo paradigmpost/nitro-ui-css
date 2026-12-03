@@ -1,11 +1,11 @@
 import { Animated, View as RNView, StyleSheet } from "react-native";
 
 import { act, render } from "@testing-library/react-native";
-import { Pressable } from "react-native-css/components/Pressable";
-import { ScrollView } from "react-native-css/components/ScrollView";
-import { registerCSS, testID } from "react-native-css/jest";
-import { styled } from "react-native-css/native";
-import { VAR_SYMBOL } from "react-native-css/native/reactivity";
+import { Pressable } from "nitro-ui-css/components/Pressable";
+import { ScrollView } from "nitro-ui-css/components/ScrollView";
+import { registerCSS, testID } from "nitro-ui-css/jest";
+import { styled } from "nitro-ui-css/native";
+import { VAR_SYMBOL } from "nitro-ui-css/native/reactivity";
 
 // Each case renders as it does in Nativewind v4, which applies the class, then the inline style, then !important
 

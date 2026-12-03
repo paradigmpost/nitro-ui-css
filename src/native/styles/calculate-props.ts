@@ -4,8 +4,8 @@ import type {
   StyleDeclaration,
   StyleDescriptor,
   StyleRule,
-} from "react-native-css/compiler";
-import { Specificity as S } from "react-native-css/utilities";
+} from "nitro-ui-css/compiler";
+import { Specificity as S } from "nitro-ui-css/utilities";
 
 import type { RenderGuard } from "../conditions/guards";
 import { applyValue } from "../objects";

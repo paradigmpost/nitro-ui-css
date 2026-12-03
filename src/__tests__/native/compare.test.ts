@@ -2,7 +2,7 @@ import { act } from "@testing-library/react-native";
 import type {
   MediaFeatureComparison,
   MediaFeatureOperand,
-} from "react-native-css/compiler";
+} from "nitro-ui-css/compiler";
 
 import {
   compareMediaFeature,

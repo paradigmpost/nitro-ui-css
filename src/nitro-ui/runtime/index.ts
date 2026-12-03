@@ -1,7 +1,7 @@
 /**
  * react-native-css's runtime for NitroUI components: `styled()` and `useCssElement()` turn
  * className into NitroUI's `layout`, `style` and text props. The rest of the runtime (variables,
- * color scheme, StyleCollection) is react-native-css's own, from `react-native-css`.
+ * color scheme, StyleCollection) is react-native-css's own, from `nitro-ui-css`.
  */
 export {
   styled,

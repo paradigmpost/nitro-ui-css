@@ -1,11 +1,11 @@
 import { Platform } from "react-native";
 
 import { act, fireEvent, render, screen } from "@testing-library/react-native";
-import { compile } from "react-native-css/compiler";
-import { View } from "react-native-css/components/View";
-import { registerCSS } from "react-native-css/jest";
-import { StyleCollection } from "react-native-css/native";
-import { colorScheme } from "react-native-css/runtime";
+import { compile } from "nitro-ui-css/compiler";
+import { View } from "nitro-ui-css/components/View";
+import { registerCSS } from "nitro-ui-css/jest";
+import { StyleCollection } from "nitro-ui-css/native";
+import { colorScheme } from "nitro-ui-css/runtime";
 
 import {
   DEFAULT_CONTAINER_NAME,

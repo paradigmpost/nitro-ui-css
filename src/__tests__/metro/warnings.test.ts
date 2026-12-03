@@ -54,7 +54,7 @@ afterEach(() => {
 
 // Metro's own dependencies also write to console.warn, so assertions read this package's lines
 function reported(): string[] {
-  return written.filter((message) => message.startsWith("react-native-css:"));
+  return written.filter((message) => message.startsWith("nitro-ui-css:"));
 }
 
 describe("formatCompilerWarnings", () => {
@@ -65,7 +65,7 @@ describe("formatCompilerWarnings", () => {
       }),
     ).toBe(
       [
-        "react-native-css: src/global.css - 1 declaration dropped, no React Native equivalent",
+        "nitro-ui-css: src/global.css - 1 declaration dropped, no React Native equivalent",
         "  properties: float",
       ].join("\n"),
     );
@@ -91,7 +91,7 @@ describe("formatCompilerWarnings", () => {
       ),
     ).toBe(
       [
-        "react-native-css: src/global.css - 1 declaration dropped, no React Native equivalent; 1 syntax warning",
+        "nitro-ui-css: src/global.css - 1 declaration dropped, no React Native equivalent; 1 syntax warning",
         "  syntax: Unknown at rule: @unknown-thing",
         "  properties: float",
       ].join("\n"),
@@ -107,7 +107,7 @@ describe("formatCompilerWarnings", () => {
       ),
     ).toBe(
       [
-        "react-native-css: src/global.css - 1 syntax warning",
+        "nitro-ui-css: src/global.css - 1 syntax warning",
         "  syntax: Unknown at rule: @unknown-a",
       ].join("\n"),
     );
@@ -120,7 +120,7 @@ describe("formatCompilerWarnings", () => {
       ),
     ).toBe(
       [
-        "react-native-css: src/global.css - 2 syntax warnings",
+        "nitro-ui-css: src/global.css - 2 syntax warnings",
         "  syntax: Unknown at rule: @unknown-a; Unknown at rule: @unknown-b",
       ].join("\n"),
     );
@@ -144,7 +144,7 @@ describe("formatCompilerWarnings", () => {
       ),
     ).toBe(
       [
-        "react-native-css: src/global.css - 3 declarations dropped, no React Native equivalent",
+        "nitro-ui-css: src/global.css - 3 declarations dropped, no React Native equivalent",
         "  properties: float",
       ].join("\n"),
     );
@@ -160,7 +160,7 @@ describe("formatCompilerWarnings", () => {
       ),
     ).toBe(
       [
-        "react-native-css: src/global.css - 2 declarations dropped, no React Native equivalent",
+        "nitro-ui-css: src/global.css - 2 declarations dropped, no React Native equivalent",
         "  properties: float",
         "  values: z-index: auto",
       ].join("\n"),
@@ -175,7 +175,7 @@ describe("formatCompilerWarnings", () => {
       ),
     ).toBe(
       [
-        "react-native-css: src/global.css - 2 declarations dropped, no React Native equivalent",
+        "nitro-ui-css: src/global.css - 2 declarations dropped, no React Native equivalent",
         "  values: line-height: 0.5; z-index: auto",
       ].join("\n"),
     );
@@ -188,7 +188,7 @@ describe("formatCompilerWarnings", () => {
       }),
     ).toBe(
       [
-        "react-native-css: src/global.css - 1 declaration dropped, no React Native equivalent",
+        "nitro-ui-css: src/global.css - 1 declaration dropped, no React Native equivalent",
         "  values: line-height: 0.5",
       ].join("\n"),
     );
@@ -202,7 +202,7 @@ describe("formatCompilerWarnings", () => {
       formatCompilerWarnings(warnings, { displayPath: "src/global.css" }),
     ).toBe(
       [
-        "react-native-css: src/global.css - 1 declaration dropped, no React Native equivalent",
+        "nitro-ui-css: src/global.css - 1 declaration dropped, no React Native equivalent",
         `  values: line-height: {"type":"function","value":{"type":"calc","value":{"type":"s...`,
       ].join("\n"),
     );
@@ -224,7 +224,7 @@ describe("formatCompilerWarnings", () => {
       ),
     ).toBe(
       [
-        "react-native-css: src/global.css - 3 declarations dropped, no React Native equivalent",
+        "nitro-ui-css: src/global.css - 3 declarations dropped, no React Native equivalent",
         "  functions: attr(), env()",
       ].join("\n"),
     );
@@ -237,7 +237,7 @@ describe("formatCompilerWarnings", () => {
       }),
     ).toBe(
       [
-        "react-native-css: src/global.css - 15 declarations dropped, no React Native equivalent",
+        "nitro-ui-css: src/global.css - 15 declarations dropped, no React Native equivalent",
         "  properties: backdrop-filter, background-blend-mode, background-position, border-spacing, break-after, break-before, clear, font-variant-numeric, mix-blend-mode, order (+5 more)",
         `  Set reactNativeCSS.warnings to "verbose" for the full list, or "none" to silence this.`,
       ].join("\n"),
@@ -252,7 +252,7 @@ describe("formatCompilerWarnings", () => {
       }),
     ).toBe(
       [
-        "react-native-css: src/global.css - 15 declarations dropped, no React Native equivalent",
+        "nitro-ui-css: src/global.css - 15 declarations dropped, no React Native equivalent",
         "  properties: backdrop-filter, background-blend-mode, background-position, border-spacing, break-after, break-before, clear, font-variant-numeric, mix-blend-mode, order, resize, touch-action, transform-origin, white-space, will-change",
       ].join("\n"),
     );
@@ -265,7 +265,7 @@ describe("formatCompilerWarnings", () => {
       }),
     ).toBe(
       [
-        "react-native-css: src/global.css - 7 declarations dropped, no React Native equivalent",
+        "nitro-ui-css: src/global.css - 7 declarations dropped, no React Native equivalent",
         "  values: border-style: double, groove, hidden, inset, none (+2 more)",
         `  Set reactNativeCSS.warnings to "verbose" for the full list, or "none" to silence this.`,
       ].join("\n"),
@@ -280,7 +280,7 @@ describe("formatCompilerWarnings", () => {
       }),
     ).toBe(
       [
-        "react-native-css: src/global.css - 7 declarations dropped, no React Native equivalent",
+        "nitro-ui-css: src/global.css - 7 declarations dropped, no React Native equivalent",
         "  values: border-style: double, groove, hidden, inset, none, outset, ridge",
       ].join("\n"),
     );
@@ -296,7 +296,7 @@ describe("reportCompilerWarnings", () => {
 
     expect(reported()).toStrictEqual([
       [
-        `react-native-css: ${join("src", "reports.css")} - 1 declaration dropped, no React Native equivalent`,
+        `nitro-ui-css: ${join("src", "reports.css")} - 1 declaration dropped, no React Native equivalent`,
         "  properties: float",
       ].join("\n"),
     ]);
@@ -392,7 +392,7 @@ describe("reportCompilerWarnings", () => {
       projectRoot: PROJECT_ROOT,
     });
 
-    expect(reported()[0]).toContain(`react-native-css: ${filename} -`);
+    expect(reported()[0]).toContain(`nitro-ui-css: ${filename} -`);
   });
 });
 

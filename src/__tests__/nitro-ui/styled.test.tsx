@@ -1,6 +1,6 @@
 import { act, render } from "@testing-library/react-native";
-import { registerCSS } from "react-native-css/jest";
-import { styled } from "react-native-css/nitro-ui/runtime";
+import { registerCSS } from "nitro-ui-css/jest";
+import { styled } from "nitro-ui-css/nitro-ui/runtime";
 
 // Stands in for a NitroUI component, which can't render under Jest: records the props it gets.
 let received: Record<string, unknown> = {};

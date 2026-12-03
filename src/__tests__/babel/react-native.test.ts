@@ -30,7 +30,7 @@ describe("react-native", () => {
       {
         code: `import { type View, Text } from 'react-native';`,
         output: `import { type View } from "react-native";
-import { Text } from "react-native-css/components/Text";`,
+import { Text } from "nitro-ui-css/components/Text";`,
         babelOptions: { parserOpts: { plugins: ["typescript"] } },
       },
       {
@@ -40,15 +40,15 @@ import { Text } from "react-native-css/components/Text";`,
       },
       {
         code: `import NativeView from 'react-native/Libraries/Components/View/View';`,
-        output: `import { View as NativeView } from "react-native-css/components/View";`,
+        output: `import { View as NativeView } from "nitro-ui-css/components/View";`,
       },
       {
         code: `import 'react-native';`,
-        output: `import "react-native-css/components";`,
+        output: `import "nitro-ui-css/components";`,
       },
       {
         code: `import ReactNative from 'react-native';`,
-        output: `import ReactNative from "react-native-css/components";`,
+        output: `import ReactNative from "nitro-ui-css/components";`,
       },
       {
         code: `import { Platform } from 'react-native';`,
@@ -56,22 +56,22 @@ import { Text } from "react-native-css/components/Text";`,
       },
       {
         code: `import ReactNative, { Text } from 'react-native';`,
-        output: `import ReactNative from "react-native-css/components";
-import { Text } from "react-native-css/components/Text";`,
+        output: `import ReactNative from "nitro-ui-css/components";
+import { Text } from "nitro-ui-css/components/Text";`,
       },
       {
         code: `import { View as RNView } from 'react-native';`,
-        output: `import { View as RNView } from "react-native-css/components/View";`,
+        output: `import { View as RNView } from "nitro-ui-css/components/View";`,
       },
       {
         code: `import ReactNative, { Text, Platform } from 'react-native';`,
-        output: `import ReactNative from "react-native-css/components";
-import { Text } from "react-native-css/components/Text";
+        output: `import ReactNative from "nitro-ui-css/components";
+import { Text } from "nitro-ui-css/components/Text";
 import { Platform } from "react-native";`,
       },
       {
         code: `import View from '../View/View';`,
-        output: `import { View } from "react-native-css/components/View";`,
+        output: `import { View } from "nitro-ui-css/components/View";`,
         babelOptions: {
           filename:
             "react-native/Libraries/Components/ScrollView/ScrollView.js",
@@ -79,15 +79,15 @@ import { Platform } from "react-native";`,
       },
       {
         code: `const { View } = require('react-native');`,
-        output: `const { View } = require("react-native-css/components/View");`,
+        output: `const { View } = require("nitro-ui-css/components/View");`,
       },
       {
         code: `const { Platform, View } = require('react-native');`,
-        output: `const { Platform } = require("react-native");\nconst { View } = require("react-native-css/components/View");`,
+        output: `const { Platform } = require("react-native");\nconst { View } = require("nitro-ui-css/components/View");`,
       },
       {
         code: `const ReactNative = require('react-native');`,
-        output: `const ReactNative = require("react-native-css/components");`,
+        output: `const ReactNative = require("nitro-ui-css/components");`,
       },
     ]),
   });

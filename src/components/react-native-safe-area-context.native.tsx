@@ -4,11 +4,11 @@ import {
   useCssElement,
   type StyledConfiguration,
   type StyledProps,
-} from "react-native-css";
+} from "nitro-ui-css";
 import {
   VariableContext,
   VariableContextProvider,
-} from "react-native-css/native-internal";
+} from "nitro-ui-css/native-internal";
 import {
   SafeAreaProvider as OriginalSafeAreaProvider,
   SafeAreaView as OriginalSafeAreaView,

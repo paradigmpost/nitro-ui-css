@@ -1,5 +1,5 @@
 const { getDefaultConfig } = require("@expo/metro-config");
-const { withReactNativeCSS } = require("react-native-css/metro");
+const { withReactNativeCSS } = require("nitro-ui-css/metro");
 
 /**
  * Metro configuration
@@ -22,8 +22,8 @@ config.resolver.nodeModulesPaths = [
 /**
  * This is only required because this example app lives inside of the `react-native-css` repo.
  *
- * The root tsconfig maps `react-native-css/*` to `./src/*`, so Metro resolves
- * `react-native-css/components` to `src/components/index.ts`, which exists only
+ * The root tsconfig maps `nitro-ui-css/*` to `./src/*`, so Metro resolves
+ * `nitro-ui-css/components` to `src/components/index.ts`, which exists only
  * for types. Its `export * from "react-native"` compiles to `__esModule`
  * getters, and Fast Refresh reads every one of them, including
  * `PushNotificationIOS`, which throws on iOS. Load the runtime entry instead,

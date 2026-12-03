@@ -1,4 +1,4 @@
-import { compile } from "react-native-css/compiler";
+import { compile } from "nitro-ui-css/compiler";
 
 const RED = { color: "#f00" } as const;
 const INHERITED_COLOR = [["__rn-css-color", "#f00"]] as const;

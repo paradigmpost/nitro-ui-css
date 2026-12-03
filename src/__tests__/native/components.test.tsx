@@ -9,15 +9,15 @@ import {
 } from "react-native";
 
 import { render } from "@testing-library/react-native";
-import { copyComponentProperties } from "react-native-css/components/copyComponentProperties";
-import { KeyboardAvoidingView } from "react-native-css/components/KeyboardAvoidingView";
-import { TextInput } from "react-native-css/components/TextInput";
-import { registerCSS, testID } from "react-native-css/jest";
-import { useCssElement } from "react-native-css/native";
+import { copyComponentProperties } from "nitro-ui-css/components/copyComponentProperties";
+import { KeyboardAvoidingView } from "nitro-ui-css/components/KeyboardAvoidingView";
+import { TextInput } from "nitro-ui-css/components/TextInput";
+import { registerCSS, testID } from "nitro-ui-css/jest";
+import { useCssElement } from "nitro-ui-css/native";
 import type {
   StyledConfiguration,
   StyledProps,
-} from "react-native-css/runtime.types";
+} from "nitro-ui-css/runtime.types";
 
 test("Component preserves props when mapping specifies 'target: false'", () => {
   registerCSS(`.sign-in { color: orange; }`);

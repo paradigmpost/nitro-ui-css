@@ -1,6 +1,6 @@
 /* eslint-disable */
-import type { StyleDescriptor } from "react-native-css/compiler";
-import { registeredInheritance } from "react-native-css/native-internal";
+import type { StyleDescriptor } from "nitro-ui-css/compiler";
+import { registeredInheritance } from "nitro-ui-css/native-internal";
 
 import type { ComponentState } from "../react/useNativeCss";
 import type {

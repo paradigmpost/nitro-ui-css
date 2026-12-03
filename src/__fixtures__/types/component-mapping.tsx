@@ -1,9 +1,9 @@
 /* eslint-disable @typescript-eslint/no-deprecated -- Verify the supported vars migration input. */
 import { FlatList, Pressable, ScrollView } from "react-native";
 
-import { vars as publicVars } from "react-native-css";
-import { View } from "react-native-css/components";
-import { styled, vars } from "react-native-css/native";
+import { vars as publicVars } from "nitro-ui-css";
+import { View } from "nitro-ui-css/components";
+import { styled, vars } from "nitro-ui-css/native";
 
 // Type checks cover recursive React Native component props without widening paths.
 styled(FlatList, { className: "style" });

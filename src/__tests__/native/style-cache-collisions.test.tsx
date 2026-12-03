@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react-native";
-import { View } from "react-native-css/components/View";
-import { registerCSS } from "react-native-css/jest";
+import { View } from "nitro-ui-css/components/View";
+import { registerCSS } from "nitro-ui-css/jest";
 
 // Every element matches a distinct pair of rules, so a cache key shared by two of them would render
 // one element with the other's styles. All stay mounted, so every entry is live at once.

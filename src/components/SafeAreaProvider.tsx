@@ -1,1 +1,1 @@
-export { SafeAreaProvider } from "react-native-css/components/react-native-safe-area-context";
+export { SafeAreaProvider } from "nitro-ui-css/components/react-native-safe-area-context";

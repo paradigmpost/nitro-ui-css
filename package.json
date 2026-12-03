@@ -1,7 +1,7 @@
 {
-  "name": "react-native-css",
+  "name": "nitro-ui-css",
   "version": "3.0.7",
-  "description": "Use CSS stylesheets in React Native",
+  "description": "Use CSS stylesheets in NitroUI",
   "exports": {
     ".": {
       "source": "./src/index.ts",
@@ -270,6 +270,8 @@
     "typecheck": "tsc --noEmit"
   },
   "keywords": [
+    "nitro-ui",
+    "nitro-ui-css",
     "react-native",
     "ios",
     "android",

@@ -1,10 +1,10 @@
 import { StyleSheet, View, type StyleProp, type ViewStyle } from "react-native";
 
 import { render, screen } from "@testing-library/react-native";
-import { VariableContextProvider } from "react-native-css";
-import { View as CssView } from "react-native-css/components/View";
-import { registerCSS, testID } from "react-native-css/jest";
-import { styled } from "react-native-css/runtime";
+import { VariableContextProvider } from "nitro-ui-css";
+import { View as CssView } from "nitro-ui-css/components/View";
+import { registerCSS, testID } from "nitro-ui-css/jest";
+import { styled } from "nitro-ui-css/runtime";
 
 const children = undefined;
 

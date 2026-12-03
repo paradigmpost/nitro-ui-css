@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react-native";
-import { TextInput } from "react-native-css/components/TextInput";
-import { registerCSS, testID } from "react-native-css/jest";
+import { TextInput } from "nitro-ui-css/components/TextInput";
+import { registerCSS, testID } from "nitro-ui-css/jest";
 
 // Android's TextInput keeps its theme padding unless it sees padding,
 // paddingVertical/paddingHorizontal or a physical side, so a one-value

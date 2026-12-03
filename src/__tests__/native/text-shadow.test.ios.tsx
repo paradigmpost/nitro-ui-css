@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react-native";
-import { Text } from "react-native-css/components/Text";
-import { registerCSS, testID } from "react-native-css/jest";
+import { Text } from "nitro-ui-css/components/Text";
+import { registerCSS, testID } from "nitro-ui-css/jest";
 
 describe("text-shadow", () => {
   test("<offsetX> <offsetY>", () => {

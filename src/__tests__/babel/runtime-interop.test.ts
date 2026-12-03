@@ -43,7 +43,7 @@ test.each([
        const Text = _interopRequireDefault(require(${JSON.stringify(source)}));
        module.exports = Text.default;`,
       {
-        "react-native-css/components/Text": {
+        "nitro-ui-css/components/Text": {
           __esModule: true,
           default: component,
           Text: component,
@@ -59,7 +59,7 @@ test("preserves the default wrapper for a CommonJS component", () => {
       `function _interopRequireDefault(value) { return value && value.__esModule ? value : { default: value }; }
        const Text = _interopRequireDefault(require("react-native-web/dist/Text"));
        module.exports = Text.default;`,
-      { "react-native-css/components/Text": component },
+      { "nitro-ui-css/components/Text": component },
     ),
   ).toBe(component);
 });

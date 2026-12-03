@@ -2,9 +2,9 @@ import { Appearance, Dimensions } from "react-native";
 
 import { inspect } from "node:util";
 
-import { compile, type CompilerOptions } from "react-native-css/compiler";
-import { StyleCollection } from "react-native-css/native";
-import { resetVariableRegistries } from "react-native-css/native-internal";
+import { compile, type CompilerOptions } from "nitro-ui-css/compiler";
+import { StyleCollection } from "nitro-ui-css/native";
+import { resetVariableRegistries } from "nitro-ui-css/native-internal";
 
 import { colorScheme, dimensions } from "../native/reactivity";
 
@@ -17,7 +17,7 @@ declare global {
   }
 }
 
-export const testID = "react-native-css";
+export const testID = "nitro-ui-css";
 
 beforeEach(() => {
   StyleCollection.styles.clear();

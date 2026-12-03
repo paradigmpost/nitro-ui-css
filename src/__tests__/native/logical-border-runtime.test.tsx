@@ -2,9 +2,9 @@
 import { StyleSheet } from "react-native";
 
 import { render, screen } from "@testing-library/react-native";
-import { View } from "react-native-css/components/View";
-import { registerCSS } from "react-native-css/jest";
-import { vars } from "react-native-css/native";
+import { View } from "nitro-ui-css/components/View";
+import { registerCSS } from "nitro-ui-css/jest";
+import { vars } from "nitro-ui-css/native";
 
 describe.each(["ltr", "rtl"] as const)("logical borders in %s", (direction) => {
   test.each([

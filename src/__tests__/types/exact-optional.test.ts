@@ -21,12 +21,12 @@ import {
   TouchableWithoutFeedback,
   View,
 } from "react-native";
-import { styled } from "react-native-css";
-import { compile } from "react-native-css/compiler";
-import { compileWithAutoDebug, registerCSS } from "react-native-css/jest";
-import { withReactNativeCSS } from "react-native-css/metro";
-import type { Config } from "react-native-css/native/react/useNativeCss";
-import type { Effect } from "react-native-css/native/reactivity";
+import { styled } from "nitro-ui-css";
+import { compile } from "nitro-ui-css/compiler";
+import { compileWithAutoDebug, registerCSS } from "nitro-ui-css/jest";
+import { withReactNativeCSS } from "nitro-ui-css/metro";
+import type { Config } from "nitro-ui-css/native/react/useNativeCss";
+import type { Effect } from "nitro-ui-css/native/reactivity";
 
 declare const maybe: string | undefined;
 declare const metroConfig: MetroConfig;

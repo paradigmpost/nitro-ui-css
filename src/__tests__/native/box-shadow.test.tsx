@@ -1,10 +1,10 @@
 import { StyleSheet } from "react-native";
 
 import { render, screen } from "@testing-library/react-native";
-import { compile } from "react-native-css/compiler";
-import { View } from "react-native-css/components/View";
-import { registerCSS, testID } from "react-native-css/jest";
-import { StyleCollection } from "react-native-css/native";
+import { compile } from "nitro-ui-css/compiler";
+import { View } from "nitro-ui-css/components/View";
+import { registerCSS, testID } from "nitro-ui-css/jest";
+import { StyleCollection } from "nitro-ui-css/native";
 
 test("single shadow - basic", () => {
   registerCSS(`

@@ -1,5 +1,5 @@
 const { getDefaultConfig } = require("@expo/metro-config");
-const { withReactNativeCSS } = require("react-native-css/metro");
+const { withReactNativeCSS } = require("nitro-ui-css/metro");
 
 /**
  * Metro configuration

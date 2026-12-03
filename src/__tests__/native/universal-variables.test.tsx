@@ -1,13 +1,13 @@
 import { act, render, screen } from "@testing-library/react-native";
-import { VariableContextProvider } from "react-native-css";
-import { compile } from "react-native-css/compiler";
-import { View } from "react-native-css/components/View";
-import { registerCSS } from "react-native-css/jest";
+import { VariableContextProvider } from "nitro-ui-css";
+import { compile } from "nitro-ui-css/compiler";
+import { View } from "nitro-ui-css/components/View";
+import { registerCSS } from "nitro-ui-css/jest";
 import {
   rootVariables,
   StyleCollection,
   universalVariables,
-} from "react-native-css/native-internal";
+} from "nitro-ui-css/native-internal";
 
 test("universal variables do not overwrite the root variable store", () => {
   registerCSS(

@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react-native";
-import { View } from "react-native-css/components/View";
-import { registerCSS } from "react-native-css/jest";
+import { View } from "nitro-ui-css/components/View";
+import { registerCSS } from "nitro-ui-css/jest";
 
 // Current CSS substitution rules ignore unused fallback cycles.
 // https://github.com/w3c/csswg-drafts/issues/11500

@@ -3,7 +3,7 @@
  * `layout` (geometry), `style` (drawing) and text props. NitroUI throws on values it doesn't take,
  * so anything without an equivalent is dropped, with a one-time warning in development.
  *
- * Also `react-native-css/nitro-ui/style`, which imports nothing of react-native-css's runtime, so a
+ * Also `nitro-ui-css/nitro-ui/style`, which imports nothing of react-native-css's runtime, so a
  * `react-native` implementation on NitroUI can use it without an import cycle.
  */
 import type {

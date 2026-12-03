@@ -26,7 +26,7 @@ function parseReactNativeWebSource(source: string, filename: string) {
   }
 
   if (source === "react-native-web") {
-    return { source: "react-native-css/components" };
+    return { source: "nitro-ui-css/components" };
   } else if (source.startsWith("react-native-web/")) {
     const name = source.split("/").at(-1);
     if (!name || !allowedModules.has(name)) {
@@ -34,7 +34,7 @@ function parseReactNativeWebSource(source: string, filename: string) {
     }
 
     return {
-      source: `react-native-css/components/${name}`,
+      source: `nitro-ui-css/components/${name}`,
       name,
     };
   }
@@ -57,7 +57,7 @@ export function handleReactNativeWebImport(
 
   if (specifiers.length === 0) {
     return [
-      t.importDeclaration([], t.stringLiteral("react-native-css/components")),
+      t.importDeclaration([], t.stringLiteral("nitro-ui-css/components")),
     ];
   }
 
@@ -78,7 +78,7 @@ export function handleReactNativeWebImport(
         statements.push(
           t.importDeclaration(
             [t.importSpecifier(specifier.local, t.identifier(name))],
-            t.stringLiteral(`react-native-css/components/${name}`),
+            t.stringLiteral(`nitro-ui-css/components/${name}`),
           ),
         );
       }
@@ -86,7 +86,7 @@ export function handleReactNativeWebImport(
       statements.push(
         t.importDeclaration(
           [specifier],
-          t.stringLiteral("react-native-css/components"),
+          t.stringLiteral("nitro-ui-css/components"),
         ),
       );
     } else {
@@ -104,7 +104,7 @@ export function handleReactNativeWebImport(
         statements.push(
           t.importDeclaration(
             [t.importSpecifier(specifier.local, specifier.imported)],
-            t.stringLiteral(`react-native-css/components/${localName}`),
+            t.stringLiteral(`nitro-ui-css/components/${localName}`),
           ),
         );
       }
@@ -227,7 +227,7 @@ export function handleReactNativeWebObjectPatternRequire(
           ]),
         );
       } else {
-        const newSourceWithName = `react-native-css/components/${name}`;
+        const newSourceWithName = `nitro-ui-css/components/${name}`;
 
         statements.push(
           t.variableDeclaration(path.node.kind, [

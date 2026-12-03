@@ -6,9 +6,9 @@ import {
   render as tlRender,
   type RenderOptions,
 } from "@testing-library/react-native";
-import type { compile } from "react-native-css/compiler";
-import { View } from "react-native-css/components";
-import { registerCSS } from "react-native-css/jest";
+import type { compile } from "nitro-ui-css/compiler";
+import { View } from "nitro-ui-css/components";
+import { registerCSS } from "nitro-ui-css/jest";
 
 const testID = "tailwind";
 

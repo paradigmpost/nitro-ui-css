@@ -2,8 +2,8 @@ import type { ComponentType } from "react";
 import { StyleSheet } from "react-native";
 
 import { render, screen } from "@testing-library/react-native";
-import { View } from "react-native-css/components/View";
-import { registerCSS, testID } from "react-native-css/jest";
+import { View } from "nitro-ui-css/components/View";
+import { registerCSS, testID } from "nitro-ui-css/jest";
 
 // Check the engine output at the Reanimated boundary. Native interpolation is
 // covered by the Release renderer suite, not by a fake getAnimatedStyle helper.

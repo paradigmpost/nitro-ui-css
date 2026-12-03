@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react-native";
-import { View } from "react-native-css/components/View";
-import { registerCSS } from "react-native-css/jest";
+import { View } from "nitro-ui-css/components/View";
+import { registerCSS } from "nitro-ui-css/jest";
 
 // Style queries are unsupported. An unsupported condition must not become an
 // unconditional rule or disappear from a conjunction with a supported size test.

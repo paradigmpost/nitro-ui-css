@@ -1,8 +1,8 @@
 import { StyleSheet } from "react-native";
 
 import { render, screen } from "@testing-library/react-native";
-import { View } from "react-native-css/components/View";
-import { registerCSS } from "react-native-css/jest";
+import { View } from "nitro-ui-css/components/View";
+import { registerCSS } from "nitro-ui-css/jest";
 
 const firstShadow = {
   dropShadow: { offsetX: 0, offsetY: 1, standardDeviation: 2, color: "#000" },

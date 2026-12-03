@@ -4,7 +4,7 @@ import {
   useCssElement,
   type StyledConfiguration,
   type StyledProps,
-} from "react-native-css";
+} from "nitro-ui-css";
 
 import { copyComponentProperties } from "./copyComponentProperties";
 

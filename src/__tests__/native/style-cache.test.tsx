@@ -2,16 +2,16 @@ import { Activity, StrictMode, type ReactNode } from "react";
 import { Button as RNButton, type ButtonProps } from "react-native";
 
 import { act, render, screen } from "@testing-library/react-native";
-import { VariableContextProvider } from "react-native-css";
-import { copyComponentProperties } from "react-native-css/components/copyComponentProperties";
-import { Text } from "react-native-css/components/Text";
-import { View } from "react-native-css/components/View";
-import { registerCSS } from "react-native-css/jest";
-import { useCssElement } from "react-native-css/native";
+import { VariableContextProvider } from "nitro-ui-css";
+import { copyComponentProperties } from "nitro-ui-css/components/copyComponentProperties";
+import { Text } from "nitro-ui-css/components/Text";
+import { View } from "nitro-ui-css/components/View";
+import { registerCSS } from "nitro-ui-css/jest";
+import { useCssElement } from "nitro-ui-css/native";
 import type {
   StyledConfiguration,
   StyledProps,
-} from "react-native-css/runtime.types";
+} from "nitro-ui-css/runtime.types";
 
 import { mappingToConfig } from "../../native/react/useNativeCss";
 import { colorScheme, dimensions, type Effect } from "../../native/reactivity";

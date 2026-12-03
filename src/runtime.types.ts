@@ -16,7 +16,7 @@ import type {
   ViewStyle,
 } from "react-native";
 
-import type { DotNotation, ResolveDotPath } from "react-native-css/utilities";
+import type { DotNotation, ResolveDotPath } from "nitro-ui-css/utilities";
 
 /********************************     API      ********************************/
 

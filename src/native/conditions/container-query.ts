@@ -5,7 +5,7 @@ import type {
   MediaCondition,
   PseudoClassesQuery,
   StyleDescriptor,
-} from "react-native-css/compiler";
+} from "nitro-ui-css/compiler";
 
 import {
   activeFamily,

@@ -1,15 +1,15 @@
 import { StyleSheet, type ViewProps } from "react-native";
 
 import { fireEvent, render } from "@testing-library/react-native";
-import type { StyleRule } from "react-native-css/compiler";
-import { compile } from "react-native-css/compiler";
-import { Text } from "react-native-css/components/Text";
-import { registerCSS, testID } from "react-native-css/jest";
-import { styled } from "react-native-css/runtime";
+import type { StyleRule } from "nitro-ui-css/compiler";
+import { compile } from "nitro-ui-css/compiler";
+import { Text } from "nitro-ui-css/components/Text";
+import { registerCSS, testID } from "nitro-ui-css/jest";
+import { styled } from "nitro-ui-css/runtime";
 import {
   Specificity,
   specificityCompareFn,
-} from "react-native-css/utilities/specificity";
+} from "nitro-ui-css/utilities/specificity";
 
 test("inline styles", () => {
   registerCSS(`.red { background-color: red; }`);

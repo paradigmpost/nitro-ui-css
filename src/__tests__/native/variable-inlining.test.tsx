@@ -1,8 +1,8 @@
 import { act, render, screen } from "@testing-library/react-native";
-import { vars } from "react-native-css";
-import type { CompilerOptions } from "react-native-css/compiler";
-import { View } from "react-native-css/components/View";
-import { registerCSS, testID } from "react-native-css/jest";
+import { vars } from "nitro-ui-css";
+import type { CompilerOptions } from "nitro-ui-css/compiler";
+import { View } from "nitro-ui-css/components/View";
+import { registerCSS, testID } from "nitro-ui-css/jest";
 
 import { dimensions } from "../../native/reactivity";
 

@@ -4029,9 +4029,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@nitro-ui-native-components/pressable@link:../../nitro-ui-native-components/pressable::locator=react-native-css%40workspace%3A.":
+"@nitro-ui-native-components/pressable@link:../../nitro-ui-native-components/pressable::locator=nitro-ui-css%40workspace%3A.":
   version: 0.0.0-use.local
-  resolution: "@nitro-ui-native-components/pressable@link:../../nitro-ui-native-components/pressable::locator=react-native-css%40workspace%3A."
+  resolution: "@nitro-ui-native-components/pressable@link:../../nitro-ui-native-components/pressable::locator=nitro-ui-css%40workspace%3A."
   languageName: node
   linkType: soft
 
@@ -11197,6 +11197,84 @@ __metadata:
   languageName: node
   linkType: hard
 
+"nitro-ui-css@link:../::locator=react-native-css-example%40workspace%3Aexample":
+  version: 0.0.0-use.local
+  resolution: "nitro-ui-css@link:../::locator=react-native-css-example%40workspace%3Aexample"
+  languageName: node
+  linkType: soft
+
+"nitro-ui-css@workspace:.":
+  version: 0.0.0-use.local
+  resolution: "nitro-ui-css@workspace:."
+  dependencies:
+    "@babel/core": "npm:^7.29.0"
+    "@commitlint/config-conventional": "npm:^21.2.0"
+    "@eslint/js": "npm:^10.0.1"
+    "@expo/metro-config": "npm:57.0.12"
+    "@ianvs/prettier-plugin-sort-imports": "npm:^4.4.2"
+    "@nitro-ui-native-components/pressable": "link:../../nitro-ui-native-components/pressable"
+    "@react-native/jest-preset": "npm:0.86.3"
+    "@react-native/metro-config": "npm:0.86.3"
+    "@release-it/conventional-changelog": "npm:10.0.1"
+    "@tailwindcss/node": "npm:^4.1.12"
+    "@testing-library/react-native": "npm:^13.3.3"
+    "@tsconfig/react-native": "npm:^3.0.6"
+    "@types/babel__core": "npm:^7"
+    "@types/debug": "npm:^4.1.12"
+    "@types/jest": "npm:^30.0.0"
+    "@types/react": "npm:~19.2.0"
+    "@types/react-test-renderer": "npm:^19"
+    babel-plugin-react-compiler: "npm:^19.1.0-rc.2"
+    babel-plugin-tester: "npm:^12.0.0"
+    babel-preset-expo: "npm:57.0.11"
+    colorjs.io: "npm:0.7.0"
+    comment-json: "npm:^4.2.5"
+    commitlint: "npm:^20.0.0"
+    debug: "npm:^4.4.1"
+    eas-build-cache-provider: "npm:^16.4.2"
+    eslint: "npm:^9.30.1"
+    eslint-config-prettier: "npm:^10.1.5"
+    eslint-plugin-prettier: "npm:^5.5.1"
+    expo: "npm:57.0.22"
+    jest: "npm:^29.7.0"
+    jest-expo: "npm:57.0.5"
+    lefthook: "npm:^2.1.5"
+    lightningcss: "npm:^1.30.1"
+    metro-runtime: "npm:^0.84.2"
+    nitro-ui-core: "npm:0.3.0"
+    nitro-ui-renderer: "npm:0.3.0"
+    prettier: "npm:^3.6.2"
+    react: "npm:19.2.3"
+    react-native: "npm:0.86.3"
+    react-native-builder-bob: "npm:^0.43.0"
+    react-native-reanimated: "npm:4.5.1"
+    react-native-safe-area-context: "npm:~5.7.0"
+    react-native-worklets: "npm:0.10.1"
+    react-refresh: "npm:^0.17.0"
+    react-test-renderer: "npm:19.2.3"
+    release-it: "npm:^20.2.1"
+    tailwindcss: "npm:^4.1.12"
+    tailwindcss-safe-area: "npm:^1.1.0"
+    typescript: "npm:~6.0.3"
+    typescript-eslint: "npm:^8.40.0"
+  peerDependencies:
+    "@expo/metro-config": ">=54"
+    "@nitro-ui-native-components/pressable": "*"
+    lightningcss: ">=1.27.0"
+    nitro-ui-core: ">=0.3.0"
+    nitro-ui-renderer: ">=0.3.0"
+    react: ">=19"
+    react-native: ">=0.81"
+  peerDependenciesMeta:
+    "@nitro-ui-native-components/pressable":
+      optional: true
+    nitro-ui-core:
+      optional: true
+    nitro-ui-renderer:
+      optional: true
+  languageName: unknown
+  linkType: soft
+
 "nitro-ui-layout@npm:0.3.0":
   version: 0.3.0
   resolution: "nitro-ui-layout@npm:0.3.0"
@@ -12195,88 +12273,13 @@ __metadata:
     expo: "npm:57.0.22"
     expo-status-bar: "npm:~57.0.1"
     lightningcss: "npm:^1.30.1"
+    nitro-ui-css: "link:../"
     react: "npm:19.2.3"
     react-dom: "npm:19.2.3"
     react-native: "npm:0.86.3"
-    react-native-css: "link:../"
     react-native-reanimated: "npm:4.5.1"
     react-native-web: "npm:~0.21.0"
     react-native-worklets: "npm:0.10.1"
-  languageName: unknown
-  linkType: soft
-
-"react-native-css@link:../::locator=react-native-css-example%40workspace%3Aexample":
-  version: 0.0.0-use.local
-  resolution: "react-native-css@link:../::locator=react-native-css-example%40workspace%3Aexample"
-  languageName: node
-  linkType: soft
-
-"react-native-css@workspace:.":
-  version: 0.0.0-use.local
-  resolution: "react-native-css@workspace:."
-  dependencies:
-    "@babel/core": "npm:^7.29.0"
-    "@commitlint/config-conventional": "npm:^21.2.0"
-    "@eslint/js": "npm:^10.0.1"
-    "@expo/metro-config": "npm:57.0.12"
-    "@ianvs/prettier-plugin-sort-imports": "npm:^4.4.2"
-    "@nitro-ui-native-components/pressable": "link:../../nitro-ui-native-components/pressable"
-    "@react-native/jest-preset": "npm:0.86.3"
-    "@react-native/metro-config": "npm:0.86.3"
-    "@release-it/conventional-changelog": "npm:10.0.1"
-    "@tailwindcss/node": "npm:^4.1.12"
-    "@testing-library/react-native": "npm:^13.3.3"
-    "@tsconfig/react-native": "npm:^3.0.6"
-    "@types/babel__core": "npm:^7"
-    "@types/debug": "npm:^4.1.12"
-    "@types/jest": "npm:^30.0.0"
-    "@types/react": "npm:~19.2.0"
-    "@types/react-test-renderer": "npm:^19"
-    babel-plugin-react-compiler: "npm:^19.1.0-rc.2"
-    babel-plugin-tester: "npm:^12.0.0"
-    babel-preset-expo: "npm:57.0.11"
-    colorjs.io: "npm:0.7.0"
-    comment-json: "npm:^4.2.5"
-    commitlint: "npm:^20.0.0"
-    debug: "npm:^4.4.1"
-    eas-build-cache-provider: "npm:^16.4.2"
-    eslint: "npm:^9.30.1"
-    eslint-config-prettier: "npm:^10.1.5"
-    eslint-plugin-prettier: "npm:^5.5.1"
-    expo: "npm:57.0.22"
-    jest: "npm:^29.7.0"
-    jest-expo: "npm:57.0.5"
-    lefthook: "npm:^2.1.5"
-    lightningcss: "npm:^1.30.1"
-    metro-runtime: "npm:^0.84.2"
-    nitro-ui-core: "npm:0.3.0"
-    nitro-ui-renderer: "npm:0.3.0"
-    prettier: "npm:^3.6.2"
-    react: "npm:19.2.3"
-    react-native: "npm:0.86.3"
-    react-native-builder-bob: "npm:^0.43.0"
-    react-native-reanimated: "npm:4.5.1"
-    react-native-safe-area-context: "npm:~5.7.0"
-    react-native-worklets: "npm:0.10.1"
-    react-refresh: "npm:^0.17.0"
-    react-test-renderer: "npm:19.2.3"
-    release-it: "npm:^20.2.1"
-    tailwindcss: "npm:^4.1.12"
-    tailwindcss-safe-area: "npm:^1.1.0"
-    typescript: "npm:~6.0.3"
-    typescript-eslint: "npm:^8.40.0"
-  peerDependencies:
-    "@expo/metro-config": ">=54"
-    "@nitro-ui-native-components/pressable": "*"
-    lightningcss: ">=1.27.0"
-    nitro-ui-renderer: ">=0.3.0"
-    react: ">=19"
-    react-native: ">=0.81"
-  peerDependenciesMeta:
-    "@nitro-ui-native-components/pressable":
-      optional: true
-    nitro-ui-renderer:
-      optional: true
   languageName: unknown
   linkType: soft
 

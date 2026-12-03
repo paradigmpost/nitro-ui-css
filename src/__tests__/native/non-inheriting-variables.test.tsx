@@ -1,14 +1,14 @@
 import { act, render, screen } from "@testing-library/react-native";
-import { VariableContextProvider } from "react-native-css";
-import { View } from "react-native-css/components/View";
-import { registerCSS, testID } from "react-native-css/jest";
+import { VariableContextProvider } from "nitro-ui-css";
+import { View } from "nitro-ui-css/components/View";
+import { registerCSS, testID } from "nitro-ui-css/jest";
 import {
   registeredInheritance,
   registeredInitialValues,
   resetVariableRegistries,
   VariableContext,
-} from "react-native-css/native-internal";
-import { colorScheme } from "react-native-css/runtime";
+} from "nitro-ui-css/native-internal";
+import { colorScheme } from "nitro-ui-css/runtime";
 
 import { VAR_SYMBOL } from "../../native/reactivity";
 

@@ -1,9 +1,9 @@
 import { Activity } from "react";
 
 import { act, render } from "@testing-library/react-native";
-import { View } from "react-native-css/components/View";
-import { registerCSS, testID } from "react-native-css/jest";
-import { colorScheme } from "react-native-css/runtime";
+import { View } from "nitro-ui-css/components/View";
+import { registerCSS, testID } from "nitro-ui-css/jest";
+import { colorScheme } from "nitro-ui-css/runtime";
 
 /**
  * <Activity mode="hidden"> renders children without mounting effects, so

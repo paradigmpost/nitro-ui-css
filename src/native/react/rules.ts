@@ -1,6 +1,6 @@
 /* eslint-disable */
-import type { InlineVariable, StyleRule } from "react-native-css/compiler";
-import { StyleCollection } from "react-native-css/native-internal";
+import type { InlineVariable, StyleRule } from "nitro-ui-css/compiler";
+import { StyleCollection } from "nitro-ui-css/native-internal";
 
 import { testRule } from "../conditions";
 import { DEFAULT_CONTAINER_NAME } from "../conditions/container-query";

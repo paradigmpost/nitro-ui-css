@@ -1,17 +1,17 @@
 import { View as RNView } from "react-native";
 
 import { render } from "@testing-library/react-native";
-import { copyComponentProperties } from "react-native-css/components/copyComponentProperties";
-import { FlatList } from "react-native-css/components/FlatList";
-import { ScrollView } from "react-native-css/components/ScrollView";
-import { Text } from "react-native-css/components/Text";
-import { View } from "react-native-css/components/View";
-import { registerCSS, testID } from "react-native-css/jest";
+import { copyComponentProperties } from "nitro-ui-css/components/copyComponentProperties";
+import { FlatList } from "nitro-ui-css/components/FlatList";
+import { ScrollView } from "nitro-ui-css/components/ScrollView";
+import { Text } from "nitro-ui-css/components/Text";
+import { View } from "nitro-ui-css/components/View";
+import { registerCSS, testID } from "nitro-ui-css/jest";
 import {
   useCssElement,
   type StyledConfiguration,
   type StyledProps,
-} from "react-native-css/native";
+} from "nitro-ui-css/native";
 
 test("className with inline style props should coexist when different properties", () => {
   registerCSS(`.text-red { color: red; }`);

@@ -1,5 +1,5 @@
 import { debug } from "debug";
-import { compile } from "react-native-css/compiler";
+import { compile } from "nitro-ui-css/compiler";
 
 test("hello world", () => {
   const compiled = compile(`

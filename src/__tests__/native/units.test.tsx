@@ -1,8 +1,8 @@
 import { View } from "react-native";
 
 import { act, renderHook } from "@testing-library/react-native";
-import { registerCSS } from "react-native-css/jest";
-import { useNativeCss, VariableContext } from "react-native-css/native";
+import { registerCSS } from "nitro-ui-css/jest";
+import { useNativeCss, VariableContext } from "nitro-ui-css/native";
 
 import { dimensions, VAR_SYMBOL, vh, vw } from "../../native/reactivity";
 import { emVariableName } from "../../native/styles/constants";

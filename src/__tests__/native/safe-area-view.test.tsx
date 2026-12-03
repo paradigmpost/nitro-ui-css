@@ -1,8 +1,8 @@
 import { StyleSheet } from "react-native";
 
 import { render, screen } from "@testing-library/react-native";
-import { SafeAreaView } from "react-native-css/components/react-native-safe-area-context";
-import { registerCSS } from "react-native-css/jest";
+import { SafeAreaView } from "nitro-ui-css/components/react-native-safe-area-context";
+import { registerCSS } from "nitro-ui-css/jest";
 import { SafeAreaView as OriginalSafeAreaView } from "react-native-safe-area-context";
 
 // https://github.com/nativewind/react-native-css/issues/386

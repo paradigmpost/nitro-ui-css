@@ -9,14 +9,11 @@ import {
 import { Text } from "react-native";
 
 import { act, render, renderAsync } from "@testing-library/react-native";
-import { styled } from "react-native-css";
-import { View } from "react-native-css/components/View";
-import { registerCSS } from "react-native-css/jest";
-import { useNativeVariable } from "react-native-css/native";
-import {
-  rootVariables,
-  StyleCollection,
-} from "react-native-css/native-internal";
+import { styled } from "nitro-ui-css";
+import { View } from "nitro-ui-css/components/View";
+import { registerCSS } from "nitro-ui-css/jest";
+import { useNativeVariable } from "nitro-ui-css/native";
+import { rootVariables, StyleCollection } from "nitro-ui-css/native-internal";
 
 import * as rulesModule from "../../native/react/rules";
 import * as useNativeCssModule from "../../native/react/useNativeCss";

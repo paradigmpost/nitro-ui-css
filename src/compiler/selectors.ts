@@ -31,7 +31,7 @@ type ClassNameSelector = {
 };
 
 /**
- * Turns a CSS selector into a `react-native-css` selector.
+ * Turns a CSS selector into a `nitro-ui-css` selector.
  */
 export function getSelectors(
   selectorList: SelectorList,

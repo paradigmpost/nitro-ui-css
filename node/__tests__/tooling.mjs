@@ -5,8 +5,8 @@ import { test } from "node:test";
 const require = createRequire(import.meta.url);
 
 await test("Node ESM compiler uses the CommonJS compiler", async () => {
-  const esm = await import("react-native-css/compiler");
-  const commonjs = require("react-native-css/compiler");
+  const esm = await import("nitro-ui-css/compiler");
+  const commonjs = require("nitro-ui-css/compiler");
   assert.equal(esm.compile, commonjs.compile);
   const result = esm.compile(".probe { width: 37px }").stylesheet();
   assert.equal(result.s[0][0], "probe");
@@ -14,8 +14,8 @@ await test("Node ESM compiler uses the CommonJS compiler", async () => {
 });
 
 await test("Node ESM Metro accepts object and lazy configurations", async () => {
-  const esm = await import("react-native-css/metro");
-  const commonjs = require("react-native-css/metro");
+  const esm = await import("nitro-ui-css/metro");
+  const commonjs = require("nitro-ui-css/metro");
   assert.equal(esm.withReactNativeCSS, commonjs.withReactNativeCSS);
   const config = { resolver: { sourceExts: ["js"] }, marker: 37 };
   const options = { disableTypeScriptGeneration: true };
@@ -33,8 +33,8 @@ await test("Node ESM Metro accepts object and lazy configurations", async () => 
 });
 
 await test("Node ESM Babel default remains callable and rewrites imports", async () => {
-  const esm = await import("react-native-css/babel");
-  const commonjs = require("react-native-css/babel");
+  const esm = await import("nitro-ui-css/babel");
+  const commonjs = require("nitro-ui-css/babel");
   assert.equal(esm.default, commonjs.default);
   const preset = esm.default();
   assert.equal(typeof preset.plugins[0], "function");
@@ -49,5 +49,5 @@ await test("Node ESM Babel default remains callable and rewrites imports", async
       presets: [esm.default],
     },
   );
-  assert.match(result.code, /react-native-css\/components/);
+  assert.match(result.code, /nitro-ui-css\/components/);
 });

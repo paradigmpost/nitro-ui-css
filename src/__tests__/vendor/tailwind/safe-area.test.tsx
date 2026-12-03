@@ -1,6 +1,6 @@
 import type { ViewProps } from "react-native";
 
-import { SafeAreaProvider } from "react-native-css/components/react-native-safe-area-context";
+import { SafeAreaProvider } from "nitro-ui-css/components/react-native-safe-area-context";
 import { type Metrics } from "react-native-safe-area-context";
 
 import { renderCurrentTest } from "./_tailwind";

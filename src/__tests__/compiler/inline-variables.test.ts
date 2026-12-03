@@ -2,8 +2,8 @@ import type {
   ReactNativeCssStyleSheet,
   StyleDescriptor,
   StyleRule,
-} from "react-native-css/compiler";
-import { compile } from "react-native-css/compiler";
+} from "nitro-ui-css/compiler";
+import { compile } from "nitro-ui-css/compiler";
 
 function rulesFor(
   sheet: ReactNativeCssStyleSheet,

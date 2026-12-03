@@ -1,8 +1,8 @@
 import { I18nManager } from "react-native";
 
 import { render, screen } from "@testing-library/react-native";
-import { View } from "react-native-css/components/View";
-import { registerCSS } from "react-native-css/jest";
+import { View } from "nitro-ui-css/components/View";
+import { registerCSS } from "nitro-ui-css/jest";
 
 const originalDirection = Object.getOwnPropertyDescriptor(I18nManager, "isRTL");
 afterEach(() => {

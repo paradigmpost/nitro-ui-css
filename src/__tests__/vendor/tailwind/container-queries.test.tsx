@@ -1,5 +1,5 @@
 import { fireEvent, screen } from "@testing-library/react-native";
-import { View } from "react-native-css/components";
+import { View } from "nitro-ui-css/components";
 
 import { render } from "./_tailwind";
 

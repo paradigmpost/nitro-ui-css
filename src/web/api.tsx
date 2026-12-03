@@ -11,7 +11,7 @@ import type {
   Props,
   StyledConfiguration,
   StyledOptions,
-} from "react-native-css";
+} from "nitro-ui-css";
 
 import type { ReactComponent, Styled } from "../runtime.types";
 import { assignStyle } from "./assign-style";

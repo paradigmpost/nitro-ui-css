@@ -10,7 +10,7 @@ import {
 // NITRO-UI: Removed react-native View/Pressable/Image/StyleSheet imports; View->Pressable and
 // contentFit->resizeMode are handled in src/nitro-ui/runtime/styled.tsx.
 
-import { VariableContext } from "react-native-css/native-internal";
+import { VariableContext } from "nitro-ui-css/native-internal";
 
 import type { StyledConfiguration } from "../../runtime.types";
 import { testGuards, type RenderGuard } from "../conditions/guards";

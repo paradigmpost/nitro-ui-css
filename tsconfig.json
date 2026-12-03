@@ -3,13 +3,13 @@
     "types": ["node", "jest", "react"],
     "rootDir": ".",
     "paths": {
-      "react-native-css": [
+      "nitro-ui-css": [
         "./src/index"
       ],
-      "react-native-css/types": [
+      "nitro-ui-css/types": [
         "./types.d.ts"
       ],
-      "react-native-css/*": [
+      "nitro-ui-css/*": [
         "./src/*"
       ],
     },

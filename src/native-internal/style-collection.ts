@@ -4,8 +4,8 @@ import type {
   Animation,
   ReactNativeCssStyleSheet,
   StyleRuleSet,
-} from "react-native-css/compiler";
-import { isDeepEqual } from "react-native-css/utilities";
+} from "nitro-ui-css/compiler";
+import { isDeepEqual } from "nitro-ui-css/utilities";
 
 import { DEFAULT_CONTAINER_NAME } from "../native/conditions/container-query";
 import {

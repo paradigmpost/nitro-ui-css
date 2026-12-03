@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react-native";
-import { View } from "react-native-css/components";
-import { registerCSS } from "react-native-css/jest";
+import { View } from "nitro-ui-css/components";
+import { registerCSS } from "nitro-ui-css/jest";
 
 describe.each(["width", "height"])("container %s", (dimension) => {
   test.each([

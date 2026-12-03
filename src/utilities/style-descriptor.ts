@@ -1,4 +1,4 @@
-import type { StyleDescriptor, StyleFunction } from "react-native-css/compiler";
+import type { StyleDescriptor, StyleFunction } from "nitro-ui-css/compiler";
 
 export function isStyleDescriptorArray(
   value: unknown,

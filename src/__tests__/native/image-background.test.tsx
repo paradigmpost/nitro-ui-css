@@ -1,8 +1,8 @@
 import { ImageBackground as RNImageBackground } from "react-native";
 
 import { render, screen } from "@testing-library/react-native";
-import { ImageBackground } from "react-native-css/components/ImageBackground";
-import { registerCSS } from "react-native-css/jest";
+import { ImageBackground } from "nitro-ui-css/components/ImageBackground";
+import { registerCSS } from "nitro-ui-css/jest";
 
 test("ImageBackground maps image and container classes separately", () => {
   registerCSS(`.container { background-color: red; width: 80px; }

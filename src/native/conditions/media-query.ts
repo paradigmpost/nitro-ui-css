@@ -1,6 +1,6 @@
 // NITRO-UI: Use nitro-ui-core's Platform instead of react-native (I18nManager/PixelRatio not exposed yet).
 import { Platform } from "nitro-ui-core";
-import type { MediaCondition } from "react-native-css/compiler";
+import type { MediaCondition } from "nitro-ui-css/compiler";
 
 import { colorScheme, reducedMotion, vh, vw, type Getter } from "../reactivity";
 

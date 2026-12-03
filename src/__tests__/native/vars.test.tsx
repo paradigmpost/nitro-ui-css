@@ -1,10 +1,10 @@
 /* eslint-disable @typescript-eslint/no-deprecated */
 import { render, screen } from "@testing-library/react-native";
-import { View } from "react-native-css/components/View";
-import { registerCSS, testID } from "react-native-css/jest";
-import { vars } from "react-native-css/runtime";
+import { View } from "nitro-ui-css/components/View";
+import { registerCSS, testID } from "nitro-ui-css/jest";
+import { vars } from "nitro-ui-css/runtime";
 
-// `vars()` is platform-split and `react-native-css/runtime` is its web half to
+// `vars()` is platform-split and `nitro-ui-css/runtime` is its web half to
 // TypeScript. The case below is about what the native implementation stores, so
 // it reaches that implementation directly, as units.test.tsx does.
 import { vars as nativeVars } from "../../native/api";

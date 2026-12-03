@@ -3,9 +3,9 @@ import { useContext, useEffect, useState, type ComponentType } from "react";
 // NITRO-UI: type-only react-native import; colorScheme reads NitroUI via reactivity.ts.
 import type { ViewStyle } from "react-native";
 
-import type { StyleDescriptor } from "react-native-css/compiler";
-import { VariableContext } from "react-native-css/native-internal";
-import { commaListItems } from "react-native-css/utilities";
+import type { StyleDescriptor } from "nitro-ui-css/compiler";
+import { VariableContext } from "nitro-ui-css/native-internal";
+import { commaListItems } from "nitro-ui-css/utilities";
 
 import type {
   ColorScheme,
@@ -32,7 +32,7 @@ export {
   StyleCollection,
   VariableContext,
   VariableContextProvider,
-} from "react-native-css/native-internal";
+} from "nitro-ui-css/native-internal";
 
 export { useNativeCss };
 

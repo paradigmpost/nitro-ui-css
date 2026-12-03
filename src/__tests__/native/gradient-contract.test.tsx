@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react-native";
-import { View } from "react-native-css/components";
-import { registerCSS } from "react-native-css/jest";
+import { View } from "nitro-ui-css/components";
+import { registerCSS } from "nitro-ui-css/jest";
 
 // Exercise the native prop processor, which the component mock does not run.
 const processBackgroundImage =

@@ -2,9 +2,9 @@ import { StyleSheet } from "react-native";
 
 import { render } from "@testing-library/react-native";
 import type { TokenOrValue } from "lightningcss";
-import { View } from "react-native-css/components/View";
-import { registerCSS, testID } from "react-native-css/jest";
-import { StyleCollection } from "react-native-css/native";
+import { View } from "nitro-ui-css/components/View";
+import { registerCSS, testID } from "nitro-ui-css/jest";
+import { StyleCollection } from "nitro-ui-css/native";
 
 // Keyed by lightningcss's own unions, so a value kind it adds fails to compile until it is listed here
 type ValueKind = TokenOrValue["type"];

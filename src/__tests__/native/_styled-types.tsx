@@ -8,15 +8,15 @@ import {
   type ViewStyle,
 } from "react-native";
 
-import { styled as rootStyled } from "react-native-css";
-import { FlatList as CssFlatList } from "react-native-css/components/FlatList";
-import { Image as CssImage } from "react-native-css/components/Image";
-import { ScrollView as CssScrollView } from "react-native-css/components/ScrollView";
-import { Text as CssText } from "react-native-css/components/Text";
+import { styled as rootStyled } from "nitro-ui-css";
+import { FlatList as CssFlatList } from "nitro-ui-css/components/FlatList";
+import { Image as CssImage } from "nitro-ui-css/components/Image";
+import { ScrollView as CssScrollView } from "nitro-ui-css/components/ScrollView";
+import { Text as CssText } from "nitro-ui-css/components/Text";
 // Prewrapped component declarations must expose only real props and mapped sources.
-import { View as CssView } from "react-native-css/components/View";
-import { styled as nativeStyled } from "react-native-css/native";
-import { styled as webStyled } from "react-native-css/web";
+import { View as CssView } from "nitro-ui-css/components/View";
+import { styled as nativeStyled } from "nitro-ui-css/native";
+import { styled as webStyled } from "nitro-ui-css/web";
 
 interface Props {
   required: number;

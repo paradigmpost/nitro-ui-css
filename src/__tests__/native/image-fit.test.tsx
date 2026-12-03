@@ -7,9 +7,9 @@ import {
 } from "react-native";
 
 import { render, screen } from "@testing-library/react-native";
-import { Image } from "react-native-css/components/Image";
-import { registerCSS } from "react-native-css/jest";
-import { styled } from "react-native-css/native";
+import { Image } from "nitro-ui-css/components/Image";
+import { registerCSS } from "nitro-ui-css/jest";
+import { styled } from "nitro-ui-css/native";
 
 const props = () =>
   screen.UNSAFE_getByType(RNImage).props as ImageProps & {

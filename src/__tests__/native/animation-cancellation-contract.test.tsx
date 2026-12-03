@@ -1,8 +1,8 @@
 import { StyleSheet } from "react-native";
 
 import { render, screen } from "@testing-library/react-native";
-import { View } from "react-native-css/components/View";
-import { registerCSS } from "react-native-css/jest";
+import { View } from "nitro-ui-css/components/View";
+import { registerCSS } from "nitro-ui-css/jest";
 
 // Inspect the style contract before Reanimated consumes its CSS fields.
 // Actual cancellation is verified separately in the native consumer.

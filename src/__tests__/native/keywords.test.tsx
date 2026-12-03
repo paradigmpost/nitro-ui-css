@@ -1,8 +1,8 @@
 import { View } from "react-native";
 
 import { renderHook } from "@testing-library/react-native";
-import { registerCSS } from "react-native-css/jest";
-import { useNativeCss } from "react-native-css/native";
+import { registerCSS } from "nitro-ui-css/jest";
+import { useNativeCss } from "nitro-ui-css/native";
 
 test("unset", () => {
   registerCSS(`.my-class { background-color: unset; }`);

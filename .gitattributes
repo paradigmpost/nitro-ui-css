@@ -1,3 +1,6 @@
 *.pbxproj -text
 # specific for windows script files
 *.bat text eol=crlf
+# nitro-ui-css: on a rebase onto upstream, keep our README (the replayed commit, %B).
+# Needs: git config merge.fork-readme.driver "cp -f %B %A"
+README.md merge=fork-readme

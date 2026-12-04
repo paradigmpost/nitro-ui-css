@@ -10,7 +10,6 @@ Write `className="p-4 bg-white dark:bg-black"` (with Tailwind CSS 4) or plain CS
 |---|---|
 | NitroUI (`nitro-ui-core`, `nitro-ui-renderer`) | after 0.3.0 (app bundler plugins, margelo/nitro-ui#927) |
 | `@nitro-ui-native-components/pressable` | 0.1.0 or later (`active:` and press handling) |
-| React | 19 |
 | lightningcss | 1.30.1 |
 | Tailwind CSS (optional) | 4.1 (`tailwindcss`, `@tailwindcss/node`) |
 
@@ -154,17 +153,17 @@ What works on NitroUI today, compared with react-native-css on React Native:
 | `ios:`, `android:`, platform media queries | ✅ | |
 | `vw`, `vh`, width/height/orientation media queries (`sm:`, `md:`, …) | ✅ | Needs `useNitroUICSSRoot()` |
 | `active:` | ✅ | Through `@nitro-ui-native-components/pressable` |
-| `focus:` | ⚠️ | Only on components with `onFocus`/`onBlur`; NitroUI's `TextInput` has none yet |
+| `focus:` | ⚠️ | Only on components with `onFocus`/`onBlur` |
 | `hover:` | ❌ | No hover events in NitroUI |
 | Per-side borders, `box-shadow` | ❌ | Ignored with a warning |
 | `border-style` | ❌ | Ignored |
 | Different radii per corner | ⚠️ | The largest radius is used for every rounded corner |
-| Container queries (`@container`) | ❌ | NitroUI's components have no `onLayout` yet |
-| Animations and transitions (`animate-*`, `transition-*`) | ❌ | Styles use their final values; one warning in development |
+| Container queries (`@container`) | ❌ | |
+| Animations and transitions (`animate-*`, `transition-*`) | ❌ | Styles use their final values; shows a warning in development |
 | `prefers-reduced-motion` | ❌ | Always `no-preference` |
 | `rtl:`, `direction` | ❌ | NitroUI's layout is left-to-right only |
 | `platformColor()`, `currentcolor` defaults | ⚠️ | No platform colors; `currentcolor` falls back to black or white by color scheme |
-| `pixelRatio()`, `hairlineWidth()`, `fontScale()`, `dppx` queries | ⚠️ | Fixed at 1: NitroUI doesn't expose the display scale or font scale yet |
+| `pixelRatio()`, `hairlineWidth()`, `fontScale()`, `dppx` queries | ⚠️ | Fixed at 1 |
 
 ## License
 

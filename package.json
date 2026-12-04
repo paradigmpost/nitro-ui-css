@@ -261,7 +261,7 @@
     "lint": "eslint",
     "prepare": "bob build",
     "prepack": "bob build",
-    "prepublishOnly": "bob build",
+    "prepublishOnly": "bob build && tsc -p .",
     "release": "release-it --config ./.config/release-it.config.ts",
     "start": "yarn example start",
     "start:build": "yarn build && yarn example build",

@@ -1,3 +1,4 @@
+import { reportsFrames } from "@nitro-ui-native-components/pressable";
 import { act, render } from "@testing-library/react-native";
 import { registerCSS } from "nitro-ui-css/jest";
 import { styled } from "nitro-ui-css/nitro-ui/runtime";
@@ -337,48 +338,61 @@ test("components that fire onLayout themselves get it as a prop", () => {
   expect(onLayout).not.toHaveBeenCalled();
 });
 
-test("a view with a layout view renders it once it has onLayout, and passes onLayout", async () => {
+test("a view that reports its own frames (a LayoutView) gets onFrameChange once it has onLayout", async () => {
   registerCSS(containerCSS);
-  const LayoutProbe = jest.fn((props: Record<string, unknown>) =>
-    FrameView(props),
-  );
-  const Measured = styled(FrameView, undefined, { layoutView: LayoutProbe });
-  setFrame("box", 500);
-  render(
+  // NitroUI's View under layout-view's bundler plugin: the host type "LayoutView"
+  const Reporting = styled("LayoutView" as unknown as typeof FrameView);
+  const { toJSON } = render(
     <>
-      <Measured testID="plain" />
-      <Measured testID="box" className="@container">
+      <Reporting testID="plain" />
+      <Reporting testID="box" className="@container">
         <Text testID="child" className="t @sm:text-white" />
-      </Measured>
+      </Reporting>
     </>,
   );
   await flushLayoutChecks();
+  const [plain, box] = toJSON() as unknown as [
+    { props: Record<string, unknown> },
+    { props: Record<string, unknown> },
+  ];
 
-  // Only the container renders the layout view, which calls onLayout itself
-  expect(LayoutProbe.mock.calls.map(([props]) => props.testID)).not.toContain(
-    "plain",
-  );
-  expect(nodeProps.get("box")?.onLayout).toBeInstanceOf(Function);
+  // Only the container, which has onLayout, gets the frame callback, and nothing is read
+  expect(plain.props.onFrameChange).toBeUndefined();
+  expect(box.props.onFrameChange).toBeInstanceOf(Function);
+  expect(box.props).not.toHaveProperty("onLayout");
   expect(received.color).toBe("#000");
 
-  // The layout view reports a frame
+  // The view reports a frame
   act(() => {
-    (nodeProps.get("box")?.onLayout as (event: unknown) => void)({
-      nativeEvent: { layout: { x: 0, y: 0, width: 500, height: 100 } },
-    });
+    (box.props.onFrameChange as (...frame: number[]) => void)(0, 0, 500, 100);
   });
   expect(received.color).toBe("#fff");
 });
 
-test("with press handlers, the pressable gets the layout view to draw", () => {
-  const Both = styled(Probe, undefined, {
-    pressable: PressProbe,
-    layoutView: FrameView,
+test("a className view over a LayoutView reports frames too, and passes onFrameChange on", () => {
+  const Reporting = styled("LayoutView" as unknown as typeof FrameView);
+  expect(reportsFrames(Reporting)).toBe(true);
+  expect(reportsFrames(styled(FrameView))).toBe(false);
+
+  const outer = jest.fn();
+  const onLayout = jest.fn();
+  const { toJSON } = render(
+    <Reporting testID="box" onFrameChange={outer} onLayout={onLayout} />,
+  );
+  const box = toJSON() as unknown as { props: Record<string, unknown> };
+  act(() => {
+    (box.props.onFrameChange as (...frame: number[]) => void)(0, 0, 10, 20);
   });
+  expect(outer).toHaveBeenCalledWith(0, 0, 10, 20);
+  expect(onLayout).toHaveBeenCalledTimes(1);
+});
+
+test("with press handlers, the pressable gets onLayout", () => {
+  const Both = styled(Probe, undefined, { pressable: PressProbe });
   pressed = {};
   const onLayout = jest.fn();
   render(<Both onPress={() => undefined} onLayout={onLayout} />);
 
   expect(pressed.onLayout).toBe(onLayout);
-  expect(pressed.layoutView).toBe(FrameView);
+  expect(pressed).not.toHaveProperty("onFrameChange");
 });

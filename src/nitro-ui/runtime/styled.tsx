@@ -16,13 +16,11 @@
  * @nitro-ui-native-components/pressable's `Pressable` here.
  *
  * NitroUI's views also have no `onLayout`, which react-native-css adds to containers for container
- * queries. `layoutView` is what a component becomes once it has `onLayout`: the className-aware
- * `View` names @nitro-ui-native-components/layout-view's `LayoutView`, whose native view reports
- * every frame NitroUI applies to it. With press handlers too (react-native-css gives every
- * container them, for `:active`), the pressable gets it as its `layoutView` prop and draws it.
- * Components without one get `onLayout` read from their frame instead (the pressable package's
- * fallback, layout.ts), unless they fire it themselves: the pressable, the layout view, and
- * components styled with `layoutEvents`.
+ * queries. The adapter calls it from the pressable package's layout.ts: from the frames the view
+ * reports itself when it is @nitro-ui-native-components/layout-view's (that package's bundler
+ * plugin makes NitroUI's `View` one), and from frames read after each commit otherwise. Components
+ * that fire `onLayout` themselves (the pressable, and components styled with `layoutEvents`) get
+ * it as a prop.
  */
 import {
   createElement,
@@ -35,6 +33,7 @@ import {
 } from "react";
 
 import {
+  reportsFrames,
   useLayoutEvents,
   type LayoutChangeEvent,
 } from "@nitro-ui-native-components/pressable";
@@ -60,12 +59,6 @@ export interface NitroStyledOptions {
   /** The component to render instead when the props include press handlers. */
   // eslint-disable-next-line @typescript-eslint/no-explicit-any -- a component of any props
   pressable?: ComponentType<any> | undefined;
-  /**
-   * The component to render instead when the props include `onLayout`. It fires `onLayout` itself.
-   * With press handlers too, the pressable gets it as its `layoutView` prop.
-   */
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- a component of any props
-  layoutView?: ComponentType<any> | undefined;
   /**
    * The component calls `onLayout` itself, as @nitro-ui-native-components/pressable's do, so it gets
    * `onLayout` as a prop. Otherwise the adapter calls `onLayout` from the view's frame.
@@ -172,23 +165,20 @@ function createAdapter(
   base: AnyComponent,
   kind: NitroComponentKind,
   pressable: AnyComponent | undefined,
-  layoutView: AnyComponent | undefined,
   layoutEvents: boolean,
 ) {
+  // The base reports its own frames: a LayoutView, which NitroUI's View is under layout-view's
+  // bundler plugin
+  const native = reportsFrames(base);
   function NitroCss(props: AnyProps) {
     const { [CSS_STYLE]: css, ref, onLayout, ...rest } = props;
     const target =
       pressable && PRESS_HANDLERS.some((name) => rest[name] != null)
         ? pressable
-        : layoutView && typeof onLayout === "function"
-          ? layoutView
-          : base;
-    // The pressable and the layout view fire onLayout themselves; NitroUI's own views don't
+        : base;
+    // The pressable fires onLayout itself; NitroUI's own views don't
     const firesLayout = layoutEvents || target !== base;
     if (firesLayout && onLayout !== undefined) rest.onLayout = onLayout;
-    if (target === pressable && layoutView && typeof onLayout === "function") {
-      rest.layoutView = layoutView;
-    }
     const synthesizeLayout = !firesLayout && typeof onLayout === "function";
     const split = useMemo(
       () => splitStyle(css as Parameters<typeof splitStyle>[0]),
@@ -212,27 +202,35 @@ function createAdapter(
       node.current?.setHidden?.(split.hidden);
     }, [split.hidden]);
 
-    // onLayout from the view's frame (@nitro-ui-native-components/pressable's layout.ts), when
+    // onLayout from the view's frames (@nitro-ui-native-components/pressable's layout.ts), when
     // the target doesn't call it itself
-    useLayoutEvents(
+    const onFrame = useLayoutEvents(
       node,
       synthesizeLayout
         ? (onLayout as (event: LayoutChangeEvent) => void)
         : undefined,
       () => node.current,
-      false,
+      native,
     );
 
-    return createElement(target, {
-      ...nitroProps(split, rest, kind),
-      ref: setRef,
-    });
+    const next = nitroProps(split, rest, kind);
+    if (native && synthesizeLayout) {
+      // A component rendering this one (host's View) can pass its own frame callback too
+      const outer = rest.onFrameChange as typeof onFrame | undefined;
+      next.onFrameChange = outer
+        ? (x: number, y: number, width: number, height: number) => {
+            onFrame(x, y, width, height);
+            outer(x, y, width, height);
+          }
+        : onFrame;
+    }
+    return createElement(target, { ...next, ref: setRef });
   }
   NitroCss.displayName = `NitroCss(${typeof base === "string" ? base : (base.displayName ?? base.name)})`;
   return NitroCss;
 }
 
-// One adapter per component, kind, pressable, layout view and layoutEvents, so a component keeps its identity across renders
+// One adapter per component, kind, pressable and layoutEvents, so a component keeps its identity across renders
 // NitroUI's host components (View, Text, Image, ScrollViewContent) are plain strings, as
 // react-reconciler takes them, so they can't be WeakMap keys.
 const adapters = new WeakMap<object, Map<string, AnyComponent>>();
@@ -253,7 +251,6 @@ function componentId(component: AnyComponent | undefined): number {
 function adapterFor(base: AnyComponent, options: NitroStyledOptions = {}) {
   const kind = options.kind ?? "view";
   const pressable = options.pressable;
-  const layoutView = options.layoutView;
   const layoutEvents = options.layoutEvents === true;
   const host = typeof base === "string";
   let byOptions = host ? hostAdapters.get(base) : adapters.get(base);
@@ -262,10 +259,10 @@ function adapterFor(base: AnyComponent, options: NitroStyledOptions = {}) {
     if (host) hostAdapters.set(base, byOptions);
     else adapters.set(base, byOptions);
   }
-  const key = `${kind}:${componentId(pressable)}:${componentId(layoutView)}:${layoutEvents ? 1 : 0}`;
+  const key = `${kind}:${componentId(pressable)}:${layoutEvents ? 1 : 0}`;
   let adapter = byOptions.get(key);
   if (!adapter) {
-    adapter = createAdapter(base, kind, pressable, layoutView, layoutEvents);
+    adapter = createAdapter(base, kind, pressable, layoutEvents);
     byOptions.set(key, adapter);
   }
   return adapter;
@@ -311,5 +308,9 @@ export function styled<P extends object>(
     return useNativeCss(adapter, props as Record<string, unknown>, configs);
   }
   Styled.displayName = `CssInterop.${typeof component === "string" ? component : (component.displayName ?? component.name)}`;
+  // It hands `onFrameChange` to a view that reports its frames, so it reports them too
+  if (reportsFrames(component)) {
+    (Styled as { reportsFrames?: boolean }).reportsFrames = true;
+  }
   return Styled;
 }

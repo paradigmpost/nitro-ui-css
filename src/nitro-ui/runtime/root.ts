@@ -8,6 +8,9 @@
  * exists. This hook fills both from the root view controller: once during its first render, so
  * styles in the same pass see the real size, and again on every resize (rotation, split view).
  *
+ * After a resize it also re-reads the frames of views with `onLayout` (container queries), which
+ * NitroUI moves without a React commit.
+ *
  * It is one call per app, not per component: every className component shares the store.
  */
 import { useLayoutEffect, useState } from "react";
@@ -15,6 +18,7 @@ import { useLayoutEffect, useState } from "react";
 import { useRootContext } from "nitro-ui-renderer";
 
 import { setWindowSize, syncColorScheme } from "../../native/reactivity";
+import { scheduleLayoutCheck } from "./layout";
 
 export function useNitroUICSSRoot(): void {
   const viewController = useRootContext();
@@ -28,6 +32,8 @@ export function useNitroUICSSRoot(): void {
   useLayoutEffect(() => {
     const subscription = viewController.addOnSizeChangedListener((size) => {
       setWindowSize(size.width, size.height);
+      // NitroUI re-solves the resized root in a microtask queued before this one
+      scheduleLayoutCheck();
     });
     return () => {
       subscription.remove();

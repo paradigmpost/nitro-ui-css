@@ -85,6 +85,8 @@ export function Home() {
 
 `View`, `Text`, `Image`, `Pressable`, `ScrollView`, `ScrollViewContent` and `TextInput` are available. A `View` with press handlers (or an `active:` class) renders a `Pressable`. Props you pass directly, such as `layout` and `style`, win over the ones `className` produces, and `style` keeps NitroUI's meaning.
 
+NitroUI's views have no `onLayout`, so these components call it themselves from the view's frame, as React Native would: once it is laid out, and whenever its frame changes. Container queries use it.
+
 Your own components:
 
 ```tsx
@@ -92,6 +94,9 @@ import { styled } from "nitro-ui-css/nitro-ui/runtime";
 
 // `kind` decides which props the styles fill: "view" (the default), "text" or "image"
 const Label = styled(MyNitroText, undefined, { kind: "text" });
+
+// A component that calls onLayout itself gets it as a prop, instead of nitro-ui-css calling it
+const Measured = styled(MyMeasuredView, undefined, { layoutEvents: true });
 ```
 
 `useCssElement(component, props, mapping?, options?)` is the hook form, for a component you render yourself.
@@ -161,7 +166,7 @@ What works on NitroUI today, compared with react-native-css on React Native:
 | Per-side borders, `box-shadow` | ❌ | Ignored with a warning |
 | `border-style` | ❌ | Ignored |
 | Different radii per corner | ⚠️ | The largest radius is used for every rounded corner |
-| Container queries (`@container`) | ❌ | |
+| Container queries (`@container`) | ⚠️ | Read from the view's frame after each React commit and each root resize. <br><br>A change with neither, such as a `TextInput` growing as you type, is seen at the next commit |
 | Transitions (`transition-*`, `duration-*`, `ease-*`, `delay-*`) | ⚠️ | Played natively with NitroUI's `view.animate()`: opacity, background and border color, corner radius, translate, scale and rotate. <br><br>Layout and text color change at once; `cubic-bezier()` uses the nearest of NitroUI's four curves, and `steps()` plays linearly |
 | Keyframe animations (`animate-*`, `@keyframes`) | ❌ | Styles use their final values; shows a warning in development |
 | `rtl:`, `direction` | ❌ | NitroUI's layout is left-to-right only |

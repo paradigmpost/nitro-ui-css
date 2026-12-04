@@ -74,3 +74,32 @@ test("the root hook feeds the window size before its children render, and on res
   expect(received.layout).toStrictEqual({ width: 84.4 });
   expect(received.style).toStrictEqual({ opacity: 0.5 });
 });
+
+test("a root resize re-reads the frames of views with onLayout", async () => {
+  const onLayout = jest.fn();
+  let width = 390;
+  function Sized(props: Record<string, unknown>) {
+    (props.ref as ((v: unknown) => void) | undefined)?.({
+      getFrame: () => ({ x: 0, y: 0, width, height: 100 }),
+    });
+    return null;
+  }
+  const SizedView = styled(Sized);
+  render(
+    <Root>
+      <SizedView onLayout={onLayout} />
+    </Root>,
+  );
+  expect(onLayout).toHaveBeenCalledTimes(1);
+
+  // NitroUI moves the view on resize without a React commit
+  width = 844;
+  await act(() => {
+    for (const listener of mockRoot.sizeListeners) {
+      listener({ width: 844, height: 390 });
+    }
+    return Promise.resolve();
+  });
+  expect(onLayout).toHaveBeenCalledTimes(2);
+  expect(onLayout.mock.calls[1][0].nativeEvent.layout.width).toBe(844);
+});

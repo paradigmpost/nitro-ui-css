@@ -13,6 +13,6 @@ import { styled } from "../runtime/styled";
  */
 export const Pressable: ComponentType<
   PressableProps & { className?: string | undefined }
-> = styled(NitroPressable);
+> = styled(NitroPressable, undefined, { layoutEvents: true });
 
 export default Pressable;

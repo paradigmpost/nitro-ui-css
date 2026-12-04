@@ -231,3 +231,108 @@ test("a style prop animates once, with the last transition naming it", () => {
   rerender(<Animated className="move turned" />);
   expect(view.animations.map((a) => a.seconds)).toStrictEqual([0.4]);
 });
+
+// Stands in for NitroUI views whose frames a test sets: records each one's props by testID.
+const frames = new Map<
+  string,
+  { x: number; y: number; width: number; height: number }
+>();
+const nodeProps = new Map<string, Record<string, unknown>>();
+function FrameView(props: Record<string, unknown>) {
+  const id = props.testID as string;
+  nodeProps.set(id, props);
+  (props.ref as ((v: unknown) => void) | undefined)?.({
+    getFrame: () => frames.get(id) ?? { x: 0, y: 0, width: 0, height: 0 },
+  });
+  return (props.children as React.ReactNode) ?? null;
+}
+const Framed = styled(FrameView);
+
+/** Runs the layout checks queued as microtasks. */
+function flushLayoutChecks() {
+  return act(() => Promise.resolve());
+}
+
+function setFrame(id: string, width: number) {
+  frames.set(id, { x: 0, y: 0, width, height: 100 });
+}
+
+const containerCSS = `
+  .t { color: #000; }
+  .\\@container { container-type: inline-size; }
+  .\\@sm\\:text-white { @container (width >= 24rem) { color: #fff; } }
+`;
+
+beforeEach(() => {
+  frames.clear();
+  nodeProps.clear();
+});
+
+test("a container query resolves from the view's frame, with no onLayout event", async () => {
+  registerCSS(containerCSS);
+  setFrame("parent", 500);
+  render(
+    <Framed testID="parent" className="@container">
+      <Text testID="child" className="t @sm:text-white" />
+    </Framed>,
+  );
+  await flushLayoutChecks();
+
+  expect(received.color).toBe("#fff");
+  // NitroUI's views don't take onLayout
+  expect(nodeProps.get("parent")).not.toHaveProperty("onLayout");
+});
+
+test("a container moved by a commit elsewhere re-resolves its queries", async () => {
+  registerCSS(containerCSS);
+  setFrame("parent", 500);
+  function Screen({ label }: { label: string }) {
+    return (
+      <>
+        <Framed testID="sibling" className={label} />
+        <Framed testID="parent" className="@container">
+          <Text testID="child" className="t @sm:text-white" />
+        </Framed>
+      </>
+    );
+  }
+  const { rerender } = render(<Screen label="a" />);
+  await flushLayoutChecks();
+  expect(received.color).toBe("#fff");
+
+  // The sibling's commit shrinks the container without re-rendering it
+  setFrame("parent", 200);
+  rerender(<Screen label="b" />);
+  await flushLayoutChecks();
+  expect(received.color).toBe("#000");
+});
+
+test("onLayout given directly is called once per frame", async () => {
+  const onLayout = jest.fn();
+  setFrame("box", 120);
+  const { rerender } = render(<Framed testID="box" onLayout={onLayout} />);
+  rerender(<Framed testID="box" onLayout={onLayout} />);
+  await flushLayoutChecks();
+
+  expect(onLayout).toHaveBeenCalledTimes(1);
+  expect(onLayout.mock.calls[0][0].nativeEvent.layout).toStrictEqual({
+    x: 0,
+    y: 0,
+    width: 120,
+    height: 100,
+  });
+
+  setFrame("box", 80);
+  rerender(<Framed testID="box" onLayout={onLayout} />);
+  expect(onLayout).toHaveBeenCalledTimes(2);
+});
+
+test("components that fire onLayout themselves get it as a prop", () => {
+  const onLayout = jest.fn();
+  const Fires = styled(FrameView, undefined, { layoutEvents: true });
+  setFrame("box", 120);
+  render(<Fires testID="box" onLayout={onLayout} />);
+
+  expect(nodeProps.get("box")?.onLayout).toBe(onLayout);
+  expect(onLayout).not.toHaveBeenCalled();
+});

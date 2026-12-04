@@ -5,6 +5,8 @@ import type { ColorSchemeName, LayoutRectangle } from "react-native";
 
 import { Appearance as NitroAppearance } from "nitro-ui-renderer";
 
+import { warnOnce } from "../nitro-ui/runtime/dev";
+
 import type { StyleDescriptor } from "nitro-ui-css/compiler";
 
 import type { ReducedMotionPreference } from "../runtime.types";
@@ -396,11 +398,13 @@ function createReactivityState() {
     scale: 1,
     fontScale: 1,
   });
+  // NITRO-UI: Whether useNitroUICSSRoot() has fed the window store.
+  const windowFed = { current: false };
   const vw = observable<number>(
-    (read, value) => value ?? read(dimensions)?.width,
+    (read, value) => value ?? windowSize(read(dimensions))?.width,
   );
   const vh = observable<number>(
-    (read, value) => value ?? read(dimensions)?.height,
+    (read, value) => value ?? windowSize(read(dimensions))?.height,
   );
 
   // NITRO-UI: Read and observe colour scheme through nitro-ui-renderer's Appearance.
@@ -433,6 +437,7 @@ function createReactivityState() {
     focusFamily: weakFamily(() => observable<boolean>(false)),
 
     dimensions,
+    windowFed,
     vw,
     vh,
     colorScheme,
@@ -467,6 +472,7 @@ export const {
   activeFamily,
   focusFamily,
   dimensions,
+  windowFed,
   vw,
   vh,
   colorScheme,
@@ -477,8 +483,20 @@ export const {
   containerHeightFamily,
 } = globalThis.__react_native_css_reactivity;
 
+// NITRO-UI: A style read the window before useNitroUICSSRoot() fed it: the app hasn't called the hook.
+function windowSize<T>(size: T): T {
+  if (!globalThis.__react_native_css_reactivity?.windowFed.current) {
+    warnOnce(
+      "window-size",
+      "A style uses the window size (vw, vh or a width/height media query) but nothing has fed it yet, so it reads 0×0. Call useNitroUICSSRoot() (nitro-ui-css/nitro-ui/runtime) once in the component registerApp renders.",
+    );
+  }
+  return size;
+}
+
 // NITRO-UI: Feeds the window store once the root ViewController reports its frame or resizes.
 export function setWindowSize(width: number, height: number): void {
+  windowFed.current = true;
   const current = dimensions.get();
   if (current.width === width && current.height === height) return;
   dimensions.set({ width, height, scale: 1, fontScale: 1 });

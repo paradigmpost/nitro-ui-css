@@ -22,6 +22,15 @@ jest.mock("nitro-ui-renderer", () => {
   /** @type {Set<(scheme: string) => void>} */
   const listeners = new Set();
   return {
+    AnimationCurve: { Linear: 0, EaseIn: 1, EaseOut: 2, EaseInOut: 3 },
+    // Applies the style props the tests read (opacity, background) to a fake view
+    viewPropsSetters: {
+      /** @param {Record<string, unknown>} view @param {Record<string, unknown>} style */
+      style: (view, style) => {
+        view.opacity = style.opacity ?? 1;
+        view.background = style.background;
+      },
+    },
     Appearance: {
       getColorScheme: () => scheme,
       setColorScheme: (next) => {

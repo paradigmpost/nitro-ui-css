@@ -126,7 +126,7 @@ test("NitroUI's host components, which are plain strings, take className", () =>
   });
 });
 
-test("animations and transitions aren't played: final values, one warning, no per-key warnings", () => {
+test("keyframe animations aren't played: final values, one warning, no per-key warnings", () => {
   const warn = jest.spyOn(console, "warn").mockImplementation(() => undefined);
   registerCSS(`
     @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
@@ -135,7 +135,7 @@ test("animations and transitions aren't played: final values, one warning, no pe
   `);
   render(<View className="fade spin" />);
 
-  // The component itself renders, not a Reanimated wrapper, with the final value
+  // The component renders with the final value, not through Reanimated
   expect(received.style).toStrictEqual({ opacity: 0.5 });
   expect(Object.keys(received)).not.toContain("animationName");
 
@@ -147,4 +147,87 @@ test("animations and transitions aren't played: final values, one warning, no pe
     messages.filter((m) => /style\.(animation|transition)/.test(m)),
   ).toHaveLength(0);
   warn.mockRestore();
+});
+
+// A NitroUI view as the transition wrapper sees it through the ref
+function fakeView() {
+  const view = {
+    opacity: 1,
+    background: undefined as unknown,
+    animations: [] as {
+      seconds: number;
+      curve: number;
+      delay?: number;
+      to: number;
+    }[],
+    animate(seconds: number, curve: number, changes: () => void) {
+      return {
+        startAnimation: (delay?: number) => {
+          changes();
+          view.animations.push({ seconds, curve, delay, to: view.opacity });
+        },
+      };
+    },
+  };
+  return view;
+}
+
+test("a transitioned style prop animates natively from its previous value", () => {
+  registerCSS(`
+    .fade { transition: opacity 200ms cubic-bezier(0.4, 0, 0.2, 1) 50ms; }
+    .shown { opacity: 1; }
+    .hidden { opacity: 0.2; }
+  `);
+  const view = fakeView();
+  function Native(props: Record<string, unknown>) {
+    received = props;
+    const ref = props.ref as ((v: unknown) => void) | undefined;
+    ref?.(view);
+    return null;
+  }
+  const Animated = styled(Native);
+
+  const { rerender } = render(<Animated className="fade shown" />);
+  expect(view.animations).toHaveLength(0);
+
+  rerender(<Animated className="fade hidden" />);
+  expect(received.style).toStrictEqual({ opacity: 0.2 });
+  // Tailwind's default curve, cubic-bezier(0.4, 0, 0.2, 1), is nearest NitroUI's ease-in-out (3)
+  expect(view.animations).toStrictEqual([
+    { seconds: 0.2, curve: 3, delay: 0.05, to: 0.2 },
+  ]);
+  expect(view.opacity).toBe(0.2);
+});
+
+test("untransitioned changes don't animate", () => {
+  registerCSS(`
+    .fade { transition: opacity 200ms linear; }
+    .red { background-color: red; }
+    .blue { background-color: blue; }
+  `);
+  const view = fakeView();
+  function Native(props: Record<string, unknown>) {
+    (props.ref as ((v: unknown) => void) | undefined)?.(view);
+    return null;
+  }
+  const Animated = styled(Native);
+  const { rerender } = render(<Animated className="fade red" />);
+  rerender(<Animated className="fade blue" />);
+  expect(view.animations).toHaveLength(0);
+});
+
+test("a style prop animates once, with the last transition naming it", () => {
+  registerCSS(`
+    .move { transition: transform 200ms linear, rotate 400ms linear; }
+    .turned { rotate: 45deg; }
+  `);
+  const view = fakeView();
+  function Native(props: Record<string, unknown>) {
+    (props.ref as ((v: unknown) => void) | undefined)?.(view);
+    return null;
+  }
+  const Animated = styled(Native);
+  const { rerender } = render(<Animated className="move" />);
+  rerender(<Animated className="move turned" />);
+  expect(view.animations.map((a) => a.seconds)).toStrictEqual([0.4]);
 });

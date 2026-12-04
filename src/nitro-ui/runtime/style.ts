@@ -32,6 +32,9 @@ type TransformEntry = Partial<
 >;
 type FontWeightValue = NonNullable<TextStyle["fontWeight"]>;
 
+/** The prop the resolved React Native style reaches the NitroUI adapter through. */
+export const CSS_STYLE = "nitroCssStyle";
+
 export type NitroLayoutProps = NonNullable<ViewProps["layout"]>;
 
 export interface TextAttributes {
@@ -438,7 +441,7 @@ export function splitStyle(styleProp: StyleProp<AnyStyle>): SplitStyle {
         result.pointerEvents = value as ViewStyle["pointerEvents"];
         break;
       default:
-        // Animations and transitions aren't played on NitroUI; native/reanimated.ts warns once
+        // Transitions play through nitro-ui/runtime/transitions.tsx; keyframe animations aren't played
         if (!SILENT_KEYS.has(key) && !ANIMATION_KEY.test(key)) {
           warnOnce(
             `style:${key}`,

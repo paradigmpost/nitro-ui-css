@@ -125,3 +125,26 @@ test("NitroUI's host components, which are plain strings, take className", () =>
     props: { layout: { padding: 8 } },
   });
 });
+
+test("animations and transitions aren't played: final values, one warning, no per-key warnings", () => {
+  const warn = jest.spyOn(console, "warn").mockImplementation(() => undefined);
+  registerCSS(`
+    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .spin { animation: spin 1s linear infinite; }
+    .fade { opacity: 0.5; transition: opacity 200ms cubic-bezier(0.4, 0, 0.2, 1); }
+  `);
+  render(<View className="fade spin" />);
+
+  // The component itself renders, not a Reanimated wrapper, with the final value
+  expect(received.style).toStrictEqual({ opacity: 0.5 });
+  expect(Object.keys(received)).not.toContain("animationName");
+
+  const messages = warn.mock.calls.map(([message]) => String(message));
+  expect(
+    messages.filter((m) => m.includes("not supported on NitroUI yet")),
+  ).toHaveLength(1);
+  expect(
+    messages.filter((m) => /style\.(animation|transition)/.test(m)),
+  ).toHaveLength(0);
+  warn.mockRestore();
+});

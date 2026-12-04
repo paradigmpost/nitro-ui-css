@@ -175,7 +175,8 @@ test("multiple keyframe selectors retain their distinct percentage positions", (
   });
 });
 
-test("advanced timing resolves through the installed Reanimated CSS API", () => {
+// NITRO-UI: no Reanimated on NitroUI; covered by nitro-ui/styled.test.tsx
+test.skip("advanced timing resolves through the installed Reanimated CSS API", () => {
   registerCSS(`${keyframes} .motion {
     animation: slide-in 1s cubic-bezier(0.2, 0.4, 0.6, 0.8);
     transition: opacity 2s steps(4, jump-end);
@@ -197,7 +198,8 @@ test("advanced timing resolves through the installed Reanimated CSS API", () => 
   expect(style()?.transitionTimingFunction).toEqual(steps(4, "end"));
 });
 
-test("the Reanimated wrapper is cached by original component identity", () => {
+// NITRO-UI: no Reanimated on NitroUI; covered by nitro-ui/styled.test.tsx
+test.skip("the Reanimated wrapper is cached by original component identity", () => {
   const { animatedComponentFamily } = jest.requireActual<
     typeof import("../../native/reanimated")
   >("../../native/reanimated");
@@ -223,7 +225,8 @@ test.each(["View", "Text", "Image", "ScrollView", "FlatList"] as const)(
   },
 );
 
-test("a regular component with the same display name still receives a wrapper", () => {
+// NITRO-UI: no Reanimated on NitroUI; covered by nitro-ui/styled.test.tsx
+test.skip("a regular component with the same display name still receives a wrapper", () => {
   const { animatedComponentFamily } = jest.requireActual<
     typeof import("../../native/reanimated")
   >("../../native/reanimated");

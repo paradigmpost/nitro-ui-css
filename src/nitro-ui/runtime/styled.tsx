@@ -20,8 +20,9 @@
  * `View` names @nitro-ui-native-components/layout-view's `LayoutView`, whose native view reports
  * every frame NitroUI applies to it. With press handlers too (react-native-css gives every
  * container them, for `:active`), the pressable gets it as its `layoutView` prop and draws it.
- * Components without one get `onLayout` from their frame instead (layout.ts), unless they fire it
- * themselves: the pressable, the layout view, and components styled with `layoutEvents`.
+ * Components without one get `onLayout` read from their frame instead (the pressable package's
+ * fallback, layout.ts), unless they fire it themselves: the pressable, the layout view, and
+ * components styled with `layoutEvents`.
  */
 import {
   createElement,
@@ -34,12 +35,16 @@ import {
 } from "react";
 
 import {
+  useLayoutEvents,
+  type LayoutChangeEvent,
+} from "@nitro-ui-native-components/pressable";
+
+import {
   mappingToConfig,
   useNativeCss,
   type Config,
 } from "../../native/react/useNativeCss";
 import type { StyledConfiguration } from "../../runtime.types";
-import { scheduleLayoutCheck, subscribeLayout } from "./layout";
 import {
   CSS_STYLE,
   splitStyle,
@@ -102,7 +107,6 @@ interface NativeView {
   setHidden?: (hidden: boolean) => void;
   getFrame?: () => Frame;
 }
-type LayoutHandler = (event: unknown) => void;
 
 function merge(derived: object | undefined, given: unknown): unknown {
   if (!derived) return given;
@@ -164,16 +168,6 @@ function nitroProps(
   return next;
 }
 
-function sameFrame(a: Frame | null, b: Frame) {
-  return (
-    a !== null &&
-    a.x === b.x &&
-    a.y === b.y &&
-    a.width === b.width &&
-    a.height === b.height
-  );
-}
-
 function createAdapter(
   base: AnyComponent,
   kind: NitroComponentKind,
@@ -218,49 +212,16 @@ function createAdapter(
       node.current?.setHidden?.(split.hidden);
     }, [split.hidden]);
 
-    // onLayout from the view's frame, which NitroUI has solved by the time layout effects run
-    const layout = useRef<{
-      handler: LayoutHandler | undefined;
-      last: Frame | null;
-    }>({ handler: undefined, last: null });
-    const checkLayout = useCallback(() => {
-      const view = node.current;
-      const { handler, last } = layout.current;
-      if (!handler || typeof view?.getFrame !== "function") return;
-      const frame = view.getFrame();
-      if (sameFrame(last, frame)) return;
-      const next = {
-        x: frame.x,
-        y: frame.y,
-        width: frame.width,
-        height: frame.height,
-      };
-      layout.current.last = next;
-      handler({
-        type: "layout",
-        nativeEvent: { layout: next },
-        target: view,
-        currentTarget: view,
-        timeStamp: Date.now(),
-      });
-    }, []);
-    // No dependency list: this view's frame can change on any commit that reaches it. A commit
-    // elsewhere that moves it is caught by the check this schedules for every registered view.
-    useLayoutEffect(() => {
-      layout.current.handler = synthesizeLayout
-        ? (onLayout as LayoutHandler)
-        : undefined;
-      checkLayout();
-      scheduleLayoutCheck();
-    });
-    useLayoutEffect(() => {
-      if (!synthesizeLayout) return;
-      const unsubscribe = subscribeLayout(checkLayout);
-      return () => {
-        unsubscribe();
-        layout.current.last = null;
-      };
-    }, [synthesizeLayout, checkLayout]);
+    // onLayout from the view's frame (@nitro-ui-native-components/pressable's layout.ts), when
+    // the target doesn't call it itself
+    useLayoutEvents(
+      node,
+      synthesizeLayout
+        ? (onLayout as (event: LayoutChangeEvent) => void)
+        : undefined,
+      () => node.current,
+      false,
+    );
 
     return createElement(target, {
       ...nitroProps(split, rest, kind),

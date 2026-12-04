@@ -15,10 +15,10 @@
  */
 import { useLayoutEffect, useState } from "react";
 
+import { scheduleLayoutCheck } from "@nitro-ui-native-components/pressable";
 import { useRootContext } from "nitro-ui-renderer";
 
 import { setWindowSize, syncColorScheme } from "../../native/reactivity";
-import { scheduleLayoutCheck } from "./layout";
 
 export function useNitroUICSSRoot(): void {
   const viewController = useRootContext();

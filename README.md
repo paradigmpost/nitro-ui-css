@@ -84,11 +84,11 @@ export function Home() {
 }
 ```
 
-`View`, `Text`, `Image`, `Pressable`, `ScrollView`, `ScrollViewContent` and `TextInput` are available. A `View` with press handlers (or an `active:` class) renders a `Pressable`. Props you pass directly, such as `layout` and `style`, win over the ones `className` produces, and `style` keeps NitroUI's meaning.
+`View`, `Text`, `Image`, `Pressable`, `LayoutView`, `ScrollView`, `ScrollViewContent` and `TextInput` are available. A `View` with press handlers (or an `active:` class) renders a `Pressable`. Props you pass directly, such as `layout` and `style`, win over the ones `className` produces, and `style` keeps NitroUI's meaning.
 
 NitroUI's views have no `onLayout`. A `View` given `onLayout` (a container query's container gets one) renders `@nitro-ui-native-components/layout-view`'s `LayoutView`, whose native view reports every frame NitroUI applies to it. `onLayout` is called once the view is laid out, and whenever its frame changes, as on React Native. `LayoutView` has native code: add it to your app's `modules` in `app.json` and rebuild. A NitroUI `boxShadow` or gradient `background` passed in `style` to a `View` with `onLayout` isn't drawn: `LayoutView` doesn't take them. `className` never produces either (see below).
 
-The other components call `onLayout` themselves, from the view's frame after each React commit and each root resize. A change with neither, such as a `TextInput` growing as you type, is seen at the next commit.
+The other components (`Text`, `Image`, `TextInput`, `ScrollView`) get `onLayout` from `@nitro-ui-native-components/pressable`'s fallback: their frame is read after each React commit and each root resize. A change with neither, such as a `TextInput` growing as you type, is seen at the next commit. `Pressable` draws a `LayoutView` too when it has `onLayout`.
 
 Your own components:
 
@@ -106,7 +106,7 @@ const Measured = styled(MyMeasuredView, undefined, { layoutEvents: true });
 
 ### className for libraries
 
-Libraries built on NitroUI's components (`nitro-ui-renderer`) don't know about `className`. To give them `className`, resolve their imports of `nitro-ui-renderer` and the pressable package to nitro-ui-css's versions, with an app bundler plugin listed before nitro-ui-css's:
+Libraries built on NitroUI's components (`nitro-ui-renderer`) don't know about `className`. To give them `className`, resolve their imports of `nitro-ui-renderer` and the pressable and layout-view packages to nitro-ui-css's versions, with an app bundler plugin listed before nitro-ui-css's:
 
 ```ts
 // bundler/library-classname.ts
@@ -115,6 +115,7 @@ import type { Plugin } from "rolldown";
 const ALIASES: Record<string, string> = {
   "nitro-ui-renderer": "nitro-ui-css/nitro-ui/renderer",
   "@nitro-ui-native-components/pressable": "nitro-ui-css/nitro-ui/pressable",
+  "@nitro-ui-native-components/layout-view": "nitro-ui-css/nitro-ui/layout-view",
 };
 // What the aliases resolve to must keep the real packages
 const EXCLUDE = [
@@ -173,7 +174,7 @@ What works on NitroUI today, compared with react-native-css on React Native:
 | Per-side borders, `box-shadow` | ❌ | Ignored with a warning |
 | `border-style` | ❌ | Ignored |
 | Different radii per corner | ⚠️ | The largest radius is used for every rounded corner |
-| Container queries (`@container`) | ✅ | A `View` container reports its frame natively, through `@nitro-ui-native-components/layout-view`. <br><br>Other containers are read from the view's frame after each React commit and each root resize, so a change with neither is seen at the next commit |
+| Container queries (`@container`) | ✅ | A `View` or `Pressable` container reports its frame natively, through `@nitro-ui-native-components/layout-view`. <br><br>Other containers are read from the view's frame after each React commit and each root resize, so a change with neither is seen at the next commit |
 | Transitions (`transition-*`, `duration-*`, `ease-*`, `delay-*`) | ⚠️ | Played natively with NitroUI's `view.animate()`: opacity, background and border color, corner radius, translate, scale and rotate. <br><br>Layout and text color change at once; `cubic-bezier()` uses the nearest of NitroUI's four curves, and `steps()` plays linearly |
 | Keyframe animations (`animate-*`, `@keyframes`) | ❌ | Styles use their final values; shows a warning in development |
 | `rtl:`, `direction` | ❌ | NitroUI's layout is left-to-right only |

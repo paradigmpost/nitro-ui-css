@@ -172,12 +172,15 @@ function createAdapter(
       ref: setRef,
     });
   }
-  NitroCss.displayName = `NitroCss(${base.displayName ?? base.name})`;
+  NitroCss.displayName = `NitroCss(${typeof base === "string" ? base : (base.displayName ?? base.name)})`;
   return NitroCss;
 }
 
 // One adapter per component, kind and pressable, so a component keeps its identity across renders
-const adapters = new WeakMap<AnyComponent, Map<string, AnyComponent>>();
+// NitroUI's host components (View, Text, Image, ScrollViewContent) are plain strings, as
+// react-reconciler takes them, so they can't be WeakMap keys.
+const adapters = new WeakMap<object, Map<string, AnyComponent>>();
+const hostAdapters = new Map<string, Map<string, AnyComponent>>();
 const pressableIds = new WeakMap<AnyComponent, number>();
 let nextPressableId = 1;
 
@@ -194,10 +197,12 @@ function pressableId(pressable: AnyComponent | undefined): number {
 function adapterFor(base: AnyComponent, options: NitroStyledOptions = {}) {
   const kind = options.kind ?? "view";
   const pressable = options.pressable;
-  let byOptions = adapters.get(base);
+  const host = typeof base === "string";
+  let byOptions = host ? hostAdapters.get(base) : adapters.get(base);
   if (!byOptions) {
     byOptions = new Map();
-    adapters.set(base, byOptions);
+    if (host) hostAdapters.set(base, byOptions);
+    else adapters.set(base, byOptions);
   }
   const key = `${kind}:${pressableId(pressable)}`;
   let adapter = byOptions.get(key);
@@ -247,6 +252,6 @@ export function styled<P extends object>(
   function Styled(props: P & { className?: string | undefined }) {
     return useNativeCss(adapter, props as Record<string, unknown>, configs);
   }
-  Styled.displayName = `CssInterop.${component.displayName ?? component.name}`;
+  Styled.displayName = `CssInterop.${typeof component === "string" ? component : (component.displayName ?? component.name)}`;
   return Styled;
 }

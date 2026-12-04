@@ -111,3 +111,17 @@ test("active: makes a view pressable, and applies while pressed", () => {
   view.rerender(<PressableView className="box" />);
   expect(pressed.style).toStrictEqual({ opacity: 0.5 });
 });
+
+test("NitroUI's host components, which are plain strings, take className", () => {
+  // nitro-ui-renderer's View, Text, Image and ScrollViewContent are the strings react-reconciler
+  // takes for host components
+  const HostView = styled("NitroHostView" as unknown as typeof Probe);
+  registerCSS(`.box { padding: 8px; }`);
+  const { toJSON } = render(<HostView className="box" />);
+
+  expect(HostView.displayName).toBe("CssInterop.NitroHostView");
+  expect(toJSON()).toMatchObject({
+    type: "NitroHostView",
+    props: { layout: { padding: 8 } },
+  });
+});

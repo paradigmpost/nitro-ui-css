@@ -1,4 +1,6 @@
-// `onLayout` for NitroUI's views, which have no layout events.
+// `onLayout` for NitroUI's views, which have no layout events, when the component has no layout
+// view to render instead (the className-aware `View` renders @nitro-ui-native-components/layout-view's
+// `LayoutView`, which reports its frame natively).
 //
 // react-native-css gives a component `onLayout` when its className makes it a container (and
 // passes the app's own `onLayout` through), and container queries resolve from the sizes it
@@ -14,7 +16,7 @@
 //
 // Missed: layout that changes with no React commit and no root resize, such as a TextInput
 // growing as the user types (NitroUI re-solves layout for it inside the renderer), until the next
-// commit. NitroUI has no per-view frame event to close this; see the README.
+// commit. A layout view closes this gap.
 
 type Listener = () => void;
 

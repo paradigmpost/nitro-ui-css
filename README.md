@@ -10,6 +10,7 @@ Write `className="p-4 bg-white dark:bg-black"` (with Tailwind CSS 4) or plain CS
 |---|---|
 | NitroUI (`nitro-ui-core`, `nitro-ui-renderer`) | after 0.3.0 (app bundler plugins, margelo/nitro-ui#927) |
 | `@nitro-ui-native-components/pressable` | 0.1.0 or later (`active:` and press handling) |
+| `@nitro-ui-native-components/layout-view` | 0.1.0 or later (`onLayout` and container queries on `View`) |
 | lightningcss | 1.30.1 |
 | Tailwind CSS (optional) | 4.1 (`tailwindcss`, `@tailwindcss/node`) |
 
@@ -18,7 +19,7 @@ Write `className="p-4 bg-white dark:bg-black"` (with Tailwind CSS 4) or plain CS
 Install it with its peers:
 
 ```sh
-bun add nitro-ui-css @nitro-ui-native-components/pressable lightningcss@1.30.1
+bun add nitro-ui-css @nitro-ui-native-components/pressable @nitro-ui-native-components/layout-view lightningcss@1.30.1
 bun add -d tailwindcss @tailwindcss/node   # if you use Tailwind
 ```
 
@@ -85,7 +86,9 @@ export function Home() {
 
 `View`, `Text`, `Image`, `Pressable`, `ScrollView`, `ScrollViewContent` and `TextInput` are available. A `View` with press handlers (or an `active:` class) renders a `Pressable`. Props you pass directly, such as `layout` and `style`, win over the ones `className` produces, and `style` keeps NitroUI's meaning.
 
-NitroUI's views have no `onLayout`, so these components call it themselves from the view's frame, as React Native would: once it is laid out, and whenever its frame changes. Container queries use it.
+NitroUI's views have no `onLayout`. A `View` given `onLayout` (a container query's container gets one) renders `@nitro-ui-native-components/layout-view`'s `LayoutView`, whose native view reports every frame NitroUI applies to it. `onLayout` is called once the view is laid out, and whenever its frame changes, as on React Native. `LayoutView` has native code: add it to your app's `modules` in `app.json` and rebuild. A NitroUI `boxShadow` or gradient `background` passed in `style` to a `View` with `onLayout` isn't drawn: `LayoutView` doesn't take them. `className` never produces either (see below).
+
+The other components call `onLayout` themselves, from the view's frame after each React commit and each root resize. A change with neither, such as a `TextInput` growing as you type, is seen at the next commit.
 
 Your own components:
 
@@ -114,7 +117,11 @@ const ALIASES: Record<string, string> = {
   "@nitro-ui-native-components/pressable": "nitro-ui-css/nitro-ui/pressable",
 };
 // What the aliases resolve to must keep the real packages
-const EXCLUDE = ["/node_modules/nitro-ui-css/", "/node_modules/@nitro-ui-native-components/pressable/"];
+const EXCLUDE = [
+  "/node_modules/nitro-ui-css/",
+  "/node_modules/@nitro-ui-native-components/pressable/",
+  "/node_modules/@nitro-ui-native-components/layout-view/",
+];
 
 export default function libraryClassName(context: { root: string }): Plugin {
   const fromRoot = `${context.root}/package.json`;
@@ -166,7 +173,7 @@ What works on NitroUI today, compared with react-native-css on React Native:
 | Per-side borders, `box-shadow` | ❌ | Ignored with a warning |
 | `border-style` | ❌ | Ignored |
 | Different radii per corner | ⚠️ | The largest radius is used for every rounded corner |
-| Container queries (`@container`) | ⚠️ | Read from the view's frame after each React commit and each root resize. <br><br>A change with neither, such as a `TextInput` growing as you type, is seen at the next commit |
+| Container queries (`@container`) | ✅ | A `View` container reports its frame natively, through `@nitro-ui-native-components/layout-view`. <br><br>Other containers are read from the view's frame after each React commit and each root resize, so a change with neither is seen at the next commit |
 | Transitions (`transition-*`, `duration-*`, `ease-*`, `delay-*`) | ⚠️ | Played natively with NitroUI's `view.animate()`: opacity, background and border color, corner radius, translate, scale and rotate. <br><br>Layout and text color change at once; `cubic-bezier()` uses the nearest of NitroUI's four curves, and `steps()` plays linearly |
 | Keyframe animations (`animate-*`, `@keyframes`) | ❌ | Styles use their final values; shows a warning in development |
 | `rtl:`, `direction` | ❌ | NitroUI's layout is left-to-right only |

@@ -293,6 +293,7 @@
   },
   "peerDependencies": {
     "@expo/metro-config": ">=54",
+    "@nitro-ui-native-components/layout-view": "*",
     "@nitro-ui-native-components/pressable": "*",
     "lightningcss": ">=1.27.0",
     "nitro-ui-core": ">0.3.0",
@@ -306,6 +307,7 @@
     "@eslint/js": "^10.0.1",
     "@expo/metro-config": "57.0.12",
     "@ianvs/prettier-plugin-sort-imports": "^4.4.2",
+    "@nitro-ui-native-components/layout-view": "link:../../nitro-ui-native-components/layout-view",
     "@nitro-ui-native-components/pressable": "0.1.0",
     "@react-native/jest-preset": "0.86.3",
     "@react-native/metro-config": "0.86.3",
@@ -415,6 +417,9 @@
     ]
   },
   "peerDependenciesMeta": {
+    "@nitro-ui-native-components/layout-view": {
+      "optional": true
+    },
     "@nitro-ui-native-components/pressable": {
       "optional": true
     },

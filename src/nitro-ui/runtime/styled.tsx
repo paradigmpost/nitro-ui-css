@@ -16,8 +16,12 @@
  * @nitro-ui-native-components/pressable's `Pressable` here.
  *
  * NitroUI's views also have no `onLayout`, which react-native-css adds to containers for container
- * queries. The adapter calls it from the view's frame instead (layout.ts), unless the component
- * fires it itself: the pressable and components styled with `layoutEvents`.
+ * queries. `layoutView` is what a component becomes once it has `onLayout`: the className-aware
+ * `View` names @nitro-ui-native-components/layout-view's `LayoutView`, whose native view reports
+ * every frame NitroUI applies to it. With press handlers too (react-native-css gives every
+ * container them, for `:active`), the pressable gets it as its `layoutView` prop and draws it.
+ * Components without one get `onLayout` from their frame instead (layout.ts), unless they fire it
+ * themselves: the pressable, the layout view, and components styled with `layoutEvents`.
  */
 import {
   createElement,
@@ -51,6 +55,12 @@ export interface NitroStyledOptions {
   /** The component to render instead when the props include press handlers. */
   // eslint-disable-next-line @typescript-eslint/no-explicit-any -- a component of any props
   pressable?: ComponentType<any> | undefined;
+  /**
+   * The component to render instead when the props include `onLayout`. It fires `onLayout` itself.
+   * With press handlers too, the pressable gets it as its `layoutView` prop.
+   */
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- a component of any props
+  layoutView?: ComponentType<any> | undefined;
   /**
    * The component calls `onLayout` itself, as @nitro-ui-native-components/pressable's do, so it gets
    * `onLayout` as a prop. Otherwise the adapter calls `onLayout` from the view's frame.
@@ -168,6 +178,7 @@ function createAdapter(
   base: AnyComponent,
   kind: NitroComponentKind,
   pressable: AnyComponent | undefined,
+  layoutView: AnyComponent | undefined,
   layoutEvents: boolean,
 ) {
   function NitroCss(props: AnyProps) {
@@ -175,10 +186,15 @@ function createAdapter(
     const target =
       pressable && PRESS_HANDLERS.some((name) => rest[name] != null)
         ? pressable
-        : base;
-    // The pressable fires onLayout itself; NitroUI's own views don't
-    const firesLayout = layoutEvents || target === pressable;
+        : layoutView && typeof onLayout === "function"
+          ? layoutView
+          : base;
+    // The pressable and the layout view fire onLayout themselves; NitroUI's own views don't
+    const firesLayout = layoutEvents || target !== base;
     if (firesLayout && onLayout !== undefined) rest.onLayout = onLayout;
+    if (target === pressable && layoutView && typeof onLayout === "function") {
+      rest.layoutView = layoutView;
+    }
     const synthesizeLayout = !firesLayout && typeof onLayout === "function";
     const split = useMemo(
       () => splitStyle(css as Parameters<typeof splitStyle>[0]),
@@ -255,20 +271,20 @@ function createAdapter(
   return NitroCss;
 }
 
-// One adapter per component, kind and pressable, so a component keeps its identity across renders
+// One adapter per component, kind, pressable, layout view and layoutEvents, so a component keeps its identity across renders
 // NitroUI's host components (View, Text, Image, ScrollViewContent) are plain strings, as
 // react-reconciler takes them, so they can't be WeakMap keys.
 const adapters = new WeakMap<object, Map<string, AnyComponent>>();
 const hostAdapters = new Map<string, Map<string, AnyComponent>>();
-const pressableIds = new WeakMap<AnyComponent, number>();
-let nextPressableId = 1;
+const componentIds = new WeakMap<AnyComponent, number>();
+let nextComponentId = 1;
 
-function pressableId(pressable: AnyComponent | undefined): number {
-  if (!pressable) return 0;
-  let id = pressableIds.get(pressable);
+function componentId(component: AnyComponent | undefined): number {
+  if (!component) return 0;
+  let id = componentIds.get(component);
   if (id === undefined) {
-    id = nextPressableId++;
-    pressableIds.set(pressable, id);
+    id = nextComponentId++;
+    componentIds.set(component, id);
   }
   return id;
 }
@@ -276,6 +292,7 @@ function pressableId(pressable: AnyComponent | undefined): number {
 function adapterFor(base: AnyComponent, options: NitroStyledOptions = {}) {
   const kind = options.kind ?? "view";
   const pressable = options.pressable;
+  const layoutView = options.layoutView;
   const layoutEvents = options.layoutEvents === true;
   const host = typeof base === "string";
   let byOptions = host ? hostAdapters.get(base) : adapters.get(base);
@@ -284,10 +301,10 @@ function adapterFor(base: AnyComponent, options: NitroStyledOptions = {}) {
     if (host) hostAdapters.set(base, byOptions);
     else adapters.set(base, byOptions);
   }
-  const key = `${kind}:${pressableId(pressable)}:${layoutEvents ? 1 : 0}`;
+  const key = `${kind}:${componentId(pressable)}:${componentId(layoutView)}:${layoutEvents ? 1 : 0}`;
   let adapter = byOptions.get(key);
   if (!adapter) {
-    adapter = createAdapter(base, kind, pressable, layoutEvents);
+    adapter = createAdapter(base, kind, pressable, layoutView, layoutEvents);
     byOptions.set(key, adapter);
   }
   return adapter;

@@ -336,3 +336,49 @@ test("components that fire onLayout themselves get it as a prop", () => {
   expect(nodeProps.get("box")?.onLayout).toBe(onLayout);
   expect(onLayout).not.toHaveBeenCalled();
 });
+
+test("a view with a layout view renders it once it has onLayout, and passes onLayout", async () => {
+  registerCSS(containerCSS);
+  const LayoutProbe = jest.fn((props: Record<string, unknown>) =>
+    FrameView(props),
+  );
+  const Measured = styled(FrameView, undefined, { layoutView: LayoutProbe });
+  setFrame("box", 500);
+  render(
+    <>
+      <Measured testID="plain" />
+      <Measured testID="box" className="@container">
+        <Text testID="child" className="t @sm:text-white" />
+      </Measured>
+    </>,
+  );
+  await flushLayoutChecks();
+
+  // Only the container renders the layout view, which calls onLayout itself
+  expect(LayoutProbe.mock.calls.map(([props]) => props.testID)).not.toContain(
+    "plain",
+  );
+  expect(nodeProps.get("box")?.onLayout).toBeInstanceOf(Function);
+  expect(received.color).toBe("#000");
+
+  // The layout view reports a frame
+  act(() => {
+    (nodeProps.get("box")?.onLayout as (event: unknown) => void)({
+      nativeEvent: { layout: { x: 0, y: 0, width: 500, height: 100 } },
+    });
+  });
+  expect(received.color).toBe("#fff");
+});
+
+test("with press handlers, the pressable gets the layout view to draw", () => {
+  const Both = styled(Probe, undefined, {
+    pressable: PressProbe,
+    layoutView: FrameView,
+  });
+  pressed = {};
+  const onLayout = jest.fn();
+  render(<Both onPress={() => undefined} onLayout={onLayout} />);
+
+  expect(pressed.onLayout).toBe(onLayout);
+  expect(pressed.layoutView).toBe(FrameView);
+});

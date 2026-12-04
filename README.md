@@ -164,7 +164,6 @@ What works on NitroUI today, compared with react-native-css on React Native:
 | Container queries (`@container`) | ❌ | |
 | Transitions (`transition-*`, `duration-*`, `ease-*`, `delay-*`) | ⚠️ | Played natively with NitroUI's `view.animate()`: opacity, background and border color, corner radius, translate, scale and rotate. <br><br>Layout and text color change at once; `cubic-bezier()` uses the nearest of NitroUI's four curves, and `steps()` plays linearly |
 | Keyframe animations (`animate-*`, `@keyframes`) | ❌ | Styles use their final values; shows a warning in development |
-| `prefers-reduced-motion` | ❌ | Always `no-preference` |
 | `rtl:`, `direction` | ❌ | NitroUI's layout is left-to-right only |
 | `platformColor()`, `currentcolor` defaults | ⚠️ | No platform colors; `currentcolor` falls back to black or white by color scheme |
 | `pixelRatio()`, `hairlineWidth()`, `fontScale()`, `dppx` queries | ⚠️ | Fixed at 1 |

@@ -145,6 +145,9 @@ const SILENT_KEYS = new Set([
   "alignContent",
 ]);
 
+// animation*, transition*: dropped without a per-key warning
+const ANIMATION_KEY = /^(animation|transition)/;
+
 const CORNER_KEYS = [
   ["borderTopLeftRadius", "topLeft"],
   ["borderTopRightRadius", "topRight"],
@@ -435,7 +438,8 @@ export function splitStyle(styleProp: StyleProp<AnyStyle>): SplitStyle {
         result.pointerEvents = value as ViewStyle["pointerEvents"];
         break;
       default:
-        if (!SILENT_KEYS.has(key)) {
+        // Animations and transitions aren't played on NitroUI; native/reanimated.ts warns once
+        if (!SILENT_KEYS.has(key) && !ANIMATION_KEY.test(key)) {
           warnOnce(
             `style:${key}`,
             `style.${key} is not supported on NitroUI and is ignored.`,

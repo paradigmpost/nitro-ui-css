@@ -1,41 +1,18 @@
 import type { ComponentType } from "react";
 
+import { warnOnce } from "../nitro-ui/runtime/dev";
 import { weakFamily } from "./reactivity";
 
+// NITRO-UI: Reanimated doesn't run on NitroUI, so animations and transitions aren't played: the
+// component renders as it is and styles land at their final values. The splitter drops the
+// animation and transition style keys (nitro-ui/runtime/style.ts). See animations_pre_plan.md in
+// nativewindui-nitro-css for the options to animate on NitroUI.
 export const animatedComponentFamily = weakFamily(
   (component: ComponentType) => {
-    if (
-      "displayName" in component &&
-      component.displayName?.startsWith("Animated.")
-    ) {
-      return component;
-    }
-
-    // Reanimated 4.5 keeps the original component display name. Compare its
-    // public built-in components by identity instead of interpreting that name.
-    const reanimated =
-      // eslint-disable-next-line @typescript-eslint/no-require-imports
-      require("react-native-reanimated") as typeof import("react-native-reanimated");
-    const animated = reanimated.default;
-    if (
-      [
-        animated.View,
-        animated.Text,
-        animated.Image,
-        animated.ScrollView,
-        animated.FlatList,
-      ].some((value) => value === component)
-    ) {
-      return component;
-    }
-
-    // This public constructor remains supported for arbitrary components; only
-    // its FlatList-specific overload is deprecated by Reanimated.
-    // eslint-disable-next-line @typescript-eslint/no-deprecated
-    const createAnimatedComponent = reanimated.createAnimatedComponent as (
-      component: ComponentType,
-    ) => ComponentType;
-
-    return createAnimatedComponent(component);
+    warnOnce(
+      "animations",
+      "CSS animations and transitions are not supported on NitroUI yet; styles use their final values.",
+    );
+    return component;
   },
 );

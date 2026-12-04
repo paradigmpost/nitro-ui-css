@@ -1,6 +1,6 @@
 {
   "name": "nitro-ui-css",
-  "version": "3.0.7",
+  "version": "0.1.0",
   "description": "Use CSS stylesheets in NitroUI",
   "exports": {
     ".": {
@@ -279,16 +279,8 @@
     "css-in-js",
     "react-native-css"
   ],
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/nativewind/react-native-css.git"
-  },
   "author": "Mark Lawlor <mwlawlor@gmail.com> (https://github.com/marklawlor)",
   "license": "MIT",
-  "bugs": {
-    "url": "https://github.com/nativewind/react-native-css/issues"
-  },
-  "homepage": "https://github.com/nativewind/react-native-css#readme",
   "publishConfig": {
     "registry": "https://registry.npmjs.org/"
   },
@@ -314,7 +306,7 @@
     "@expo/metro-config": ">=54",
     "@nitro-ui-native-components/pressable": "*",
     "lightningcss": ">=1.27.0",
-    "nitro-ui-core": ">=0.3.0",
+    "nitro-ui-core": ">0.3.0",
     "nitro-ui-renderer": ">=0.3.0",
     "react": ">=19",
     "react-native": ">=0.81"

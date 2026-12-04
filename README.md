@@ -1,360 +1,171 @@
-# react-native-css
+# nitro-ui-css
 
-A CSS polyfill for React Native
+CSS stylesheets and `className` for [NitroUI](https://nitro-ui.com/docs/) apps. It is [react-native-css](https://github.com/nativewind/react-native-css), the engine behind Nativewind v5, running on NitroUI's renderer and bundler.
 
-The goal of this library is to provide the most complete CSS support for React Native, within the limitations of Yoga and the core React Native package. This includes multiple advanced CSS features like media queries, container queries, CSS variables, and more.
+Write `className="p-4 bg-white dark:bg-black"` (with Tailwind CSS 4) or plain CSS, and nitro-ui-css turns it into the props NitroUI's components take: `layout` (geometry), `style` (drawing) and the text attributes.
 
-## Installation
+## Requirements
 
-1. Create a CSS file in your project, e.g. `styles.css`.
-2. Import the CSS file in your App entry point, or root layout component:
-3. Setup the bundler using one of the methods below.
+| | Version |
+|---|---|
+| NitroUI (`nitro-ui-core`, `nitro-ui-renderer`) | after 0.3.0 (app bundler plugins, margelo/nitro-ui#927) |
+| `@nitro-ui-native-components/pressable` | 0.1.0 or later (`active:` and press handling) |
+| React | 19 |
+| lightningcss | 1.30.1 |
+| Tailwind CSS (optional) | 4.1 (`tailwindcss`, `@tailwindcss/node`) |
 
-### Metro based projects
+## Setup
 
-> [!TIP]  
-> Most React Native projects use Metro as the bundler.
+Install it with its peers:
 
-You will need to add `withReactNativeCSS` to your Metro configuration.
+```sh
+bun add nitro-ui-css @nitro-ui-native-components/pressable lightningcss@1.30.1
+bun add -d tailwindcss @tailwindcss/node   # if you use Tailwind
+```
 
-#### Expo Projects
+Add the bundler plugin to `app.json`. It compiles CSS imports at bundle time, so editing a class updates the running app:
 
-```ts
-import { getDefaultConfig } from "expo/metro-config";
-import { withReactNativeCSS } from "react-native-css/metro";
+```json
+{
+  "bundler": {
+    "plugins": [["nitro-ui-css/nitro-ui", { "inlineRem": 16 }]]
+  }
+}
+```
 
-const defaultConfig = getDefaultConfig(__dirname);
+Options are react-native-css's compiler options (such as `inlineRem`), plus `warnings`: `"summary"` (the default), `"verbose"` or `"none"`, for CSS that has no NitroUI equivalent.
 
-export default withReactNativeCSS(defaultConfig);
+Import your CSS once, from the app's root. With Tailwind:
 
-// OR with the globalClassNamePolyfill enabled
-export default withReactNativeCSS(defaultConfig, {
-  globalClassNamePolyfill: true,
+```css
+/* global.css */
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);
+@import "tailwindcss/utilities.css";
+```
+
+Call `useNitroUICSSRoot()` once, in the component you pass to `renderRoot`. It gives nitro-ui-css the window size (for `vw`, `vh` and media queries) and the color scheme, and follows rotation and resizes:
+
+```tsx
+import "./global.css";
+
+import { Application, renderRoot, ViewController, Window } from "nitro-ui-renderer";
+import { useNitroUICSSRoot } from "nitro-ui-css/nitro-ui/runtime";
+
+function App() {
+  useNitroUICSSRoot();
+  return <Home />;
+}
+
+Application.registerRoot((scene) => {
+  const viewController = new ViewController();
+  const window = new Window(scene, viewController);
+  renderRoot(<App />, viewController);
+  return window;
 });
 ```
-
-#### Non-Expo Projects
-
-`react-native-css` relies on the bundler to process CSS files. Currently only Expo provides a CSS asset pipeline. Since the Expo SDK is modular, you can add this functionality by just using the `@expo/metro-config` package.
-
-Follow the Expo instructions, but replace the `expo` package with `@expo/metro-config`.
-
-```diff
-- import { getDefaultConfig } from "expo/metro-config";
-+ import { getDefaultConfig } from "@expo/metro-config";
-```
-
-### Other bundlers
-
-`react-native-css` officially only supports Metro as the bundler, but we welcome community contributions to support other bundlers like Webpack, Vite or Turbopack.
-
-More documentation coming soon.
 
 ## Usage
 
-You can use the library by importing the React Native components directly from `react-native-css/components`:
-
-```ts
-import { View } from 'react-native-css/components';
-
-import "./styles.css";
-
-export default function App() {
-  return (
-    <View className="container">
-      <View className="box" />
-    </View>
-  );
-}
-```
-
-### With `globalClassNamePolyfill`
-
-Enabling the `globalClassNamePolyfill` allows you to use the classNames prop on any React Native component, similar to how you would use it in a web application.
-
-```ts
-import { View } from 'react-native';
-
-import "./styles.css";
-
-export default function App() {
-  return (
-    <View className="container">
-      <View className="box" />
-    </View>
-  );
-}
-```
-
-To enable the `globalClassNamePolyfill`, you need to enable it in your Metro configuration:
-
-```ts
-import { withReactNativeCSS } from "react-native-css/metro";
-
-module.exports = withReactNativeCSS(
-  {
-    // Your existing Metro configuration
-  },
-  {
-    globalClassNamePolyfill: true,
-  },
-);
-```
-
-### Via `styled`
-
-You can also use the `styled` function to get styled components.
-
-```ts
-import { View } from 'react-native';
-import { styled } from 'react-native-css';
-
-import "./styles.css";
-
-const MyView = styled(View)
-
-export default function App() {
-  return (
-    <MyView className="container">
-      <MyView className="box" />
-    </MyView>
-  );
-}
-```
-
-### Via hooks
-
-You can also use the `useCssElement` hook.
-
-```ts
-import { View } from 'react-native';
-import { useCssElement } from 'react-native-css';
-
-export default function App() {
-  const Container = useCssElement(View, {
-    className: "container",
-  });
-
-  const Box = useCssElement(View, {
-    className: "box",
-  });
-
-  return (
-    <Container>
-      <Box />
-    </Container>
-  );
-}
-```
-
-> [!IMPORTANT]  
-> The hook returns a React Element, not a style object.
-
-#### `useNativeCssStyle`
-
-If you just require the style object, you can use the `useNativeCssStyle` hook
-
-```ts
-import { View as RNView } from 'react-native';
-import { useNativeCssStyle } from 'react-native-css';
-
-import "./styles.css";
-
-export default function App() {
-  return (
-    <View style={useNativeCssStyle("container")}>
-      <Text style={useNativeCssStyle("my-text")}>
-        Hello, world!
-      </Text>
-    </View>
-  )
-}
-```
-
-> [!IMPORTANT]  
-> This hook may will only work on native platforms. It will return an empty object on web.
-> This hook may not support all features of the library.
-> This hooks does not support container queries or inheritance for children elements.
-
-#### `useNativeVariable`
-
-If you just require a CSS variable value, you can use the `useNativeVariable` hook:
-
-```ts
-import { useNativeVariable } from 'react-native-css';
-
-export default function App() {
-  const myColor = useNativeVariable("--my-color");
-
-  return (
-    <View style={{ backgroundColor: myColor }}>
-      <Text style={{ color: myColor }}>
-        Hello, world!
-      </Text>
-    </View>
-  )
-}
-```
-
-> [!IMPORTANT]  
-> This hook may will only work on native platforms. It will return `undefined` on web.
-> This hook may not support all features of the library.
-
-## CSS variables
-
-It is preferable that all CSS variables are set via CSS. If you need values to change dynamically, we recommend using a class to change the values.
-
-```css
-.theme-red {
-  --brand-color: red;
-}
-
-.theme-blue {
-  --brand-color: blue;
-}
-```
-
-As a last resort, you can use `VariableContext` to dynamically set CSS variables in JavaScript
-
-```ts
-import { VariableContext } from 'react-native-css';
-
-export default function App() {
-  return (
-    <VariableContext values={{ "--my-color": "red" }}>
-      <Text className="my-color-text">
-        Hello, world!
-      </Text>
-    </VariableContext>
-  )
-}
-```
-
-This API only allows for setting CSS variables as primitive values. For more complex styles, you will need to use a helper CSS class.
-
-> [!IMPORTANT]  
-> By using `VariableContext` you may need to disable the `inlineVariable` optimization
-
-## Compiler warnings
-
-Not every CSS declaration has a React Native equivalent. When the compiler cannot translate one it drops that declaration, and Metro prints a summary for the stylesheet it came from:
-
-```
-react-native-css: src/global.css - 3 declarations dropped, no React Native equivalent
-  properties: columns, float
-  values: z-index: auto
-```
-
-The block also counts the syntax warnings lightningcss gives for CSS it cannot parse, such as an unknown at-rule, and lists their messages under `syntax:`. Those are fixed in the stylesheet itself.
-
-A block is printed the first time a file is compiled, and after that only when the file's set of warnings changes — an incremental rebuild that changes nothing about them stays quiet. Warnings are advisory and never fail a build.
-
-Use the `warnings` option to change how much is printed:
+NitroUI's components, taking `className`:
 
 ```tsx
-export default withReactNativeCSS(defaultConfig, {
-  warnings: "verbose", // "summary" (the default) | "verbose" | "none"
-});
+import { Image, Pressable, Text, View } from "nitro-ui-css/nitro-ui/components";
+
+export function Home() {
+  return (
+    <View className="flex-1 items-center justify-center gap-4 bg-white dark:bg-black">
+      <Text className="text-2xl font-bold text-black dark:text-white">Hello</Text>
+      <Pressable className="rounded-full bg-blue-500 px-4 py-2 active:opacity-70" onPress={() => {}}>
+        <Text className="text-white">Press me</Text>
+      </Pressable>
+    </View>
+  );
+}
 ```
 
-`summary` lists the first ten entries of each channel, `verbose` lists every entry, and `none` prints nothing. A web bundle never runs the compiler, so this only affects native builds.
+`View`, `Text`, `Image`, `Pressable`, `ScrollView`, `ScrollViewContent` and `TextInput` are available. A `View` with press handlers (or an `active:` class) renders a `Pressable`. Props you pass directly, such as `layout` and `style`, win over the ones `className` produces, and `style` keeps NitroUI's meaning.
 
-## Optimizations
-
-CSS is a dynamic styling language that use highly optimized engines that are not available in React Native. Instead, we optimize the styles to improve performance
-
-These optimizations are only applied in native environments and are enabled by default.
-
-### Inline REM units
-
-All `rem` units are converted to `dp` units at build time. On native, the default dp is 14. You can change the default `rem` by passing a `inlineRem` option to the `withReactNativeCSS` function.
+Your own components:
 
 ```tsx
-export default withReactNativeCSS(defaultConfig, {
-  inlineRem: 16, // change to 16dp,
-});
+import { styled } from "nitro-ui-css/nitro-ui/runtime";
+
+// `kind` decides which props the styles fill: "view" (the default), "text" or "image"
+const Label = styled(MyNitroText, undefined, { kind: "text" });
 ```
 
-### Inline CSS Custom Properties (variables)
+`useCssElement(component, props, mapping?, options?)` is the hook form, for a component you render yourself.
 
-Custom properties (sometimes referred to as CSS variables or cascading variables) are a way to store values that can be reused throughout a CSS document. They are defined using a property name that starts with `--`, and their values can be accessed using the `var()` function.
+### className for libraries
 
-To improve performance, Custom properties that are only set **once** in the CSS file are inlined at build time.
+Libraries built on NitroUI's components (`nitro-ui-renderer`) don't know about `className`. To give them `className`, resolve their imports of `nitro-ui-renderer` and the pressable package to nitro-ui-css's versions, with an app bundler plugin listed before nitro-ui-css's:
 
-For example
+```ts
+// bundler/library-classname.ts
+import type { Plugin } from "rolldown";
 
-```css
-:root {
-  --my-var: red;
-  --var-with-two-possible-values: blue;
-}
+const ALIASES: Record<string, string> = {
+  "nitro-ui-renderer": "nitro-ui-css/nitro-ui/renderer",
+  "@nitro-ui-native-components/pressable": "nitro-ui-css/nitro-ui/pressable",
+};
+// What the aliases resolve to must keep the real packages
+const EXCLUDE = ["/node_modules/nitro-ui-css/", "/node_modules/@nitro-ui-native-components/pressable/"];
 
-.my-class {
-  --var-with-two-possible-values: green;
-  color: var(--my-var);
-  background-color: var(--var-with-two-possible-values);
-}
-```
-
-Is converted to:
-
-```css
-:root {
-  --var-with-two-possible-values: blue;
-}
-
-.my-class {
-  color: red; /* This was inlined and the variable was removed */
-
-  /* These are preserved as there are multiple possible values */
-  --var-with-two-possible-values: green;
-  background-color: var(--var-with-two-possible-values);
+export default function libraryClassName(context: { root: string }): Plugin {
+  const fromRoot = `${context.root}/package.json`;
+  return {
+    name: "library-classname",
+    async resolveId(source, importer) {
+      const target = ALIASES[source];
+      if (!target || !importer?.includes("/node_modules/")) return null;
+      if (EXCLUDE.some((path) => importer.includes(path))) return null;
+      return this.resolve(target, fromRoot, { skipSelf: true });
+    },
+  };
 }
 ```
 
-Using `VariableContext` with `inlineVariables` may have unexpected results, as rules may have been rewritten not to use a variable. You can disable this behavior by setting `inlineVariables: false`
-
-```tsx
-export default withReactNativeCSS(defaultConfig, {
-  inlineVariables: false,
-});
+```json
+{
+  "bundler": {
+    "plugins": [
+      "./bundler/library-classname.ts",
+      ["nitro-ui-css/nitro-ui", { "inlineRem": 16 }]
+    ]
+  }
+}
 ```
 
-### Registered Custom Properties (`@property`)
+## Compatibility
 
-A custom property registered with `inherits: false` is inlined only when its single declaration is on a universal selector (`*`) outside a media or container query. A custom property whose value refers to one registered with `inherits: false` is never inlined.
+What works on NitroUI today, compared with react-native-css on React Native:
 
-An `@property` rule inside `@media` is ignored on native, even when the media query matches.
-
-## Contributing
-
-See the [contributing guide](CONTRIBUTING.md) to learn how to contribute to the repository and the development workflow.
-
-To quickly get started with the project, you can run:
-
-```sh
-yarn init -2     # We require Yarn 4
-yarn clean       # Install dependencies, rebuild the project and example app
-yarn example ios # Or yarn example android
-```
-
-Once the example app is built, you can use
-
-```sh
-yarn example start       # Start Expo CLI
-yarn example start:build # Rebuild the project and start Expo CLI
-yarn example start:debug # Rebuild the project and start Expo CLI with debug logging
-```
-
-> [!TIP]  
-> `start:build` and `start:debug` will clear the cache before starting the Expo CLI. If you are experiencing issue with `yarn example start` not reflecting your changes, try running `yarn example start:build` or `yarn example start:debug`.
+| Feature | NitroUI | Notes |
+|---|---|---|
+| Layout (flex, gap, size, margin, padding, position, inset, aspect ratio, overflow) | ✅ | Becomes the `layout` prop |
+| Background, opacity, `border-width`/`border-color` (all sides), corner radius, `display: none` | ✅ | |
+| Transforms (`translate`, `scale`, `rotate`) | ✅ | Other transforms are ignored with a warning |
+| Text color, size, weight, line height, alignment | ✅ | |
+| `letter-spacing` (`tracking-*`) | ⚠️ | Needs a NitroUI whose `Text` takes `letterSpacing` (not in 0.3.0) |
+| Image `object-fit`, `tint-color` | ✅ | Becomes `resizeMode` and `tintColor` |
+| CSS variables, theme variables | ✅ | |
+| `dark:` and `prefers-color-scheme` | ✅ | Follows NitroUI's `Appearance` |
+| `ios:`, `android:`, platform media queries | ✅ | |
+| `vw`, `vh`, width/height/orientation media queries (`sm:`, `md:`, …) | ✅ | Needs `useNitroUICSSRoot()` |
+| `active:` | ✅ | Through `@nitro-ui-native-components/pressable` |
+| `focus:` | ⚠️ | Only on components with `onFocus`/`onBlur`; NitroUI's `TextInput` has none yet |
+| `hover:` | ❌ | No hover events in NitroUI |
+| Per-side borders, `box-shadow` | ❌ | Ignored with a warning |
+| `border-style` | ❌ | Ignored |
+| Different radii per corner | ⚠️ | The largest radius is used for every rounded corner |
+| Container queries (`@container`) | ❌ | NitroUI's components have no `onLayout` yet |
+| Animations and transitions (`animate-*`, `transition-*`) | ❌ | Styles use their final values; one warning in development |
+| `prefers-reduced-motion` | ❌ | Always `no-preference` |
+| `rtl:`, `direction` | ❌ | NitroUI's layout is left-to-right only |
+| `platformColor()`, `currentcolor` defaults | ⚠️ | No platform colors; `currentcolor` falls back to black or white by color scheme |
+| `pixelRatio()`, `hairlineWidth()`, `fontScale()`, `dppx` queries | ⚠️ | Fixed at 1: NitroUI doesn't expose the display scale or font scale yet |
 
 ## License
 
-MIT
-
-See the [license](LICENSE) file for more details.
-
----
-
-Made with [create-react-native-library](https://github.com/callstack/react-native-builder-bob)
+MIT. nitro-ui-css is built on react-native-css by Mark Lawlor and its contributors.

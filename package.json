@@ -25,17 +25,6 @@
         "default": "./dist/commonjs/compiler/index.js"
       }
     },
-    "./babel": {
-      "source": "./src/babel/index.ts",
-      "import": {
-        "types": "./dist/typescript/module/src/babel/index.d.ts",
-        "default": "./node/babel.mjs"
-      },
-      "require": {
-        "types": "./dist/typescript/commonjs/src/babel/index.d.ts",
-        "default": "./dist/commonjs/babel/index.js"
-      }
-    },
     "./components": {
       "source": "./src/components/index.cts",
       "import": {

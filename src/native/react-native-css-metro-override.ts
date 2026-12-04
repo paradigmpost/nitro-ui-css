@@ -29,7 +29,7 @@ If you are using NativeWind follow the Metro instructions above but use 'withNat
 │ Other bundlers │ 
 └────────────────┘
 
-If you are using another bundler (Vite, Webpack, etc), or non-Metro framework (Next.js, Remix, etc), please ensure you have included 'nitro-ui-css/babel' as a babel preset.
+If you are using another bundler (Vite, Webpack, etc), or non-Metro framework (Next.js, Remix, etc), please ensure you have included the 'nitro-ui-css/nitro-ui' bundler plugin.
 `);
 }
 

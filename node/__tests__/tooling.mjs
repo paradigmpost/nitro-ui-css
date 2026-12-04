@@ -32,22 +32,4 @@ await test("Node ESM Metro accepts object and lazy configurations", async () => 
   assert.equal(calls, 1);
 });
 
-await test("Node ESM Babel default remains callable and rewrites imports", async () => {
-  const esm = await import("nitro-ui-css/babel");
-  const commonjs = require("nitro-ui-css/babel");
-  assert.equal(esm.default, commonjs.default);
-  const preset = esm.default();
-  assert.equal(typeof preset.plugins[0], "function");
-  assert(preset.plugins.includes("react-native-worklets/plugin"));
-  const babel = require("@babel/core");
-  const result = await babel.transformAsync(
-    'import { View } from "react-native";',
-    {
-      filename: "/tmp/node-tooling-consumer.js",
-      babelrc: false,
-      configFile: false,
-      presets: [esm.default],
-    },
-  );
-  assert.match(result.code, /nitro-ui-css\/components/);
-});
+// NITRO-UI: no Babel preset (nitro-ui-css/babel); NitroUI apps build through nitro-ui-css/nitro-ui

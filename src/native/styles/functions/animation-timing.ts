@@ -2,15 +2,19 @@ import { commaListItems } from "nitro-ui-css/utilities";
 
 import type { StyleFunctionResolver } from "../resolve";
 
-// NITRO-UI: cubic-bezier() and steps() built Reanimated easings. Without Reanimated on NitroUI
-// there is nothing to build, and animations aren't played (native/reanimated.ts).
+// NITRO-UI: cubic-bezier() and steps() built Reanimated easings. On NitroUI they stay data, which
+// nitro-ui/runtime/transitions.tsx maps to the nearest of NitroUI's animation curves.
 const advancedTimingFunctions: Record<
   string,
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   () => (...args: any[]) => unknown
 > = {
-  cubicBezier: () => () => undefined,
-  steps: () => () => undefined,
+  cubicBezier:
+    () =>
+    (...cubicBezier: unknown[]) => ({ cubicBezier }),
+  steps:
+    () =>
+    (...steps: unknown[]) => ({ steps }),
 };
 
 const timingFunctionResolver: StyleFunctionResolver = (resolveValue, value) => {

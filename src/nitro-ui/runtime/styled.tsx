@@ -31,7 +31,12 @@ import {
   type Config,
 } from "../../native/react/useNativeCss";
 import type { StyledConfiguration } from "../../runtime.types";
-import { splitStyle, type SplitStyle, type TextAttributes } from "./style";
+import {
+  CSS_STYLE,
+  splitStyle,
+  type SplitStyle,
+  type TextAttributes,
+} from "./style";
 
 export type NitroComponentKind = "view" | "text" | "image";
 
@@ -44,9 +49,6 @@ export interface NitroStyledOptions {
 }
 
 const PRESS_HANDLERS = ["onPress", "onPressIn", "onPressOut", "onLongPress"];
-
-/** The prop the resolved React Native style reaches the adapter through. */
-const CSS_STYLE = "nitroCssStyle";
 
 const TEXT_ATTRIBUTES = [
   "color",

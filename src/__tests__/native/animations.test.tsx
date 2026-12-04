@@ -211,7 +211,8 @@ test.skip("the Reanimated wrapper is cached by original component identity", () 
   expect(animatedComponentFamily(native.Text)).not.toBe(wrapped);
 });
 
-test.each(["View", "Text", "Image", "ScrollView", "FlatList"] as const)(
+// NITRO-UI: no Reanimated on NitroUI; every animated component gets the transition wrapper
+test.skip.each(["View", "Text", "Image", "ScrollView", "FlatList"] as const)(
   "an existing Reanimated %s keeps its identity",
   (name) => {
     const { animatedComponentFamily } = jest.requireActual<

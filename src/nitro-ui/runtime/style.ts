@@ -42,7 +42,7 @@ export interface TextAttributes {
   fontSize?: number;
   fontWeight?: FontWeight;
   lineHeight?: number;
-  /** NitroUI's `letterSpacing` (after 0.3.0; earlier versions ignore it). */
+  /** NitroUI's `letterSpacing`: not in a release yet (0.4.0 ignores it, without a warning). */
   letterSpacing?: number;
   textAlign?: "start" | "center" | "end" | "justify" | undefined;
 }

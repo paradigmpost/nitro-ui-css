@@ -8,7 +8,7 @@ Write `className="p-4 bg-white dark:bg-black"` (with Tailwind CSS 4) or plain CS
 
 | | Version |
 |---|---|
-| NitroUI (`nitro-ui-core`, `nitro-ui-renderer`) | after 0.3.0 (app bundler plugins, margelo/nitro-ui#927) |
+| NitroUI (`nitro-ui-core`, `nitro-ui-renderer`) | 0.4.0 or later (app bundler plugins, margelo/nitro-ui#927) |
 | `@nitro-ui-native-components/pressable` | 0.1.0 or later (`active:` and press handling) |
 | `@nitro-ui-native-components/layout-view` | 0.1.0 or later (`onLayout` and container queries on `View`) |
 | lightningcss | 1.30.1 |
@@ -164,7 +164,7 @@ What works on NitroUI today, compared with react-native-css on React Native:
 | Background, opacity, `border-width`/`border-color` (all sides), corner radius, `display: none` | ✅ | |
 | Transforms (`translate`, `scale`, `rotate`) | ✅ | Other transforms are ignored with a warning |
 | Text color, size, weight, line height, alignment | ✅ | |
-| `letter-spacing` (`tracking-*`) | ⚠️ | Needs a NitroUI whose `Text` takes `letterSpacing` (not in 0.3.0). Others ignore it without a warning |
+| `letter-spacing` (`tracking-*`) | ⚠️ | Needs a NitroUI whose `Text` takes `letterSpacing` (not in 0.4.0). Others ignore it without a warning |
 | `font-style` (`italic`), `text-decoration-line` (`underline`, `line-through`), `font-family` (`font-sans`, `font-mono`, …) | ❌ | Ignored with a warning |
 | Image `object-fit`, `tint-color` | ✅ | Becomes `resizeMode` and `tintColor` |
 | CSS variables, theme variables | ✅ | |

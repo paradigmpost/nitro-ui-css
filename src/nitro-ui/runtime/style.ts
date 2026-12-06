@@ -127,7 +127,32 @@ const LOGICAL_KEYS: Record<string, string> = {
   marginEnd: "marginRight",
   paddingStart: "paddingLeft",
   paddingEnd: "paddingRight",
+  // CSS logical properties (`mx-auto` is `marginInline: auto`), which React
+  // Native takes as they are and NitroUI doesn't
+  marginInline: "marginHorizontal",
+  marginBlock: "marginVertical",
+  marginInlineStart: "marginLeft",
+  marginInlineEnd: "marginRight",
+  marginBlockStart: "marginTop",
+  marginBlockEnd: "marginBottom",
+  paddingInline: "paddingHorizontal",
+  paddingBlock: "paddingVertical",
+  paddingInlineStart: "paddingLeft",
+  paddingInlineEnd: "paddingRight",
+  paddingBlockStart: "paddingTop",
+  paddingBlockEnd: "paddingBottom",
+  insetInlineStart: "left",
+  insetInlineEnd: "right",
+  insetBlockStart: "top",
+  insetBlockEnd: "bottom",
 };
+
+// Logical inset shorthands, which set two edges each
+const INSET_EDGES = {
+  inset: ["top", "right", "bottom", "left"],
+  insetInline: ["left", "right"],
+  insetBlock: ["top", "bottom"],
+} as const;
 
 const MARGIN_KEYS = new Set([
   "margin",
@@ -358,11 +383,12 @@ export function splitStyle(styleProp: StyleProp<AnyStyle>): SplitStyle {
         }
         break;
       }
-      case "inset": {
+      case "inset":
+      case "insetInline":
+      case "insetBlock": {
         const resolved = layoutValue(key, value as DimensionValue);
         if (resolved !== undefined) {
-          for (const edge of ["top", "right", "bottom", "left"])
-            layout[edge] ??= resolved;
+          for (const edge of INSET_EDGES[key]) layout[edge] ??= resolved;
           hasLayout = true;
         }
         break;

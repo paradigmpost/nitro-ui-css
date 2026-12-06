@@ -105,6 +105,55 @@ test("logical edges, inset and aspect ratio strings resolve", () => {
   assert.equal(layout.aspectRatio, 16 / 9);
 });
 
+test("CSS logical properties resolve to physical edges", () => {
+  // mx-auto compiles to marginInline: auto
+  const auto = splitStyle({ marginInline: "auto" } as unknown as Loose);
+  assert.deepEqual(auto.layout, { marginHorizontal: "auto" });
+
+  const r = splitStyle({
+    marginBlock: 1,
+    marginInlineStart: 2,
+    marginInlineEnd: 3,
+    marginBlockStart: 4,
+    marginBlockEnd: 5,
+    paddingInline: 6,
+    paddingBlock: 7,
+    paddingInlineStart: 8,
+    paddingInlineEnd: 9,
+    paddingBlockStart: 10,
+    paddingBlockEnd: 11,
+  } as unknown as Loose);
+  assert.deepEqual(r.layout, {
+    marginVertical: 1,
+    marginLeft: 2,
+    marginRight: 3,
+    marginTop: 4,
+    marginBottom: 5,
+    paddingHorizontal: 6,
+    paddingVertical: 7,
+    paddingLeft: 8,
+    paddingRight: 9,
+    paddingTop: 10,
+    paddingBottom: 11,
+  });
+});
+
+test("logical insets set their edges, and a single edge wins", () => {
+  const r = splitStyle({
+    insetInline: 1,
+    insetBlock: 2,
+    insetInlineStart: 3,
+  } as unknown as Loose);
+  assert.deepEqual(r.layout, { left: 3, right: 1, top: 2, bottom: 2 });
+
+  const sides = splitStyle({
+    insetInlineEnd: 4,
+    insetBlockStart: 5,
+    insetBlockEnd: 6,
+  } as unknown as Loose);
+  assert.deepEqual(sides.layout, { right: 4, top: 5, bottom: 6 });
+});
+
 test("transforms map to translate, scale and rotate in degrees", () => {
   const r = splitStyle({
     transform: [{ translateX: 5 }, { scale: 2 }, { rotate: "90deg" }],

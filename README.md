@@ -100,6 +100,9 @@ const Label = styled(MyNitroText, undefined, { kind: "text" });
 
 // A component that calls onLayout itself gets it as a prop, instead of nitro-ui-css calling it
 const Measured = styled(MyMeasuredView, undefined, { layoutEvents: true });
+
+// A component that renders NitroUI's View takes `shadow-*` in its style; others drop it with a warning
+const Card = styled(MyNitroView, undefined, { boxShadow: true });
 ```
 
 `useCssElement(component, props, mapping?, options?)` is the hook form, for a component you render yourself.
@@ -174,7 +177,8 @@ What works on NitroUI today, compared with react-native-css on React Native:
 | `active:` | ✅ | Through `@nitro-ui-native-components/pressable` |
 | `focus:` | ⚠️ | Only on components with `onFocus`/`onBlur` |
 | `hover:` | ❌ | No hover events in NitroUI |
-| Per-side borders, `box-shadow` | ❌ | Ignored with a warning |
+| `box-shadow` (`shadow-*`, `inset-shadow-*`, rings) | ✅ | On `View`, `Pressable` and `LayoutView`. Needs Android 12 (API 31); other components ignore it with a warning |
+| Per-side borders | ❌ | Ignored with a warning |
 | `border-style` | ❌ | Ignored |
 | Different radii per corner | ⚠️ | The largest radius is used for every rounded corner |
 | Container queries (`@container`) | ✅ | A `View` or `Pressable` container reports its frame natively under `@nitro-ui-native-components/layout-view`'s bundler plugin. <br><br>Other containers are read from the view's frame after each React commit of a className-aware component and each root resize; other changes are seen at the next such commit |

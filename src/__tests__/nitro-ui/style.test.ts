@@ -183,6 +183,30 @@ test("display: 'none' and pointerEvents are reported, unsupported keys dropped",
   assert.equal(r.style, undefined);
 });
 
+test("boxShadow is kept apart from the shared style, plain colours only", () => {
+  const r = splitStyle({
+    boxShadow: [
+      { offsetX: 1, offsetY: 2, blurRadius: 3, color: "#000" },
+      { offsetX: 0, offsetY: 0, color: { semantic: ["label"] } },
+    ],
+  } as unknown as Loose);
+  assert.deepEqual(r.boxShadow, [
+    {
+      offsetX: 1,
+      offsetY: 2,
+      blurRadius: 3,
+      spreadDistance: 0,
+      color: "#000",
+      inset: false,
+    },
+  ]);
+  assert.equal(r.style, undefined);
+  assert.equal(
+    splitStyle({ boxShadow: "1px 1px red" } as Loose).boxShadow,
+    undefined,
+  );
+});
+
 test("letterSpacing goes to the text props", () => {
   const r = splitStyle({ letterSpacing: 1.5, fontSize: 12 });
   expect(r.text).toEqual({ letterSpacing: 1.5, fontSize: 12 });

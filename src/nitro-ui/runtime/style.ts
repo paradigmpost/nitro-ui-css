@@ -15,6 +15,7 @@ import type {
 } from "react-native";
 
 import type {
+  BoxShadow,
   Corner,
   FontWeight,
   SharedStyleProps,
@@ -54,10 +55,42 @@ export interface SplitStyle {
   text: TextAttributes | undefined;
   tintColor: string | number | undefined;
   resizeMode: ImageStyle["resizeMode"];
+  /**
+   * `boxShadow`, for NitroUI's `View`: its `style` takes it, the other views' don't. Only shadows
+   * with a plain colour.
+   */
+  boxShadow: BoxShadow[] | undefined;
   /** `display: 'none'`. */
   hidden: boolean;
   /** `pointerEvents` given in the style. */
   pointerEvents: ViewStyle["pointerEvents"];
+}
+
+/** React Native's resolved boxShadow as NitroUI's: entries without a plain colour are dropped. */
+function boxShadowValue(value: unknown): BoxShadow[] | undefined {
+  if (!Array.isArray(value)) {
+    warnOnce(
+      "style:boxShadow",
+      `style.boxShadow ${JSON.stringify(value)} is not supported on NitroUI and is ignored.`,
+    );
+    return undefined;
+  }
+  const shadows: BoxShadow[] = [];
+  for (const entry of value as unknown[]) {
+    if (!entry || typeof entry !== "object") continue;
+    const shadow = entry as Record<string, unknown>;
+    const color = colorValue("boxShadow", shadow.color ?? "black");
+    if (color === undefined) continue;
+    shadows.push({
+      offsetX: Number(shadow.offsetX ?? 0),
+      offsetY: Number(shadow.offsetY ?? 0),
+      blurRadius: Number(shadow.blurRadius ?? 0),
+      spreadDistance: Number(shadow.spreadDistance ?? 0),
+      inset: shadow.inset === true,
+      color,
+    });
+  }
+  return shadows.length > 0 ? shadows : undefined;
 }
 
 /** Merges a nested style array into one object, later entries winning, like StyleSheet.flatten. */
@@ -337,6 +370,7 @@ export function splitStyle(styleProp: StyleProp<AnyStyle>): SplitStyle {
     text: undefined,
     tintColor: undefined,
     resizeMode: undefined,
+    boxShadow: undefined,
     hidden: false,
     pointerEvents: undefined,
   };
@@ -453,6 +487,9 @@ export function splitStyle(styleProp: StyleProp<AnyStyle>): SplitStyle {
           value as NonNullable<TextStyle["textAlign"]>,
         );
         hasText = true;
+        break;
+      case "boxShadow":
+        result.boxShadow = boxShadowValue(value);
         break;
       case "tintColor":
         result.tintColor = colorValue("tintColor", value);

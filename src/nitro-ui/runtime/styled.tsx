@@ -8,7 +8,8 @@
  *
  * The component's `kind` says which props the split fills besides `layout` and `style`: `text`
  * also sets color, fontSize, fontWeight, lineHeight, letterSpacing and textAlign; `image` also
- * sets resizeMode and the style's tintColor.
+ * sets resizeMode and the style's tintColor. `boxShadow`
+ * goes into the `style` of components that take it (NitroUI's `View` and the views built on it).
  *
  * `pressable` is what a component becomes once it has press handlers: react-native-css adds
  * `onPress`, `onPressIn` and `onPressOut` for `active:`, and on React Native a `View` with them
@@ -44,6 +45,7 @@ import {
   type Config,
 } from "../../native/react/useNativeCss";
 import type { StyledConfiguration } from "../../runtime.types";
+import { warnOnce } from "./dev";
 import {
   CSS_STYLE,
   splitStyle,
@@ -64,6 +66,8 @@ export interface NitroStyledOptions {
    * `onLayout` as a prop. Otherwise the adapter calls `onLayout` from the view's frame.
    */
   layoutEvents?: boolean | undefined;
+  /** The component's `style` takes `boxShadow`, as NitroUI's `View`'s does. */
+  boxShadow?: boolean | undefined;
 }
 
 const PRESS_HANDLERS = ["onPress", "onPressIn", "onPressOut", "onLongPress"];
@@ -122,11 +126,22 @@ function nitroProps(
   split: SplitStyle,
   props: AnyProps,
   kind: NitroComponentKind,
+  boxShadow: boolean,
 ): AnyProps {
+  const derivedStyle =
+    split.boxShadow && boxShadow
+      ? { ...split.style, boxShadow: split.boxShadow }
+      : split.style;
+  if (split.boxShadow && !boxShadow) {
+    warnOnce(
+      `boxShadow:${kind}`,
+      "style.boxShadow is supported on NitroUI's View only and is ignored here.",
+    );
+  }
   const next: AnyProps = {
     ...props,
     layout: merge(split.layout, props.layout),
-    style: merge(split.style, props.style),
+    style: merge(derivedStyle, props.style),
   };
   if (split.hidden) next.hidden = true;
   if (
@@ -166,6 +181,7 @@ function createAdapter(
   kind: NitroComponentKind,
   pressable: AnyComponent | undefined,
   layoutEvents: boolean,
+  boxShadow: boolean,
 ) {
   // The base reports its own frames: a LayoutView, which NitroUI's View is under layout-view's
   // bundler plugin
@@ -213,7 +229,7 @@ function createAdapter(
       native,
     );
 
-    const next = nitroProps(split, rest, kind);
+    const next = nitroProps(split, rest, kind, boxShadow);
     if (native && synthesizeLayout) {
       // A component rendering this one (host's View) can pass its own frame callback too
       const outer = rest.onFrameChange as typeof onFrame | undefined;
@@ -230,7 +246,7 @@ function createAdapter(
   return NitroCss;
 }
 
-// One adapter per component, kind, pressable and layoutEvents, so a component keeps its identity across renders
+// One adapter per component and options, so a component keeps its identity across renders
 // NitroUI's host components (View, Text, Image, ScrollViewContent) are plain strings, as
 // react-reconciler takes them, so they can't be WeakMap keys.
 const adapters = new WeakMap<object, Map<string, AnyComponent>>();
@@ -252,6 +268,7 @@ function adapterFor(base: AnyComponent, options: NitroStyledOptions = {}) {
   const kind = options.kind ?? "view";
   const pressable = options.pressable;
   const layoutEvents = options.layoutEvents === true;
+  const boxShadow = options.boxShadow === true;
   const host = typeof base === "string";
   let byOptions = host ? hostAdapters.get(base) : adapters.get(base);
   if (!byOptions) {
@@ -259,10 +276,10 @@ function adapterFor(base: AnyComponent, options: NitroStyledOptions = {}) {
     if (host) hostAdapters.set(base, byOptions);
     else adapters.set(base, byOptions);
   }
-  const key = `${kind}:${componentId(pressable)}:${layoutEvents ? 1 : 0}`;
+  const key = `${kind}:${componentId(pressable)}:${layoutEvents ? 1 : 0}:${boxShadow ? 1 : 0}`;
   let adapter = byOptions.get(key);
   if (!adapter) {
-    adapter = createAdapter(base, kind, pressable, layoutEvents);
+    adapter = createAdapter(base, kind, pressable, layoutEvents, boxShadow);
     byOptions.set(key, adapter);
   }
   return adapter;

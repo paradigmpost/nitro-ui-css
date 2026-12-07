@@ -13,6 +13,9 @@ import { styled } from "../runtime/styled";
  */
 export const LayoutView: ComponentType<
   LayoutViewProps & { className?: string | undefined }
-> = styled(NitroLayoutView, undefined, { layoutEvents: true });
+> = styled(NitroLayoutView, undefined, {
+  layoutEvents: true,
+  boxShadow: true,
+});
 
 export default LayoutView;

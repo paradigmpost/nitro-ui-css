@@ -16,6 +16,7 @@ export const View: ComponentType<
   ViewProps & { className?: string | undefined }
 > = styled(NitroView, undefined, {
   pressable: NitroPressable,
+  boxShadow: true,
 });
 
 export default View;

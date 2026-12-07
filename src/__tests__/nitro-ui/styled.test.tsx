@@ -13,6 +13,7 @@ function Probe(props: Record<string, unknown>) {
 const View = styled(Probe);
 const Text = styled(Probe, undefined, { kind: "text" });
 const Image = styled(Probe, undefined, { kind: "image" });
+const ShadowView = styled(Probe, undefined, { boxShadow: true });
 
 beforeEach(() => {
   received = {};
@@ -67,6 +68,43 @@ test("views don't get text attributes", () => {
   render(<View className="t" />);
 
   expect(received).not.toHaveProperty("color");
+});
+
+test("box-shadow goes into the style of views that take it", () => {
+  registerCSS(
+    `.s { opacity: 0.5; box-shadow: 0 1px 3px 0 #0000001a, inset 0 2px 4px #000; }`,
+  );
+  render(<ShadowView className="s" style={{ opacity: 1 }} />);
+
+  expect(received.style).toStrictEqual({
+    opacity: 1,
+    boxShadow: [
+      {
+        offsetX: 0,
+        offsetY: 1,
+        blurRadius: 3,
+        spreadDistance: 0,
+        color: "#0000001a",
+        inset: false,
+      },
+      {
+        offsetX: 0,
+        offsetY: 2,
+        blurRadius: 4,
+        spreadDistance: 0,
+        color: "#000",
+        inset: true,
+      },
+    ],
+  });
+});
+
+test("box-shadow is left off views that don't take it", () => {
+  jest.spyOn(console, "warn").mockImplementation(() => undefined);
+  registerCSS(`.s { box-shadow: 0 1px 3px #000; opacity: 0.5; }`);
+  render(<View className="s" />);
+
+  expect(received.style).toStrictEqual({ opacity: 0.5 });
 });
 
 test("object-fit becomes an image's resizeMode", () => {

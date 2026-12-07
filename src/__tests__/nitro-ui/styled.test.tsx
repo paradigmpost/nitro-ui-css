@@ -107,6 +107,27 @@ test("box-shadow is left off views that don't take it", () => {
   expect(received.style).toStrictEqual({ opacity: 0.5 });
 });
 
+test("text-transform applies to a text component's text", () => {
+  registerCSS(
+    `.u { text-transform: uppercase; } .c { text-transform: capitalize; }`,
+  );
+
+  render(<Text className="u">Section title</Text>);
+  expect(received.children).toBe("SECTION TITLE");
+
+  render(<Text className="u">{["a", 1, "b"]}</Text>);
+  expect(received.children).toStrictEqual(["A", 1, "B"]);
+
+  render(<Text className="u" text="given text" />);
+  expect(received.text).toBe("GIVEN TEXT");
+
+  render(<Text className="c">{"hello wide-world, it's élan"}</Text>);
+  expect(received.children).toBe("Hello Wide-World, It's Élan");
+
+  render(<View className="u">kept</View>);
+  expect(received.children).toBe("kept");
+});
+
 test("object-fit becomes an image's resizeMode", () => {
   registerCSS(`.fit { object-fit: fill; }`);
   render(<Image className="fit" />);

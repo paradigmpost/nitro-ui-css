@@ -167,6 +167,7 @@ What works on NitroUI today, compared with react-native-css on React Native:
 | Background, opacity, `border-width`/`border-color` (all sides), corner radius, `display: none` | ✅ | |
 | Transforms (`translate`, `scale`, `rotate`) | ✅ | Other transforms are ignored with a warning |
 | Text color, size, weight, line height, alignment | ✅ | |
+| `text-transform` (`uppercase`, `lowercase`, `capitalize`) | ✅ | Applied to the `Text`'s string children or `text` |
 | `letter-spacing` (`tracking-*`) | ⚠️ | Needs a NitroUI whose `Text` takes `letterSpacing` (not in 0.4.0). Others ignore it without a warning |
 | `font-style` (`italic`), `text-decoration-line` (`underline`, `line-through`), `font-family` (`font-sans`, `font-mono`, …) | ❌ | Ignored with a warning |
 | Image `object-fit`, `tint-color` | ✅ | Becomes `resizeMode` and `tintColor` |

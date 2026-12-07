@@ -7,8 +7,8 @@
  * which win. A component's own `style` keeps NitroUI's meaning.
  *
  * The component's `kind` says which props the split fills besides `layout` and `style`: `text`
- * also sets color, fontSize, fontWeight, lineHeight, letterSpacing and textAlign; `image` also
- * sets resizeMode and the style's tintColor. `boxShadow`
+ * also sets color, fontSize, fontWeight, lineHeight, letterSpacing and textAlign, and applies
+ * textTransform to its text; `image` also sets resizeMode and the style's tintColor. `boxShadow`
  * goes into the `style` of components that take it (NitroUI's `View` and the views built on it).
  *
  * `pressable` is what a component becomes once it has press handlers: react-native-css adds
@@ -49,6 +49,7 @@ import { warnOnce } from "./dev";
 import {
   CSS_STYLE,
   splitStyle,
+  transformText,
   type SplitStyle,
   type TextAttributes,
 } from "./style";
@@ -155,6 +156,18 @@ function nitroProps(
       if (next[key] === undefined && split.text[key] !== undefined) {
         next[key] = split.text[key];
       }
+    }
+  }
+  if (kind === "text" && split.textTransform) {
+    const transform = split.textTransform;
+    const { children, text } = next;
+    if (typeof text === "string") next.text = transformText(text, transform);
+    if (typeof children === "string") {
+      next.children = transformText(children, transform);
+    } else if (Array.isArray(children)) {
+      next.children = children.map((child: unknown) =>
+        typeof child === "string" ? transformText(child, transform) : child,
+      );
     }
   }
   if (kind === "image") {

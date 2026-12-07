@@ -207,6 +207,15 @@ test("boxShadow is kept apart from the shared style, plain colours only", () => 
   );
 });
 
+test("textTransform is reported, and none is no transform", () => {
+  assert.equal(
+    splitStyle({ textTransform: "uppercase" }).textTransform,
+    "uppercase",
+  );
+  assert.equal(splitStyle({ textTransform: "none" }).textTransform, undefined);
+  assert.equal(splitStyle({ textTransform: "uppercase" }).text, undefined);
+});
+
 test("letterSpacing goes to the text props", () => {
   const r = splitStyle({ letterSpacing: 1.5, fontSize: 12 });
   expect(r.text).toEqual({ letterSpacing: 1.5, fontSize: 12 });

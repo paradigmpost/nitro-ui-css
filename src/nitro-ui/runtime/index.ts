@@ -13,7 +13,9 @@ export {
 export {
   flattenStyle,
   splitStyle,
+  transformText,
   type NitroLayoutProps,
   type SplitStyle,
   type TextAttributes,
+  type TextTransform,
 } from "./style";

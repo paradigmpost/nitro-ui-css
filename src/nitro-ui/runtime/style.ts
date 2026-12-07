@@ -60,10 +60,32 @@ export interface SplitStyle {
    * with a plain colour.
    */
   boxShadow: BoxShadow[] | undefined;
+  /** `textTransform`, which NitroUI's `Text` hasn't got: apply it to the text with transformText. */
+  textTransform: TextTransform | undefined;
   /** `display: 'none'`. */
   hidden: boolean;
   /** `pointerEvents` given in the style. */
   pointerEvents: ViewStyle["pointerEvents"];
+}
+
+export type TextTransform = NonNullable<TextStyle["textTransform"]>;
+
+/** CSS's text-transform, for the text NitroUI's `Text` is given. */
+export function transformText(text: string, transform: TextTransform): string {
+  switch (transform) {
+    case "uppercase":
+      return text.toUpperCase();
+    case "lowercase":
+      return text.toLowerCase();
+    case "capitalize":
+      // The first letter of each word; the rest are left as they are
+      return text.replace(
+        /(^|[^\p{L}\p{N}'\u2019])(\p{L})/gu,
+        (_, before: string, letter: string) => before + letter.toUpperCase(),
+      );
+    default:
+      return text;
+  }
 }
 
 /** React Native's resolved boxShadow as NitroUI's: entries without a plain colour are dropped. */
@@ -371,6 +393,7 @@ export function splitStyle(styleProp: StyleProp<AnyStyle>): SplitStyle {
     tintColor: undefined,
     resizeMode: undefined,
     boxShadow: undefined,
+    textTransform: undefined,
     hidden: false,
     pointerEvents: undefined,
   };
@@ -490,6 +513,10 @@ export function splitStyle(styleProp: StyleProp<AnyStyle>): SplitStyle {
         break;
       case "boxShadow":
         result.boxShadow = boxShadowValue(value);
+        break;
+      case "textTransform":
+        result.textTransform =
+          value === "none" ? undefined : (value as TextTransform);
         break;
       case "tintColor":
         result.tintColor = colorValue("tintColor", value);

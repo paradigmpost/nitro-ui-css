@@ -13,6 +13,7 @@ function Probe(props: Record<string, unknown>) {
 const View = styled(Probe);
 const Text = styled(Probe, undefined, { kind: "text" });
 const Image = styled(Probe, undefined, { kind: "image" });
+const Input = styled(Probe, undefined, { kind: "input" });
 const ShadowView = styled(Probe, undefined, { boxShadow: true });
 
 beforeEach(() => {
@@ -68,6 +69,21 @@ test("views don't get text attributes", () => {
   render(<View className="t" />);
 
   expect(received).not.toHaveProperty("color");
+});
+
+test("a text input gets no text attributes, and warns about them once", () => {
+  const warn = jest.spyOn(console, "warn").mockImplementation(() => undefined);
+  registerCSS(
+    `.i { padding: 4px; color: red; font-size: 14px; text-transform: uppercase; }`,
+  );
+  render(<Input className="i" />);
+
+  expect(received.layout).toStrictEqual({ padding: 4 });
+  expect(received).not.toHaveProperty("color");
+  expect(received).not.toHaveProperty("fontSize");
+  const messages = warn.mock.calls.map(([message]) => String(message));
+  expect(messages.filter((m) => m.includes("TextInput"))).toHaveLength(1);
+  warn.mockRestore();
 });
 
 test("box-shadow goes into the style of views that take it", () => {

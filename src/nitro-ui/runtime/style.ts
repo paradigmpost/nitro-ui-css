@@ -221,12 +221,7 @@ const MARGIN_KEYS = new Set([
 
 // Keys that have no NitroUI equivalent and are dropped without a warning, because they are
 // either defaults or purely advisory.
-const SILENT_KEYS = new Set([
-  "direction",
-  "borderStyle",
-  "textAlignVertical",
-  "alignContent",
-]);
+const SILENT_KEYS = new Set(["direction", "borderStyle", "textAlignVertical"]);
 
 // animation*, transition*: dropped without a per-key warning
 const ANIMATION_KEY = /^(animation|transition)/;

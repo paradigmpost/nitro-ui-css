@@ -183,6 +183,18 @@ test("display: 'none' and pointerEvents are reported, unsupported keys dropped",
   assert.equal(r.style, undefined);
 });
 
+test("alignContent is dropped with a warning; NitroUI's layout has none", () => {
+  const warn = jest.mocked(console.warn);
+  warn.mockClear();
+  const r = splitStyle({ flexWrap: "wrap", alignContent: "center" });
+  assert.deepEqual(r.layout, { flexWrap: "wrap" });
+  expect(
+    warn.mock.calls.some(([message]) =>
+      String(message).includes("alignContent"),
+    ),
+  ).toBe(true);
+});
+
 test("boxShadow is kept apart from the shared style, plain colours only", () => {
   const r = splitStyle({
     boxShadow: [

@@ -10,6 +10,6 @@ import { styled } from "../runtime/styled";
 /** NitroUI's `TextInput`, taking className. */
 export const TextInput: ComponentType<
   TextInputProps & { className?: string | undefined }
-> = styled(NitroTextInput);
+> = styled(NitroTextInput, undefined, { kind: "input" });
 
 export default TextInput;

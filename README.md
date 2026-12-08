@@ -95,7 +95,7 @@ Your own components:
 ```tsx
 import { styled } from "nitro-ui-css/nitro-ui/runtime";
 
-// `kind` decides which props the styles fill: "view" (the default), "text" or "image"
+// `kind` decides which props the styles fill: "view" (the default), "text", "image" or "input" (warns about text styles)
 const Label = styled(MyNitroText, undefined, { kind: "text" });
 
 // A component that calls onLayout itself gets it as a prop, instead of nitro-ui-css calling it
@@ -164,7 +164,7 @@ What works on NitroUI today, compared with react-native-css on React Native:
 | Layout (flex, gap, size, margin, padding, position, inset, aspect ratio, overflow) | ✅ | Becomes the `layout` prop |
 | `flex-basis` (`basis-*`) | ⚠️ | `basis-0` with `grow` becomes NitroUI's `flex`. `flex-1`'s `0%` basis is left out, so siblings share space by their content size; other values are ignored with a warning |
 | `z-index` (`z-*`) | ❌ | Ignored with a warning; later siblings draw on top |
-| `align-content` (`content-*`) | ❌ | NitroUI's layout has no `alignContent`; ignored without a warning |
+| `align-content` (`content-*`) | ❌ | NitroUI's layout has no `alignContent`; ignored with a warning |
 | `fit-content`, `min-content` and `max-content` sizes (`w-fit`, `w-min`, `w-max`, …), `max-w-none` | ❌ | Ignored with a warning (the content sizes when the CSS is built) |
 | Background, opacity, `border-width`/`border-color` (all sides), corner radius, `display: none` | ✅ | |
 | Background images and gradients (`bg-linear-*`, `bg-radial-*`, …) | ❌ | Ignored with a warning |
@@ -177,7 +177,7 @@ What works on NitroUI today, compared with react-native-css on React Native:
 | `letter-spacing` (`tracking-*`) | ⚠️ | Needs a NitroUI whose `Text` takes `letterSpacing` (not in 0.4.0). Others ignore it without a warning |
 | `font-style` (`italic`), `text-decoration-line` (`underline`, `line-through`), `font-family` (`font-sans`, `font-mono`, …) | ❌ | Ignored with a warning |
 | `line-clamp-*` | ✅ | Becomes `Text`'s `numberOfLines` |
-| Text styles on `TextInput` (`text-*`, `font-*`, `leading-*`) | ❌ | NitroUI's `TextInput` takes no text props; ignored without a warning |
+| Text styles on `TextInput` (`text-*`, `font-*`, `leading-*`) | ❌ | NitroUI's `TextInput` takes no text props; ignored with a warning |
 | Image `object-fit`, `tint-color` | ✅ | Becomes `resizeMode` and `tintColor` |
 | `ScrollView` content (`contentContainerClassName`) | ⚠️ | NitroUI's `ScrollView` has no content container style: give its `ScrollViewContent` child the `className` |
 | CSS variables, theme variables | ✅ | |

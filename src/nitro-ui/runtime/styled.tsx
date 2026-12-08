@@ -8,7 +8,8 @@
  *
  * The component's `kind` says which props the split fills besides `layout` and `style`: `text`
  * also sets color, fontSize, fontWeight, lineHeight, letterSpacing and textAlign, and applies
- * textTransform to its text; `image` also sets resizeMode and the style's tintColor. `boxShadow`
+ * textTransform to its text; `image` also sets resizeMode and the style's tintColor; `input`, for
+ * NitroUI's `TextInput`, takes no text props and warns when it's given text styles. `boxShadow`
  * goes into the `style` of components that take it (NitroUI's `View` and the views built on it).
  *
  * `pressable` is what a component becomes once it has press handlers: react-native-css adds
@@ -54,7 +55,7 @@ import {
   type TextAttributes,
 } from "./style";
 
-export type NitroComponentKind = "view" | "text" | "image";
+export type NitroComponentKind = "view" | "text" | "image" | "input";
 
 export interface NitroStyledOptions {
   /** Which NitroUI props the resolved style fills. Defaults to `view`. */
@@ -144,6 +145,12 @@ function nitroProps(
     layout: merge(split.layout, props.layout),
     style: merge(derivedStyle, props.style),
   };
+  if (kind === "input" && (split.text || split.textTransform)) {
+    warnOnce(
+      "text:input",
+      "Text styles (color, font, line height, alignment, letter spacing, text-transform) are not supported on NitroUI's TextInput and are ignored.",
+    );
+  }
   if (split.hidden) next.hidden = true;
   if (
     split.pointerEvents === "none" &&

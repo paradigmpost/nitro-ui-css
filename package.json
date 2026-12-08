@@ -296,6 +296,7 @@
     "!**/*.spec.*"
   ],
   "dependencies": {
+    "@nitro-ui-native-components/pressable": "^0.2.0",
     "@types/debug": "^4.1.12",
     "babel-plugin-react-compiler": "^19.1.0-rc.2",
     "colorjs.io": "0.7.0",
@@ -304,8 +305,7 @@
   },
   "peerDependencies": {
     "@expo/metro-config": ">=54",
-    "@nitro-ui-native-components/layout-view": "*",
-    "@nitro-ui-native-components/pressable": "*",
+    "@nitro-ui-native-components/layout-view": "~0.1.0",
     "lightningcss": ">=1.27.0",
     "nitro-ui-core": ">=0.4.0",
     "nitro-ui-renderer": ">=0.4.0",
@@ -319,7 +319,6 @@
     "@expo/metro-config": "57.0.12",
     "@ianvs/prettier-plugin-sort-imports": "^4.4.2",
     "@nitro-ui-native-components/layout-view": "link:../../nitro-ui-native-components/layout-view",
-    "@nitro-ui-native-components/pressable": "0.1.0",
     "@react-native/jest-preset": "0.86.3",
     "@react-native/metro-config": "0.86.3",
     "@release-it/conventional-changelog": "10.0.1",
@@ -428,17 +427,14 @@
     ]
   },
   "peerDependenciesMeta": {
-    "@nitro-ui-native-components/layout-view": {
-      "optional": true
-    },
-    "@nitro-ui-native-components/pressable": {
-      "optional": true
-    },
     "nitro-ui-core": {
       "optional": true
     },
     "nitro-ui-renderer": {
       "optional": true
     }
+  },
+  "resolutions": {
+    "@nitro-ui-native-components/pressable": "link:../../nitro-ui-native-components/pressable"
   }
 }

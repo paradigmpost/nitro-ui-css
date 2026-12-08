@@ -9,17 +9,18 @@ Write `className="p-4 bg-white dark:bg-black"` (with Tailwind CSS 4) or plain CS
 | | Version |
 |---|---|
 | NitroUI (`nitro-ui-core`, `nitro-ui-renderer`) | 0.4.0 or later (app bundler plugins, margelo/nitro-ui#927) |
-| `@nitro-ui-native-components/pressable` | 0.1.0 or later (`active:` and press handling) |
-| `@nitro-ui-native-components/layout-view` | 0.1.0 or later (`onLayout` and container queries on `View`) |
+| `@nitro-ui-native-components/layout-view` | 0.1.x (`onLayout` and container queries on `View`) |
 | lightningcss | 1.30.1 |
 | Tailwind CSS (optional) | 4.1 (`tailwindcss`, `@tailwindcss/node`) |
 
 ## Setup
 
+nitro-ui-css brings `@nitro-ui-native-components/pressable` (`active:` and press handling) with it. `@nitro-ui-native-components/layout-view` is a peer: it has native code, and NitroUI's CLI links only the app's own dependencies, so the app installs it, and rebuilds.
+
 Install it with its peers:
 
 ```sh
-bun add nitro-ui-css @nitro-ui-native-components/pressable @nitro-ui-native-components/layout-view lightningcss@1.30.1
+bun add nitro-ui-css @nitro-ui-native-components/layout-view lightningcss@1.30.1
 bun add -d tailwindcss @tailwindcss/node   # if you use Tailwind
 ```
 

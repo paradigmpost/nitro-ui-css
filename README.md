@@ -164,13 +164,22 @@ What works on NitroUI today, compared with react-native-css on React Native:
 | Layout (flex, gap, size, margin, padding, position, inset, aspect ratio, overflow) | ✅ | Becomes the `layout` prop |
 | `flex-basis` (`basis-*`) | ⚠️ | `basis-0` with `grow` becomes NitroUI's `flex`. `flex-1`'s `0%` basis is left out, so siblings share space by their content size; other values are ignored with a warning |
 | `z-index` (`z-*`) | ❌ | Ignored with a warning; later siblings draw on top |
+| `align-content` (`content-*`) | ❌ | NitroUI's layout has no `alignContent`; ignored without a warning |
+| `fit-content`, `min-content` and `max-content` sizes (`w-fit`, `w-min`, `w-max`, …), `max-w-none` | ❌ | Ignored with a warning (the content sizes when the CSS is built) |
 | Background, opacity, `border-width`/`border-color` (all sides), corner radius, `display: none` | ✅ | |
+| Background images and gradients (`bg-linear-*`, `bg-radial-*`, …) | ❌ | Ignored with a warning |
+| `pointer-events-none` | ✅ | Becomes `isUserInteractionEnabled={false}`, unless you pass it yourself |
 | Transforms (`translate`, `scale`, `rotate`) | ✅ | Other transforms are ignored with a warning |
-| Text color, size, weight, line height, alignment | ✅ | |
+| `transform-origin` (`origin-*`) | ❌ | Ignored with a warning when the CSS is built |
+| Text color, size, line height, alignment | ✅ | On `Text` |
+| `font-weight` (`font-*`) | ⚠️ | NitroUI has four weights: `font-thin` to `font-normal` are regular, `font-extrabold` and `font-black` are bold |
 | `text-transform` (`uppercase`, `lowercase`, `capitalize`) | ✅ | Applied to the `Text`'s string children or `text` |
 | `letter-spacing` (`tracking-*`) | ⚠️ | Needs a NitroUI whose `Text` takes `letterSpacing` (not in 0.4.0). Others ignore it without a warning |
 | `font-style` (`italic`), `text-decoration-line` (`underline`, `line-through`), `font-family` (`font-sans`, `font-mono`, …) | ❌ | Ignored with a warning |
+| `line-clamp-*` | ✅ | Becomes `Text`'s `numberOfLines` |
+| Text styles on `TextInput` (`text-*`, `font-*`, `leading-*`) | ❌ | NitroUI's `TextInput` takes no text props; ignored without a warning |
 | Image `object-fit`, `tint-color` | ✅ | Becomes `resizeMode` and `tintColor` |
+| `ScrollView` content (`contentContainerClassName`) | ⚠️ | NitroUI's `ScrollView` has no content container style: give its `ScrollViewContent` child the `className` |
 | CSS variables, theme variables | ✅ | |
 | `dark:` and `prefers-color-scheme` | ✅ | Follows NitroUI's `Appearance` |
 | `ios:`, `android:`, platform media queries | ✅ | |
@@ -180,7 +189,8 @@ What works on NitroUI today, compared with react-native-css on React Native:
 | `hover:` | ❌ | No hover events in NitroUI |
 | `box-shadow` (`shadow-*`, `inset-shadow-*`, rings) | ✅ | On `View`, `Pressable` and `LayoutView`. Needs Android 12 (API 31); other components ignore it with a warning |
 | Per-side borders | ❌ | Ignored with a warning |
-| `border-style` | ❌ | Ignored |
+| `border-style` | ❌ | Ignored without a warning: `border-dashed` and `border-dotted` draw a solid border |
+| `outline-*` | ❌ | Ignored with a warning when the CSS is built |
 | Different radii per corner | ⚠️ | The largest radius is used for every rounded corner |
 | Container queries (`@container`) | ✅ | A `View` or `Pressable` container reports its frame natively under `@nitro-ui-native-components/layout-view`'s bundler plugin. <br><br>Other containers are read from the view's frame after each React commit of a className-aware component and each root resize; other changes are seen at the next such commit |
 | Transitions (`transition-*`, `duration-*`, `ease-*`, `delay-*`) | ⚠️ | Played natively with NitroUI's `view.animate()`: opacity, background and border color, corner radius, translate, scale and rotate. <br><br>Layout and text color change at once; `cubic-bezier()` uses the nearest of NitroUI's four curves, and `steps()` plays linearly |
@@ -188,6 +198,7 @@ What works on NitroUI today, compared with react-native-css on React Native:
 | `rtl:`, `direction` | ❌ | NitroUI's layout is left-to-right only |
 | `platformColor()`, `currentcolor` defaults | ⚠️ | No platform colors; `currentcolor` falls back to black or white by color scheme |
 | `pixelRatio()`, `hairlineWidth()`, `fontScale()`, `dppx` queries | ⚠️ | Fixed at 1 |
+| Anything else (`filter`, `backdrop-*`, `mix-blend-*`, `select-*`, …) | ❌ | Ignored with a warning, when the CSS is built or in development |
 
 ## License
 

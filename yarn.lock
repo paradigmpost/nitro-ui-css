@@ -4035,11 +4035,16 @@ __metadata:
   languageName: node
   linkType: soft
 
-"@nitro-ui-native-components/pressable@link:../../nitro-ui-native-components/pressable::locator=nitro-ui-css%40workspace%3A.":
-  version: 0.0.0-use.local
-  resolution: "@nitro-ui-native-components/pressable@link:../../nitro-ui-native-components/pressable::locator=nitro-ui-css%40workspace%3A."
+"@nitro-ui-native-components/pressable@npm:^0.2.0":
+  version: 0.2.0
+  resolution: "@nitro-ui-native-components/pressable@npm:0.2.0"
+  peerDependencies:
+    nitro-ui-core: ">=0.3.0"
+    nitro-ui-renderer: ">=0.3.0"
+    react: ">=19"
+  checksum: 10c0/a86f3742857db1c0a9421b7f1d92e57407a0412e9395d9adec88b52f50591b1bf7d076604faf2295188a414767c4e3fa0ea10f8237b15348601aa13e3bf21853
   languageName: node
-  linkType: soft
+  linkType: hard
 
 "@nodelib/fs.scandir@npm:2.1.5":
   version: 2.1.5

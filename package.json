@@ -434,8 +434,5 @@
     "nitro-ui-renderer": {
       "optional": true
     }
-  },
-  "resolutions": {
-    "@nitro-ui-native-components/pressable": "link:../../nitro-ui-native-components/pressable"
   }
 }

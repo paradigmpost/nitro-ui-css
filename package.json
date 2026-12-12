@@ -267,6 +267,7 @@
     "start:build": "yarn build && yarn example build",
     "start:debug": "yarn build && yarn example debug",
     "test": "jest",
+    "test:expected-failures": "node scripts/check-expected-failures.mjs",
     "typecheck": "tsc --noEmit"
   },
   "keywords": [

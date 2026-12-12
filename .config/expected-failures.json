@@ -1,0 +1,303 @@
+[
+  {
+    "file": "src/__tests__/native/batch.test.tsx",
+    "test": "a rotation reaches an element reading a viewport unit after a shared width-dependent variable",
+    "class": "a",
+    "reason": "The test rotates the window through React Native's Dimensions, which the fork does not read; the window size comes from useNitroUICSSRoot(). The same test passes when it feeds the store with setWindowSize().",
+    "readme": "`vw`, `vh`, width/height/orientation media queries (`sm:`, `md:`, …)"
+  },
+  {
+    "file": "src/__tests__/native/batch.test.tsx",
+    "test": "a rotation reaches an element reading a viewport unit before a shared width-dependent variable",
+    "class": "a",
+    "reason": "The test rotates the window through React Native's Dimensions, which the fork does not read; the window size comes from useNitroUICSSRoot(). The same test passes when it feeds the store with setWindowSize().",
+    "readme": "`vw`, `vh`, width/height/orientation media queries (`sm:`, `md:`, …)"
+  },
+  {
+    "file": "src/__tests__/native/box-shadow.test.tsx",
+    "test": "@property defaults with shadow variables currentcolor resolves to platform color object",
+    "class": "a",
+    "reason": "currentcolor and the default text/shadow colors are not platform colors: they fall back to black or white by color scheme.",
+    "readme": "`platformColor()`, `currentcolor` defaults"
+  },
+  {
+    "file": "src/__tests__/native/condition-semantics.test.tsx",
+    "test": "@media on a 600x400 screen at a pixel ratio of 2, (min-resolution: 2dppx) matches: true",
+    "class": "a",
+    "reason": "The resolution is fixed at 1, so a 2dppx query cannot match.",
+    "readme": "`pixelRatio()`, `hairlineWidth()`, `fontScale()`, `dppx` queries"
+  },
+  {
+    "file": "src/__tests__/native/condition-semantics.test.tsx",
+    "test": "on a TV the primary input answers pointer as none (any-pointer: none) matches: true",
+    "class": "b",
+    "reason": "NitroUI runs on iOS and Android phones and tablets: pointer, any-pointer and hover always answer for a touchscreen (coarse, no hover), never for a mouse or a TV remote."
+  },
+  {
+    "file": "src/__tests__/native/condition-semantics.test.tsx",
+    "test": "on a TV the primary input answers pointer as none (any-pointer) matches: false",
+    "class": "b",
+    "reason": "NitroUI runs on iOS and Android phones and tablets: pointer, any-pointer and hover always answer for a touchscreen (coarse, no hover), never for a mouse or a TV remote."
+  },
+  {
+    "file": "src/__tests__/native/condition-semantics.test.tsx",
+    "test": "on a TV the primary input answers pointer as none (pointer: coarse) matches: false",
+    "class": "b",
+    "reason": "NitroUI runs on iOS and Android phones and tablets: pointer, any-pointer and hover always answer for a touchscreen (coarse, no hover), never for a mouse or a TV remote."
+  },
+  {
+    "file": "src/__tests__/native/condition-semantics.test.tsx",
+    "test": "on a TV the primary input answers pointer as none (pointer: none) matches: true",
+    "class": "b",
+    "reason": "NitroUI runs on iOS and Android phones and tablets: pointer, any-pointer and hover always answer for a touchscreen (coarse, no hover), never for a mouse or a TV remote."
+  },
+  {
+    "file": "src/__tests__/native/condition-semantics.test.tsx",
+    "test": "on a TV the primary input answers pointer as none (pointer) matches: false",
+    "class": "b",
+    "reason": "NitroUI runs on iOS and Android phones and tablets: pointer, any-pointer and hover always answer for a touchscreen (coarse, no hover), never for a mouse or a TV remote."
+  },
+  {
+    "file": "src/__tests__/native/condition-semantics.test.tsx",
+    "test": "on Mac Catalyst the primary input answers pointer as fine (any-pointer: fine) matches: true",
+    "class": "b",
+    "reason": "NitroUI runs on iOS and Android phones and tablets: pointer, any-pointer and hover always answer for a touchscreen (coarse, no hover), never for a mouse or a TV remote."
+  },
+  {
+    "file": "src/__tests__/native/condition-semantics.test.tsx",
+    "test": "on Mac Catalyst the primary input answers pointer as fine (pointer: coarse) matches: false",
+    "class": "b",
+    "reason": "NitroUI runs on iOS and Android phones and tablets: pointer, any-pointer and hover always answer for a touchscreen (coarse, no hover), never for a mouse or a TV remote."
+  },
+  {
+    "file": "src/__tests__/native/condition-semantics.test.tsx",
+    "test": "on Mac Catalyst the primary input answers pointer as fine (pointer: fine) matches: true",
+    "class": "b",
+    "reason": "NitroUI runs on iOS and Android phones and tablets: pointer, any-pointer and hover always answer for a touchscreen (coarse, no hover), never for a mouse or a TV remote."
+  },
+  {
+    "file": "src/__tests__/native/condition-semantics.test.tsx",
+    "test": "on macos the primary input answers pointer as fine (any-pointer: coarse) matches: false",
+    "class": "b",
+    "reason": "NitroUI runs on iOS and Android phones and tablets: pointer, any-pointer and hover always answer for a touchscreen (coarse, no hover), never for a mouse or a TV remote."
+  },
+  {
+    "file": "src/__tests__/native/condition-semantics.test.tsx",
+    "test": "on macos the primary input answers pointer as fine (any-pointer: fine) matches: true",
+    "class": "b",
+    "reason": "NitroUI runs on iOS and Android phones and tablets: pointer, any-pointer and hover always answer for a touchscreen (coarse, no hover), never for a mouse or a TV remote."
+  },
+  {
+    "file": "src/__tests__/native/condition-semantics.test.tsx",
+    "test": "on macos the primary input answers pointer as fine (hover: hover) and (pointer: coarse) matches: false",
+    "class": "b",
+    "reason": "NitroUI runs on iOS and Android phones and tablets: pointer, any-pointer and hover always answer for a touchscreen (coarse, no hover), never for a mouse or a TV remote."
+  },
+  {
+    "file": "src/__tests__/native/condition-semantics.test.tsx",
+    "test": "on macos the primary input answers pointer as fine (pointer: coarse) matches: false",
+    "class": "b",
+    "reason": "NitroUI runs on iOS and Android phones and tablets: pointer, any-pointer and hover always answer for a touchscreen (coarse, no hover), never for a mouse or a TV remote."
+  },
+  {
+    "file": "src/__tests__/native/condition-semantics.test.tsx",
+    "test": "on macos the primary input answers pointer as fine (pointer: fine) matches: true",
+    "class": "b",
+    "reason": "NitroUI runs on iOS and Android phones and tablets: pointer, any-pointer and hover always answer for a touchscreen (coarse, no hover), never for a mouse or a TV remote."
+  },
+  {
+    "file": "src/__tests__/native/condition-semantics.test.tsx",
+    "test": "on macos the primary input answers pointer as fine not (pointer: fine) matches: false",
+    "class": "b",
+    "reason": "NitroUI runs on iOS and Android phones and tablets: pointer, any-pointer and hover always answer for a touchscreen (coarse, no hover), never for a mouse or a TV remote."
+  },
+  {
+    "file": "src/__tests__/native/condition-semantics.test.tsx",
+    "test": "on windows the primary input answers pointer as fine (any-pointer: coarse) matches: false",
+    "class": "b",
+    "reason": "NitroUI runs on iOS and Android phones and tablets: pointer, any-pointer and hover always answer for a touchscreen (coarse, no hover), never for a mouse or a TV remote."
+  },
+  {
+    "file": "src/__tests__/native/condition-semantics.test.tsx",
+    "test": "on windows the primary input answers pointer as fine (any-pointer: fine) matches: true",
+    "class": "b",
+    "reason": "NitroUI runs on iOS and Android phones and tablets: pointer, any-pointer and hover always answer for a touchscreen (coarse, no hover), never for a mouse or a TV remote."
+  },
+  {
+    "file": "src/__tests__/native/condition-semantics.test.tsx",
+    "test": "on windows the primary input answers pointer as fine (hover: hover) and (pointer: coarse) matches: false",
+    "class": "b",
+    "reason": "NitroUI runs on iOS and Android phones and tablets: pointer, any-pointer and hover always answer for a touchscreen (coarse, no hover), never for a mouse or a TV remote."
+  },
+  {
+    "file": "src/__tests__/native/condition-semantics.test.tsx",
+    "test": "on windows the primary input answers pointer as fine (pointer: coarse) matches: false",
+    "class": "b",
+    "reason": "NitroUI runs on iOS and Android phones and tablets: pointer, any-pointer and hover always answer for a touchscreen (coarse, no hover), never for a mouse or a TV remote."
+  },
+  {
+    "file": "src/__tests__/native/condition-semantics.test.tsx",
+    "test": "on windows the primary input answers pointer as fine (pointer: fine) matches: true",
+    "class": "b",
+    "reason": "NitroUI runs on iOS and Android phones and tablets: pointer, any-pointer and hover always answer for a touchscreen (coarse, no hover), never for a mouse or a TV remote."
+  },
+  {
+    "file": "src/__tests__/native/condition-semantics.test.tsx",
+    "test": "on windows the primary input answers pointer as fine not (pointer: fine) matches: false",
+    "class": "b",
+    "reason": "NitroUI runs on iOS and Android phones and tablets: pointer, any-pointer and hover always answer for a touchscreen (coarse, no hover), never for a mouse or a TV remote."
+  },
+  {
+    "file": "src/__tests__/native/condition-semantics.test.tsx",
+    "test": "on windows, whose forced-colors is none: false (forced-colors: none) matches: false",
+    "class": "b",
+    "reason": "NitroUI runs on iOS and Android phones and tablets: pointer, any-pointer and hover always answer for a touchscreen (coarse, no hover), never for a mouse or a TV remote."
+  },
+  {
+    "file": "src/__tests__/native/condition-semantics.test.tsx",
+    "test": "on windows, whose forced-colors is none: false not (forced-colors: active) matches: false",
+    "class": "b",
+    "reason": "NitroUI runs on iOS and Android phones and tablets: pointer, any-pointer and hover always answer for a touchscreen (coarse, no hover), never for a mouse or a TV remote."
+  },
+  {
+    "file": "src/__tests__/native/condition-semantics.test.tsx",
+    "test": "on windows, whose forced-colors is none: false not (forced-colors) matches: false",
+    "class": "b",
+    "reason": "NitroUI runs on iOS and Android phones and tablets: pointer, any-pointer and hover always answer for a touchscreen (coarse, no hover), never for a mouse or a TV remote."
+  },
+  {
+    "file": "src/__tests__/native/direction-media.test.tsx",
+    "test": "direction conditions are exclusive when isRTL=true",
+    "class": "a",
+    "reason": "NitroUI's layout is left-to-right only, so (dir: rtl) never matches.",
+    "readme": "`rtl:`, `direction`"
+  },
+  {
+    "file": "src/__tests__/native/filters.test.tsx",
+    "test": "filter: drop-shadow() drop-shadow with currentcolor resolves to PlatformColor",
+    "class": "a",
+    "reason": "currentcolor and the default text/shadow colors are not platform colors: they fall back to black or white by color scheme.",
+    "readme": "`platformColor()`, `currentcolor` defaults"
+  },
+  {
+    "file": "src/__tests__/native/image-fit.test.tsx",
+    "test": "an image with a transition can use the animated component adapter",
+    "class": "a",
+    "reason": "object-fit becomes the resizeMode prop, not an objectFit style.",
+    "readme": "Image `object-fit`, `tint-color`"
+  },
+  {
+    "file": "src/__tests__/native/image-fit.test.tsx",
+    "test": "an inline image fit overrides the utility and returns when removed",
+    "class": "c",
+    "reason": "An inline style={{ objectFit }} is not mapped to resizeMode (src/nitro-ui/runtime/styled.tsx only reads contentFit and the className's resizeMode), so the className's fit wins; README says object-fit works and in react-native-css the inline style overrides the className, so this looks like a bug (same cause as the important-fit test below)."
+  },
+  {
+    "file": "src/__tests__/native/image-fit.test.tsx",
+    "test": "important image fitting overrides inline style and preserves its siblings",
+    "class": "c",
+    "reason": "Same cause as the inline-fit test above: an inline style={{ objectFit }} is not mapped to resizeMode (src/nitro-ui/runtime/styled.tsx only reads contentFit and the className's resizeMode), so the inline value is passed through unread. README says object-fit works and inline style normally overrides className, so this looks like a bug."
+  },
+  {
+    "file": "src/__tests__/native/image-fit.test.tsx",
+    "test": "React Native Image receives CSS object-fit as an image style",
+    "class": "a",
+    "reason": "object-fit becomes the resizeMode prop, not an objectFit style.",
+    "readme": "Image `object-fit`, `tint-color`"
+  },
+  {
+    "file": "src/__tests__/native/media-query.test.tsx",
+    "test": "max-resolution dpi",
+    "class": "a",
+    "reason": "The resolution is fixed at 1 dppx (96 dpi), so these queries cannot match what upstream expects.",
+    "readme": "`pixelRatio()`, `hairlineWidth()`, `fontScale()`, `dppx` queries"
+  },
+  {
+    "file": "src/__tests__/native/media-query.test.tsx",
+    "test": "max-resolution dppx",
+    "class": "a",
+    "reason": "The resolution is fixed at 1 dppx (96 dpi), so these queries cannot match what upstream expects.",
+    "readme": "`pixelRatio()`, `hairlineWidth()`, `fontScale()`, `dppx` queries"
+  },
+  {
+    "file": "src/__tests__/native/media-query.test.tsx",
+    "test": "resolution dpi",
+    "class": "a",
+    "reason": "The resolution is fixed at 1 dppx (96 dpi), so these queries cannot match what upstream expects.",
+    "readme": "`pixelRatio()`, `hairlineWidth()`, `fontScale()`, `dppx` queries"
+  },
+  {
+    "file": "src/__tests__/native/media-query.test.tsx",
+    "test": "resolution dppx",
+    "class": "a",
+    "reason": "The resolution is fixed at 1 dppx (96 dpi), so these queries cannot match what upstream expects.",
+    "readme": "`pixelRatio()`, `hairlineWidth()`, `fontScale()`, `dppx` queries"
+  },
+  {
+    "file": "src/__tests__/native/reduce-motion-init.test.ts",
+    "test": "the reduced-motion preference is unknown until AccessibilityInfo answers",
+    "class": "b",
+    "reason": "NitroUI has no reduce-motion API: prefers-reduced-motion is a constant no-preference, never unknown and never read from AccessibilityInfo."
+  },
+  {
+    "file": "src/__tests__/native/reduce-motion-init.test.ts",
+    "test": "the reduced-motion preference keeps a change event over an answer that resolves after it",
+    "class": "b",
+    "reason": "NitroUI has no reduce-motion API: prefers-reduced-motion is a constant no-preference, never unknown and never read from AccessibilityInfo."
+  },
+  {
+    "file": "src/__tests__/native/reduce-motion-init.test.ts",
+    "test": "the reduced-motion preference takes AccessibilityInfo's answer, then follows its change event",
+    "class": "b",
+    "reason": "NitroUI has no reduce-motion API: prefers-reduced-motion is a constant no-preference, never unknown and never read from AccessibilityInfo."
+  },
+  {
+    "file": "src/__tests__/native/text-shadow.test.ios.tsx",
+    "test": "text-shadow <offsetX> <offsetY>",
+    "class": "a",
+    "reason": "currentcolor and the default text/shadow colors are not platform colors: they fall back to black or white by color scheme.",
+    "readme": "`platformColor()`, `currentcolor` defaults"
+  },
+  {
+    "file": "src/__tests__/vendor/tailwind/functionts.test.tsx",
+    "test": "getPixelSizeForLayoutSize()",
+    "class": "a",
+    "reason": "The pixel ratio is fixed at 1, so the pixel-density helpers return the unscaled value.",
+    "readme": "`pixelRatio()`, `hairlineWidth()`, `fontScale()`, `dppx` queries"
+  },
+  {
+    "file": "src/__tests__/vendor/tailwind/functionts.test.tsx",
+    "test": "hairlineWidth()",
+    "class": "a",
+    "reason": "The pixel ratio is fixed at 1, so the pixel-density helpers return the unscaled value.",
+    "readme": "`pixelRatio()`, `hairlineWidth()`, `fontScale()`, `dppx` queries"
+  },
+  {
+    "file": "src/__tests__/vendor/tailwind/functionts.test.tsx",
+    "test": "platformColor()",
+    "class": "a",
+    "reason": "There are no platform colors: platformColor() resolves to nothing.",
+    "readme": "`platformColor()`, `currentcolor` defaults"
+  },
+  {
+    "file": "src/__tests__/vendor/tailwind/functionts.test.tsx",
+    "test": "roundToNearestPixel()",
+    "class": "a",
+    "reason": "The pixel ratio is fixed at 1, so the pixel-density helpers return the unscaled value.",
+    "readme": "`pixelRatio()`, `hairlineWidth()`, `fontScale()`, `dppx` queries"
+  },
+  {
+    "file": "src/__tests__/vendor/tailwind/interactivity.test.tsx",
+    "test": "Interactivity - Caret Color caret-current",
+    "class": "a",
+    "reason": "currentcolor and the default text/shadow colors are not platform colors: they fall back to black or white by color scheme.",
+    "readme": "`platformColor()`, `currentcolor` defaults"
+  },
+  {
+    "file": "src/__tests__/vendor/tailwind/typography.test.tsx",
+    "test": "Typography - Text Color text-current",
+    "class": "a",
+    "reason": "currentcolor and the default text/shadow colors are not platform colors: they fall back to black or white by color scheme.",
+    "readme": "`platformColor()`, `currentcolor` defaults"
+  }
+]

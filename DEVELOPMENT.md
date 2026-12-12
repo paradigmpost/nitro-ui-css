@@ -123,6 +123,25 @@ yarn example start:debug # Rebuild + start with debug logging
 - **Compiler tests** verify JSON output structure
 - **Run specific suites:** `yarn test babel`, `yarn test compiler`
 
+### Expected failures
+
+This fork fails some of upstream's tests. `.config/expected-failures.json` lists them, one entry per test: `file`, `test` (jest's full name), `class`, `reason` and, where there is one, `readme` (the README Compatibility row it follows from). `class` is:
+
+- `a`: explained by an existing README Compatibility row;
+- `b`: a deliberate NitroUI difference the README does not describe yet;
+- `c`: looks like a real bug in the fork.
+
+`yarn test` is unchanged and still reports these failures. To compare a run with the list:
+
+```bash
+yarn test:expected-failures            # the whole suite
+yarn test:expected-failures native/box # extra arguments go to jest; only the suites that ran are checked; with `-t`, listed tests jest filters out are reported as not checked; with `-t`, listed tests that jest filters out are reported as not checked
+```
+
+It exits non-zero for a failure that is not listed, for a listed test that now passes (remove its entry), and for a listed test that no longer exists (renamed or removed upstream).
+
+To update the list: for a new failure, decide whether it is a bug to fix or a known difference; if it is a difference, add an entry with its class and reason. For a test that now passes, delete its entry. Keep the entries sorted by file, then test name. Never skip a test or change one just to make it pass. Propose a README row (a, b) or an issue (c) for new groups.
+
 ## Code Conventions
 
 - TypeScript throughout

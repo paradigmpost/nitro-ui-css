@@ -152,6 +152,19 @@ test("object-fit becomes an image's resizeMode", () => {
   expect(received).not.toHaveProperty("contentFit");
 });
 
+test("an inline style objectFit becomes resizeMode and wins over the className", () => {
+  registerCSS(`.fit { object-fit: fill; }`);
+  render(
+    <Image className="fit" style={{ objectFit: "cover", opacity: 0.5 }} />,
+  );
+
+  expect(received.resizeMode).toBe("cover");
+  expect(received.style).toStrictEqual({ opacity: 0.5 });
+
+  render(<Image className="fit" />);
+  expect(received.resizeMode).toBe("stretch");
+});
+
 test("display: none hides the view", () => {
   registerCSS(`.gone { display: none; }`);
   render(<View className="gone" />);

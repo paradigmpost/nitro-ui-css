@@ -118,6 +118,27 @@ function merge(derived: object | undefined, given: unknown): unknown {
   return { ...derived, ...given };
 }
 
+/** Removes `objectFit` from an inline style (an object, or an array of them); the last one wins. */
+function takeInlineObjectFit(
+  style: unknown,
+): { style: unknown; objectFit: string } | undefined {
+  if (Array.isArray(style)) {
+    let found: string | undefined;
+    const rest = style.map((item: unknown) => {
+      const taken = takeInlineObjectFit(item);
+      if (!taken) return item;
+      found = taken.objectFit;
+      return taken.style;
+    });
+    return found === undefined ? undefined : { style: rest, objectFit: found };
+  }
+  if (!style || typeof style !== "object") return undefined;
+  const { objectFit, ...rest } = style as Record<string, unknown>;
+  return typeof objectFit === "string" && objectFit in OBJECT_FIT
+    ? { style: rest, objectFit }
+    : undefined;
+}
+
 function assignRef(ref: Ref<unknown> | undefined, value: unknown) {
   if (typeof ref === "function") ref(value);
   else if (ref) (ref as { current: unknown }).current = value;
@@ -181,6 +202,16 @@ function nitroProps(
     // object-fit arrives as `contentFit` (the compiler's mapping for Expo Image)
     const { contentFit } = next;
     delete next.contentFit;
+    // An inline `style={{ objectFit }}` is the author's own and wins over the className's fit, as
+    // inline style does in react-native-css. NitroUI's Image has no objectFit style, so it becomes
+    // resizeMode. (An `!important` class can't win here: the adapter can't tell it from a normal one.)
+    const inline = takeInlineObjectFit(next.style);
+    if (inline) {
+      next.style = inline.style;
+      if (next.resizeMode === undefined) {
+        next.resizeMode = OBJECT_FIT[inline.objectFit];
+      }
+    }
     if (next.resizeMode === undefined && typeof contentFit === "string") {
       next.resizeMode = OBJECT_FIT[contentFit];
     }

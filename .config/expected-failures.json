@@ -189,14 +189,16 @@
   {
     "file": "src/__tests__/native/image-fit.test.tsx",
     "test": "an inline image fit overrides the utility and returns when removed",
-    "class": "c",
-    "reason": "An inline style={{ objectFit }} is not mapped to resizeMode (src/nitro-ui/runtime/styled.tsx only reads contentFit and the className's resizeMode), so the className's fit wins; README says object-fit works and in react-native-css the inline style overrides the className, so this looks like a bug (same cause as the important-fit test below)."
+    "class": "a",
+    "reason": "The test renders the React Native Image, where object-fit arrives as the contentFit/resizeMode prop, not an objectFit style, so the className's fit is never read back from style. An inline style.objectFit is not touched there. NitroUI's own Image maps inline style.objectFit to resizeMode (src/nitro-ui/runtime/styled.tsx).",
+    "readme": "Image `object-fit`, `tint-color`"
   },
   {
     "file": "src/__tests__/native/image-fit.test.tsx",
     "test": "important image fitting overrides inline style and preserves its siblings",
-    "class": "c",
-    "reason": "Same cause as the inline-fit test above: an inline style={{ objectFit }} is not mapped to resizeMode (src/nitro-ui/runtime/styled.tsx only reads contentFit and the className's resizeMode), so the inline value is passed through unread. README says object-fit works and inline style normally overrides className, so this looks like a bug."
+    "class": "a",
+    "reason": "The test renders the React Native Image, where object-fit arrives as the contentFit/resizeMode prop, not an objectFit style, so the className's fit is never read back from style. An inline style.objectFit is not touched there. NitroUI's own Image maps inline style.objectFit to resizeMode (src/nitro-ui/runtime/styled.tsx).",
+    "readme": "Image `object-fit`, `tint-color`"
   },
   {
     "file": "src/__tests__/native/image-fit.test.tsx",
